@@ -1,11 +1,14 @@
 # rsg-core 0.1.0 - Technical Documentation
 
+> **Platform: FiveM for GTA V Enhanced only.** You need the Enhanced server (Cfx Server, `cfx-server`), and players need GTA V Enhanced and the FiveM for GTA V Enhanced client. This is not built for FiveM Legacy. Enhanced is in early access, and the framework has not yet been tested on a live server.
+
 ## Summary
-Core of the RSG Framework for FiveM. It holds loaded characters, money, jobs, hunger and thirst, callbacks and item definitions. The server is authoritative and other resources use `GetCoreObject`.
+Core of the RSG Framework for FiveM for GTA V Enhanced. It holds loaded characters, money, jobs, hunger and thirst, callbacks and item definitions. The server is authoritative and other resources use `GetCoreObject`.
 
 | | |
 |---|---|
 | Version | 0.1.0 |
+| Platform | FiveM for GTA V Enhanced (not Legacy) |
 | Dependencies | oxmysql |
 | Optional | None |
 | Database tables | rsg_characters |
@@ -135,7 +138,8 @@ Add an item: add a line to `shared/items.lua` and a PNG to `rsg-inventory/html/i
 | No permission on commands | Add the `rsg.admin` ace shown in Installation |
 
 ## 14. Known limitations
-- Not yet run on a live FiveM server.
+- Not yet run on a live FiveM for GTA V Enhanced server.
+- FiveM Legacy is not a target and is not supported.
 - Do not restart rsg-core with players online; they must reconnect and dependent resources must restart.
 - No paychecks, duty toggle, death/respawn handling or hunger/thirst HUD. With spawnmanager autospawn off, a dead player stays dead until they reconnect or another resource revives them.
 - Hunger and thirst have no gameplay effect at 0.

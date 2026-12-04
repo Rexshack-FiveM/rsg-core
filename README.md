@@ -1,6 +1,8 @@
 # rsg-core
 
-Core of the RSG Framework for FiveM: characters, money, jobs, needs, callbacks and items.
+> **Platform: FiveM for GTA V Enhanced only.** You need the Enhanced server (Cfx Server, `cfx-server`), and players need GTA V Enhanced and the FiveM for GTA V Enhanced client. This is not built for FiveM Legacy. Enhanced is in early access, and the framework has not yet been tested on a live server.
+
+Core of the RSG Framework for FiveM for GTA V Enhanced: characters, money, jobs, needs, callbacks and items.
 
 ## Install
 1. Install and start oxmysql with a working `mysql_connection_string`.
