@@ -9,3 +9,5 @@ Requires oxmysql. Add `ensure rsg-core` to server.cfg after its dependencies. Ta
 Settings: `shared/config.lua`. Language: `setr rsg_locale "en"`.
 
 See DOCS.md for the API.
+
+See DOCS.md for saving, health and medic commands.

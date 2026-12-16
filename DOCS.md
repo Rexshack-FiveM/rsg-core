@@ -30,3 +30,6 @@ en, de, el, es, fr, ja, nl, pl, pt-br, ro
 
 ## Known limitations
 Not yet run on a live Enhanced server. Item labels are not translated.
+
+## Saving
+Characters save every `SaveInterval`, on death, on logout, on disconnect and when rsg-core stops.

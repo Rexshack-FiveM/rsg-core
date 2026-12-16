@@ -1,5 +1,5 @@
 local Players = {}
-local spawned, deadSince = {}, {} -- per src; cleared on logout because server IDs are reused
+local spawned, deadSince, loading = {}, {}, {} -- per src; cleared on logout because server IDs are reused
 
 MySQL.ready(function()
     MySQL.query([[CREATE TABLE IF NOT EXISTS rsg_characters (
@@ -37,6 +37,7 @@ local function sync(src)
     state:set('thirst', data.metadata.thirst, true)
 end
 
+-- Never yields, so it is safe inside loops over Players and while the resource is stopping.
 local function save(src)
     local d = Players[src]
     if not d then return end
@@ -45,13 +46,16 @@ local function save(src)
         local c = GetEntityCoords(ped)
         if #c > 1.0 then d.position = { x = c.x, y = c.y, z = c.z, w = GetEntityHeading(ped) } end
     end
-    MySQL.update.await('UPDATE rsg_characters SET data = ? WHERE citizenid = ?', { json.encode(d), d.citizenid })
+    MySQL.update('UPDATE rsg_characters SET data = ? WHERE citizenid = ?', { json.encode(d), d.citizenid })
 end
 
 local function logout(src)
     if not Players[src] then return end
     save(src)
     Players[src], spawned[src], deadSince[src] = nil, nil, nil
+    local state = Player(src).state
+    state:set('hunger', nil, true)
+    state:set('thirst', nil, true)
     TriggerClientEvent('rsg-core:client:playerData', src, nil)
     TriggerEvent('rsg-core:server:playerUnloaded', src)
 end
@@ -85,9 +89,13 @@ exports('DeleteCharacter', function(src, citizenid)
 end)
 
 exports('Login', function(src, citizenid)
-    if Players[src] then return false end
-    local raw = MySQL.scalar.await('SELECT data FROM rsg_characters WHERE citizenid = ? AND license = ?', { citizenid, license(src) })
-    if not raw then return false end
+    if Players[src] or loading[src] then return false end
+    loading[src] = true
+    local owner = license(src)
+    local ok, raw = pcall(MySQL.scalar.await, 'SELECT data FROM rsg_characters WHERE citizenid = ? AND license = ?', { citizenid, owner })
+    loading[src] = nil
+    -- The player may have left during the query, and their ID may already belong to someone else.
+    if not ok or not raw or license(src) ~= owner or Players[src] then return false end
     local d = json.decode(raw)
     d.items = d.items or {}
     d.metadata.health = d.metadata.health or Config.MaxHealth
@@ -110,14 +118,14 @@ end)
 
 local function money(src, account, amount)
     local d = Players[src]
-    if not d or d.money[account] == nil or math.type(amount) ~= 'integer' then return false end
-    if d.money[account] + amount < 0 then return false end
+    if not d or d.money[account] == nil or d.money[account] + amount < 0 then return false end
     d.money[account] = d.money[account] + amount
     sync(src)
     return true
 end
-exports('AddMoney', function(src, account, amount) return amount > 0 and money(src, account, amount) end)
-exports('RemoveMoney', function(src, account, amount) return amount > 0 and money(src, account, -amount) end)
+local function positive(n) return math.type(n) == 'integer' and n > 0 end
+exports('AddMoney', function(src, account, amount) return positive(amount) and money(src, account, amount) end)
+exports('RemoveMoney', function(src, account, amount) return positive(amount) and money(src, account, -amount) end)
 
 local function setJob(src, name, grade)
     local d, job = Players[src], Config.Jobs[name]
@@ -128,21 +136,25 @@ local function setJob(src, name, grade)
 end
 exports('SetJob', setJob)
 
-local function addNeed(src, need, amount)
-    local d = Players[src]
-    if not d or (need ~= 'hunger' and need ~= 'thirst') then return false end
+local function changeNeed(d, need, amount)
     d.metadata[need] = math.min(100, math.max(0, d.metadata[need] + amount))
+end
+
+exports('AddNeed', function(src, need, amount)
+    local d = Players[src]
+    if not d or (need ~= 'hunger' and need ~= 'thirst') or type(amount) ~= 'number' then return false end
+    changeNeed(d, need, amount)
     sync(src)
     return true
-end
-exports('AddNeed', addNeed)
+end)
 
 CreateThread(function()
     while true do
         Wait(Config.NeedsInterval)
-        for src in pairs(Players) do
-            addNeed(src, 'hunger', -Config.HungerRate)
-            addNeed(src, 'thirst', -Config.ThirstRate)
+        for src, d in pairs(Players) do
+            changeNeed(d, 'hunger', -Config.HungerRate)
+            changeNeed(d, 'thirst', -Config.ThirstRate)
+            sync(src)
         end
     end
 end)
@@ -161,7 +173,7 @@ exports('Revive', function(src) return revive(src, Config.ReviveHealth) end)
 RegisterNetEvent('rsg-core:server:spawned', function()
     local src = source
     local d = Players[src]
-    if not d then return end
+    if not d or spawned[src] then return end
     spawned[src] = true
     if d.metadata.dead then deadSince[src] = GetGameTimer() end
 end)
@@ -218,8 +230,8 @@ CreateThread(function()
 end)
 
 AddEventHandler('playerDropped', function()
-    local src = source
-    logout(src)
+    loading[source] = nil
+    logout(source)
 end)
 
 AddEventHandler('onResourceStop', function(name)
@@ -235,7 +247,7 @@ end
 -- Restricted commands: grant with "add_ace group.admin command allow" in server.cfg.
 RegisterCommand('givemoney', function(src, a)
     local id, amount = tonumber(a[1]), math.tointeger(tonumber(a[3]))
-    local ok = id and amount and amount > 0 and money(id, a[2], amount)
+    local ok = id and positive(amount) and money(id, a[2], amount)
     reply(src, ok and L('done') or L('usage', '/givemoney [id] [cash|bank] [amount]'))
 end, true)
 
