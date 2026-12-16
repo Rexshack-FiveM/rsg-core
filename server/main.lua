@@ -1,4 +1,5 @@
 local Players = {}
+local spawned, deadSince = {}, {} -- per src; cleared on logout because server IDs are reused
 
 MySQL.ready(function()
     MySQL.query([[CREATE TABLE IF NOT EXISTS rsg_characters (
@@ -50,7 +51,7 @@ end
 local function logout(src)
     if not Players[src] then return end
     save(src)
-    Players[src] = nil
+    Players[src], spawned[src], deadSince[src] = nil, nil, nil
     TriggerClientEvent('rsg-core:client:playerData', src, nil)
     TriggerEvent('rsg-core:server:playerUnloaded', src)
 end
@@ -71,7 +72,7 @@ exports('CreateCharacter', function(src, slot, charinfo, appearance)
         citizenid = newCitizenId(), charinfo = charinfo, appearance = appearance,
         money = { cash = Config.StartMoney.cash, bank = Config.StartMoney.bank },
         job = { name = Config.DefaultJob.name, label = Config.DefaultJob.label, grade = Config.DefaultJob.grade },
-        metadata = { hunger = 100, thirst = 100 }, items = {},
+        metadata = { hunger = 100, thirst = 100, health = Config.MaxHealth, dead = false }, items = {},
     }
     local ok = pcall(MySQL.insert.await, 'INSERT INTO rsg_characters (citizenid, license, slot, data) VALUES (?, ?, ?, ?)',
         { d.citizenid, license(src), slot, json.encode(d) })
@@ -89,6 +90,8 @@ exports('Login', function(src, citizenid)
     if not raw then return false end
     local d = json.decode(raw)
     d.items = d.items or {}
+    d.metadata.health = d.metadata.health or Config.MaxHealth
+    d.metadata.dead = d.metadata.dead == true
     Players[src] = d
     sync(src)
     TriggerEvent('rsg-core:server:playerLoaded', src, d)
@@ -144,6 +147,69 @@ CreateThread(function()
     end
 end)
 
+-- Health, death and starvation. 'spawned' stops the creator ped's health being recorded.
+local function revive(src, health, coords)
+    local d = Players[src]
+    if not d then return false end
+    d.metadata.dead, d.metadata.health, deadSince[src] = false, health, nil
+    sync(src)
+    TriggerClientEvent('rsg-core:client:revive', src, health, coords)
+    return true
+end
+exports('Revive', function(src) return revive(src, Config.ReviveHealth) end)
+
+RegisterNetEvent('rsg-core:server:spawned', function()
+    local src = source
+    local d = Players[src]
+    if not d then return end
+    spawned[src] = true
+    if d.metadata.dead then deadSince[src] = GetGameTimer() end
+end)
+
+RegisterNetEvent('rsg-core:server:died', function()
+    local src = source
+    local d = Players[src]
+    if not d or not spawned[src] or d.metadata.dead then return end
+    d.metadata.dead, d.metadata.health, deadSince[src] = true, 0, GetGameTimer()
+    sync(src)
+    save(src)
+end)
+
+RegisterNetEvent('rsg-core:server:respawn', function()
+    local src = source
+    local d = Players[src]
+    if not d or not d.metadata.dead or not deadSince[src] then return end
+    if GetGameTimer() - deadSince[src] < Config.RespawnSeconds * 1000 then return end
+    d.metadata.hunger = math.max(d.metadata.hunger, Config.RespawnNeeds)
+    d.metadata.thirst = math.max(d.metadata.thirst, Config.RespawnNeeds)
+    local h = Config.Hospital
+    revive(src, Config.MaxHealth, { x = h.x, y = h.y, z = h.z, w = h.w })
+end)
+
+CreateThread(function()
+    while true do
+        Wait(2000)
+        for src, d in pairs(Players) do
+            if spawned[src] and not d.metadata.dead then
+                local health = GetEntityHealth(GetPlayerPed(src))
+                if health > 100 then d.metadata.health = health end
+            end
+        end
+    end
+end)
+
+CreateThread(function()
+    while true do
+        Wait(Config.StarveInterval)
+        for src, d in pairs(Players) do
+            local empty = (d.metadata.hunger <= 0 and 1 or 0) + (d.metadata.thirst <= 0 and 1 or 0)
+            if empty > 0 and spawned[src] and not d.metadata.dead then
+                TriggerClientEvent('rsg-core:client:starve', src, empty * Config.StarveDamage)
+            end
+        end
+    end
+end)
+
 CreateThread(function()
     while true do
         Wait(Config.SaveInterval)
@@ -177,3 +243,48 @@ RegisterCommand('setjob', function(src, a)
     local ok = setJob(tonumber(a[1]), a[2], math.tointeger(tonumber(a[3] or 0)))
     reply(src, ok and L('done') or L('usage', '/setjob [id] [job] [grade]'))
 end, true)
+
+-- Admin: /revive [id], or yourself with no id.
+RegisterCommand('revive', function(src, a)
+    local id = math.tointeger(tonumber(a[1] or src))
+    local ok = id and revive(id, Config.MaxHealth)
+    reply(src, ok and L('done') or L('usage', '/revive [id]'))
+end, true)
+
+-- Admin: /kill [id], or yourself with no id. The client reports the death as usual.
+RegisterCommand('kill', function(src, a)
+    local id = math.tointeger(tonumber(a[1] or src))
+    local ok = id and spawned[id] and not Players[id].metadata.dead
+    if ok then TriggerClientEvent('rsg-core:client:kill', id) end
+    reply(src, ok and L('done') or L('usage', '/kill [id]'))
+end, true)
+
+-- Medics act on the closest player; the server picks the target.
+local function patient(src, wantDead)
+    local medic = Players[src]
+    if not medic or not Config.MedicJobs[medic.job.name] then return nil, 'not_medic' end
+    if medic.metadata.dead then return nil, 'no_patient' end
+    local pos, best, dist = GetEntityCoords(GetPlayerPed(src)), nil, Config.MedicDistance
+    for id, d in pairs(Players) do
+        if id ~= src and spawned[id] and d.metadata.dead == wantDead and GetPlayerRoutingBucket(id) == GetPlayerRoutingBucket(src) then
+            local away = #(pos - GetEntityCoords(GetPlayerPed(id)))
+            if away <= dist then best, dist = id, away end
+        end
+    end
+    return best, 'no_patient'
+end
+
+RegisterCommand('medrevive', function(src)
+    local id, err = patient(src, true)
+    if not id then return reply(src, L(err)) end
+    revive(id, Config.ReviveHealth)
+    reply(src, L('done'))
+end, false)
+
+RegisterCommand('medheal', function(src)
+    local id, err = patient(src, false)
+    if not id then return reply(src, L(err)) end
+    Players[id].metadata.health = Config.MaxHealth
+    TriggerClientEvent('rsg-core:client:heal', id, Config.MaxHealth)
+    reply(src, L('done'))
+end, false)

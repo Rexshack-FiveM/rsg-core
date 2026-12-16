@@ -1,5 +1,9 @@
 {
   "done": "Terminé.",
   "usage": "Utilisation : %s",
-  "respawning": "Réapparition dans %d secondes."
+  "respawning": "Réapparition possible dans %d secondes. Attendez un médecin.",
+  "respawn_prompt": "Appuyez sur ~INPUT_PICKUP~ pour réapparaître à l’hôpital.",
+  "starving": "Vous mourez de faim ou de soif. Mangez ou buvez.",
+  "not_medic": "Vous n’êtes pas médecin.",
+  "no_patient": "Aucun patient à proximité."
 }

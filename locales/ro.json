@@ -1,5 +1,9 @@
 {
   "done": "Gata.",
   "usage": "Utilizare: %s",
-  "respawning": "Vei reapărea în %d secunde."
+  "respawning": "Poți reapărea în %d secunde. Așteaptă un medic.",
+  "respawn_prompt": "Apasă ~INPUT_PICKUP~ pentru a reapărea la spital.",
+  "starving": "Mori de foame sau de sete. Mănâncă sau bea acum.",
+  "not_medic": "Nu ești medic.",
+  "no_patient": "Niciun pacient în apropiere."
 }

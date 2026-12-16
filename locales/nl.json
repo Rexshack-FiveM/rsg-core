@@ -1,5 +1,9 @@
 {
   "done": "Klaar.",
   "usage": "Gebruik: %s",
-  "respawning": "Je respawnt over %d seconden."
+  "respawning": "Je kunt over %d seconden respawnen. Wacht op een hulpverlener.",
+  "respawn_prompt": "Druk op ~INPUT_PICKUP~ om in het ziekenhuis te respawnen.",
+  "starving": "Je verhongert of droogt uit. Eet of drink nu.",
+  "not_medic": "Je bent geen hulpverlener.",
+  "no_patient": "Geen patiënt in de buurt."
 }

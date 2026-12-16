@@ -15,6 +15,13 @@ Client exports: `GetPlayerData()`, `Notify(msg)`.
 
 Commands (ace restricted): `/givemoney`, `/setjob`.
 
+## Health and death
+- Health and death are saved with the character, so relogging does not heal or revive.
+- While hunger or thirst is 0 the player takes damage until they eat or drink.
+- A downed player waits for a medic, or presses E to respawn after `RespawnSeconds`.
+- Medic commands (job in `MedicJobs`): `/medrevive`, `/medheal` on the closest player. Admin: `/revive [id]`, `/kill [id]` (no id means yourself).
+- Server export: `Revive(src)`. A custom character resource must trigger the client event `rsg-core:client:spawned` after placing the player.
+
 ## Database
 `rsg_characters`
 

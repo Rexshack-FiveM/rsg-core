@@ -1,5 +1,9 @@
 {
   "done": "Hecho.",
   "usage": "Uso: %s",
-  "respawning": "Reaparecerás en %d segundos."
+  "respawning": "Podrás reaparecer en %d segundos. Espera a un médico.",
+  "respawn_prompt": "Pulsa ~INPUT_PICKUP~ para reaparecer en el hospital.",
+  "starving": "Te mueres de hambre o sed. Come o bebe ya.",
+  "not_medic": "No eres médico.",
+  "no_patient": "No hay ningún paciente cerca."
 }

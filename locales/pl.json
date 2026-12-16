@@ -1,5 +1,9 @@
 {
   "done": "Gotowe.",
   "usage": "Użycie: %s",
-  "respawning": "Odrodzisz się za %d sekund."
+  "respawning": "Możesz się odrodzić za %d s. Czekaj na medyka.",
+  "respawn_prompt": "Naciśnij ~INPUT_PICKUP~, aby odrodzić się w szpitalu.",
+  "starving": "Umierasz z głodu lub pragnienia. Zjedz lub wypij coś.",
+  "not_medic": "Nie jesteś medykiem.",
+  "no_patient": "Brak pacjenta w pobliżu."
 }

@@ -1,5 +1,9 @@
 {
   "done": "Done.",
   "usage": "Usage: %s",
-  "respawning": "You will respawn in %d seconds."
+  "respawning": "You can respawn in %d seconds. Wait for a medic.",
+  "respawn_prompt": "Press ~INPUT_PICKUP~ to respawn at the hospital.",
+  "starving": "You are starving or dehydrated. Eat or drink now.",
+  "not_medic": "You are not a medic.",
+  "no_patient": "No patient nearby."
 }

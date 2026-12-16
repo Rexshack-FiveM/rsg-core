@@ -1,5 +1,9 @@
 {
   "done": "Erledigt.",
   "usage": "Verwendung: %s",
-  "respawning": "Du wirst in %d Sekunden wiederbelebt."
+  "respawning": "Wiederbelebung in %d Sekunden möglich. Warte auf einen Sanitäter.",
+  "respawn_prompt": "Drücke ~INPUT_PICKUP~, um im Krankenhaus aufzuwachen.",
+  "starving": "Du verhungerst oder verdurstest. Iss oder trink jetzt.",
+  "not_medic": "Du bist kein Sanitäter.",
+  "no_patient": "Kein Patient in der Nähe."
 }

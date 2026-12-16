@@ -2,7 +2,7 @@
 
 > **For FiveM for GTA V Enhanced only.** Not tested on FiveM Legacy, and not for RedM.
 
-Player data, money, jobs, hunger and thirst, saving, respawn and callbacks.
+Player data, money, jobs, hunger and thirst, health, death and medic revive, saving, respawn and callbacks.
 
 Requires oxmysql. Add `ensure rsg-core` to server.cfg after its dependencies. Tables are created automatically; `sql/rsg-core.sql` is the manual option.
 

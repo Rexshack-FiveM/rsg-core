@@ -1,5 +1,9 @@
 {
   "done": "完了しました。",
   "usage": "使い方: %s",
-  "respawning": "%d秒後にリスポーンします。"
+  "respawning": "%d秒後にリスポーンできます。救急隊を待ってください。",
+  "respawn_prompt": "~INPUT_PICKUP~ を押して病院でリスポーン",
+  "starving": "飢えか脱水の状態です。今すぐ飲食してください。",
+  "not_medic": "あなたは救急隊員ではありません。",
+  "no_patient": "近くに患者がいません。"
 }
