@@ -11,3 +11,5 @@ Settings: `shared/config.lua`. Language: `setr rsg_locale "en"`.
 See DOCS.md for the API.
 
 See DOCS.md for saving, health and medic commands.
+
+Checks RSG resources for updates on start and with `/rsgversion`. See DOCS.md.

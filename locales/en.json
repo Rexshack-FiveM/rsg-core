@@ -5,5 +5,8 @@
   "respawn_prompt": "Press ~INPUT_PICKUP~ to respawn at the hospital.",
   "starving": "You are starving or dehydrated. Eat or drink now.",
   "not_medic": "You are not a medic.",
-  "no_patient": "No patient nearby."
+  "no_patient": "No patient nearby.",
+  "version_current": "Up to date (%s).",
+  "version_outdated": "Update available: %s -> %s  %s",
+  "version_unknown": "Could not check the version (HTTP %s)."
 }

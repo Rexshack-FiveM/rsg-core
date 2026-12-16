@@ -5,5 +5,8 @@
   "respawn_prompt": "~INPUT_PICKUP~ を押して病院でリスポーン",
   "starving": "飢えか脱水の状態です。今すぐ飲食してください。",
   "not_medic": "あなたは救急隊員ではありません。",
-  "no_patient": "近くに患者がいません。"
+  "no_patient": "近くに患者がいません。",
+  "version_current": "最新です (%s)。",
+  "version_outdated": "アップデートがあります: %s -> %s  %s",
+  "version_unknown": "バージョンを確認できませんでした (HTTP %s)。"
 }

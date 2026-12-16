@@ -5,5 +5,8 @@
   "respawn_prompt": "Apasă ~INPUT_PICKUP~ pentru a reapărea la spital.",
   "starving": "Mori de foame sau de sete. Mănâncă sau bea acum.",
   "not_medic": "Nu ești medic.",
-  "no_patient": "Niciun pacient în apropiere."
+  "no_patient": "Niciun pacient în apropiere.",
+  "version_current": "La zi (%s).",
+  "version_outdated": "Actualizare disponibilă: %s -> %s  %s",
+  "version_unknown": "Nu s-a putut verifica versiunea (HTTP %s)."
 }

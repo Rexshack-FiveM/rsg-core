@@ -33,3 +33,12 @@ Not yet run on a live Enhanced server. Item labels are not translated.
 
 ## Saving
 Characters save every `SaveInterval`, on death, on logout, on disconnect and when rsg-core stops.
+
+## Version check
+About 10 seconds after `rsg-core` starts, each RSG resource's version is compared with `fxmanifest.lua` on its GitHub `main` branch and the result is printed in the server console.
+
+- Run it again with `/rsgversion` (admin only; console: `rsgversion`).
+- Turn off the start-up check with `set rsg_version_check 0` in server.cfg.
+- To publish an update, raise `version` in that resource's fxmanifest (`major.minor.patch`) and push to `main`.
+- To track another resource, add `repository 'https://github.com/Rexshack-FiveM/<name>'` to its fxmanifest.
+- The account is set by `Config.VersionOwner`. Repositories must be public.

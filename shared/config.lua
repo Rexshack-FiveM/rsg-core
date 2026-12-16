@@ -1,4 +1,5 @@
 Config = {}
+Config.VersionOwner = 'Rexshack-FiveM' -- GitHub account the version check reads from
 Config.StartMoney = { cash = 500, bank = 5000 }
 Config.DefaultJob = { name = 'unemployed', label = 'Civilian', grade = 0 }
 Config.Jobs = {

@@ -5,5 +5,8 @@
   "respawn_prompt": "Naciśnij ~INPUT_PICKUP~, aby odrodzić się w szpitalu.",
   "starving": "Umierasz z głodu lub pragnienia. Zjedz lub wypij coś.",
   "not_medic": "Nie jesteś medykiem.",
-  "no_patient": "Brak pacjenta w pobliżu."
+  "no_patient": "Brak pacjenta w pobliżu.",
+  "version_current": "Aktualna wersja (%s).",
+  "version_outdated": "Dostępna aktualizacja: %s -> %s  %s",
+  "version_unknown": "Nie udało się sprawdzić wersji (HTTP %s)."
 }

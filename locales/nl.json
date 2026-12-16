@@ -5,5 +5,8 @@
   "respawn_prompt": "Druk op ~INPUT_PICKUP~ om in het ziekenhuis te respawnen.",
   "starving": "Je verhongert of droogt uit. Eet of drink nu.",
   "not_medic": "Je bent geen hulpverlener.",
-  "no_patient": "Geen patiënt in de buurt."
+  "no_patient": "Geen patiënt in de buurt.",
+  "version_current": "Up-to-date (%s).",
+  "version_outdated": "Update beschikbaar: %s -> %s  %s",
+  "version_unknown": "Kan de versie niet controleren (HTTP %s)."
 }
