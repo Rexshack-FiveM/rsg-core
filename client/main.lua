@@ -1,28 +1,31 @@
-local F = RSGCore.Functions
-local playerData = {}
-local pending, nextId = {}, 0
+local PlayerData = nil
 
-function F.GetPlayerData() return playerData end
+exports('GetPlayerData', function() return PlayerData end)
 
-function F.TriggerCallback(name, cb, ...)
-    nextId = nextId + 1
-    pending[nextId] = cb
-    TriggerServerEvent('rsg-core:server:callback', name, nextId, ...)
-end
-
-function F.Notify(message, kind)
+local function notify(msg)
     BeginTextCommandThefeedPost('STRING')
-    local colour = kind == 'error' and '~r~' or kind == 'success' and '~g~' or ''
-    AddTextComponentSubstringPlayerName(colour .. tostring(message))
+    AddTextComponentSubstringPlayerName(msg)
     EndTextCommandThefeedPostTicker(false, false)
 end
+exports('Notify', notify)
+RegisterNetEvent('rsg-core:client:notify', notify)
 
-RegisterNetEvent('rsg-core:client:callback', function(id, ...)
-    local cb = pending[id]
-    pending[id] = nil
-    if cb then cb(...) end
+RegisterNetEvent('rsg-core:client:playerData', function(data)
+    local first = PlayerData == nil
+    PlayerData = data
+    TriggerEvent('rsg-core:client:dataChanged', data)
+    if first then TriggerEvent('rsg-core:client:playerLoaded', data) end
 end)
 
-RegisterNetEvent('rsg-core:client:notify', F.Notify)
-RegisterNetEvent('rsg-core:client:playerData', function(data) playerData = data end)
-RegisterNetEvent('rsg-core:client:playerUnloaded', function() playerData = {} end)
+CreateThread(function()
+    while true do
+        Wait(500)
+        if PlayerData and IsEntityDead(PlayerPedId()) then
+            notify(L('respawning', Config.RespawnSeconds))
+            Wait(Config.RespawnSeconds * 1000)
+            local h = Config.Hospital
+            NetworkResurrectLocalPlayer(h.x, h.y, h.z, h.w, 0, false)
+            ClearPedBloodDamage(PlayerPedId())
+        end
+    end
+end)

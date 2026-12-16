@@ -1,0 +1,5 @@
+{
+  "done": "Done.",
+  "usage": "Usage: %s",
+  "respawning": "You will respawn in %d seconds."
+}
