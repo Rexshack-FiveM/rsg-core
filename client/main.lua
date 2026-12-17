@@ -64,6 +64,48 @@ end)
 RegisterNetEvent('rsg-core:client:heal', setHealth)
 RegisterNetEvent('rsg-core:client:kill', function() SetEntityHealth(PlayerPedId(), 0) end)
 
+local teleporting = false
+RegisterNetEvent('rsg-core:client:tpm', function()
+    if teleporting then return end
+    local blip = GetFirstBlipInfoId(8) -- 8 is the map waypoint
+    if not DoesBlipExist(blip) then return notify(L('no_waypoint')) end
+    teleporting = true
+    local target = GetBlipInfoIdCoord(blip)
+    local ped = PlayerPedId()
+    local vehicle = GetVehiclePedIsIn(ped, false)
+    local entity = (vehicle ~= 0 and GetPedInVehicleSeat(vehicle, -1) == ped) and vehicle or ped
+    local start = GetEntityCoords(entity)
+
+    DoScreenFadeOut(250)
+    while not IsScreenFadedOut() do Wait(0) end
+    FreezeEntityPosition(entity, true)
+
+    -- Ground height is only known once the area is loaded, so step down until it is found.
+    local ground
+    for height = 1000.0, 0.0, -50.0 do
+        SetEntityCoordsNoOffset(entity, target.x, target.y, height, false, false, false)
+        RequestCollisionAtCoord(target.x, target.y, height)
+        Wait(100)
+        local found, z = GetGroundZFor_3dCoord(target.x, target.y, height, false)
+        if found then ground = z break end
+    end
+    if not ground then
+        local water, z = GetWaterHeight(target.x, target.y, 1000.0)
+        if water then ground = z end
+    end
+
+    if ground then
+        SetEntityCoordsNoOffset(entity, target.x, target.y, ground + 1.0, false, false, false)
+        if entity == vehicle then SetVehicleOnGroundProperly(vehicle) end
+    else
+        SetEntityCoordsNoOffset(entity, start.x, start.y, start.z, false, false, false)
+        notify(L('no_ground'))
+    end
+    FreezeEntityPosition(entity, false)
+    DoScreenFadeIn(250)
+    teleporting = false
+end)
+
 local starving = false
 RegisterNetEvent('rsg-core:client:starve', function(damage)
     if not spawned or dead then return end

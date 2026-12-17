@@ -271,6 +271,12 @@ RegisterCommand('kill', function(src, a)
     reply(src, ok and L('done') or L('usage', '/kill [id]'))
 end, true)
 
+-- Admin: /tpm teleports you to your map waypoint.
+RegisterCommand('tpm', function(src)
+    if src == 0 then return print('/tpm can only be used in game') end
+    TriggerClientEvent('rsg-core:client:tpm', src)
+end, true)
+
 -- Medics act on the closest player; the server picks the target.
 local function patient(src, wantDead)
     local medic = Players[src]

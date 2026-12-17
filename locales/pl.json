@@ -8,5 +8,7 @@
   "no_patient": "Brak pacjenta w pobliżu.",
   "version_current": "Aktualna wersja (%s).",
   "version_outdated": "Dostępna aktualizacja: %s -> %s  %s",
-  "version_unknown": "Nie udało się sprawdzić wersji (HTTP %s)."
+  "version_unknown": "Nie udało się sprawdzić wersji (HTTP %s).",
+    "no_waypoint": "Najpierw ustaw punkt na mapie.",
+    "no_ground": "Nie znaleziono podłoża w wyznaczonym punkcie."
 }

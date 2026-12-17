@@ -8,5 +8,7 @@
   "no_patient": "Geen patiënt in de buurt.",
   "version_current": "Up-to-date (%s).",
   "version_outdated": "Update beschikbaar: %s -> %s  %s",
-  "version_unknown": "Kan de versie niet controleren (HTTP %s)."
+  "version_unknown": "Kan de versie niet controleren (HTTP %s).",
+    "no_waypoint": "Zet eerst een waypoint op de kaart.",
+    "no_ground": "Geen grond gevonden bij je waypoint."
 }

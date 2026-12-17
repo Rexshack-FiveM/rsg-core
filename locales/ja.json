@@ -8,5 +8,7 @@
   "no_patient": "近くに患者がいません。",
   "version_current": "最新です (%s)。",
   "version_outdated": "アップデートがあります: %s -> %s  %s",
-  "version_unknown": "バージョンを確認できませんでした (HTTP %s)。"
+  "version_unknown": "バージョンを確認できませんでした (HTTP %s)。",
+    "no_waypoint": "先にマップで目的地を設定してください。",
+    "no_ground": "目的地の地面が見つかりませんでした。"
 }

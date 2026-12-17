@@ -13,7 +13,10 @@ Server exports: `GetPlayerData(src)`, `AddMoney/RemoveMoney(src, account, amount
 
 Client exports: `GetPlayerData()`, `Notify(msg)`.
 
-Commands (ace restricted): `/givemoney`, `/setjob`.
+Commands (ace restricted): `/givemoney`, `/setjob`, `/tpm`.
+
+## Teleport to waypoint
+Set a waypoint on the map, then type `/tpm`. If you are driving, the vehicle comes with you; as a passenger you teleport alone. Over water you arrive at the surface. If no ground or water is found, you are returned to where you started.
 
 ## Health and death
 - Health and death are saved with the character, so relogging does not heal or revive.

@@ -8,5 +8,7 @@
   "no_patient": "No patient nearby.",
   "version_current": "Up to date (%s).",
   "version_outdated": "Update available: %s -> %s  %s",
-  "version_unknown": "Could not check the version (HTTP %s)."
+  "version_unknown": "Could not check the version (HTTP %s).",
+    "no_waypoint": "Set a waypoint on the map first.",
+    "no_ground": "Could not find the ground at your waypoint."
 }

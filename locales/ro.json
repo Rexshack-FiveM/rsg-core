@@ -8,5 +8,7 @@
   "no_patient": "Niciun pacient în apropiere.",
   "version_current": "La zi (%s).",
   "version_outdated": "Actualizare disponibilă: %s -> %s  %s",
-  "version_unknown": "Nu s-a putut verifica versiunea (HTTP %s)."
+  "version_unknown": "Nu s-a putut verifica versiunea (HTTP %s).",
+    "no_waypoint": "Setează mai întâi un punct pe hartă.",
+    "no_ground": "Nu s-a găsit solul la punctul marcat."
 }

@@ -6,6 +6,8 @@ Player data, money, jobs, hunger and thirst, health, death and medic revive, sav
 
 Requires oxmysql. Add `ensure rsg-core` to server.cfg after its dependencies. Tables are created automatically; `sql/rsg-core.sql` is the manual option.
 
+Admins can teleport to their map waypoint with `/tpm`.
+
 Settings: `shared/config.lua`. Language: `setr rsg_locale "en"`.
 
 See DOCS.md for the API.
