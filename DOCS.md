@@ -13,6 +13,8 @@ Server exports: `GetPlayerData(src)`, `AddMoney/RemoveMoney(src, account, amount
 
 Client exports: `GetPlayerData()`, `Notify(msg)`.
 
+Server event: `rsg-core:server:moneyChanged (src, account, balance, change)` fires after every money change (rsg-inventory uses it to keep the cash item in step).
+
 Commands (ace restricted): `/givemoney`, `/setjob`, `/tpm`.
 
 ## Teleport to waypoint

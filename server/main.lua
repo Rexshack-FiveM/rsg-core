@@ -121,6 +121,7 @@ local function money(src, account, amount)
     if not d or d.money[account] == nil or d.money[account] + amount < 0 then return false end
     d.money[account] = d.money[account] + amount
     sync(src)
+    TriggerEvent('rsg-core:server:moneyChanged', src, account, d.money[account], amount)
     return true
 end
 local function positive(n) return math.type(n) == 'integer' and n > 0 end
