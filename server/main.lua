@@ -112,6 +112,15 @@ exports('Save', save)
 exports('SetMetadata', function(src, key, value)
     if Players[src] then Players[src].metadata[key] = value sync(src) end
 end)
+-- Only rsg-character calls this, after cleaning the appearance.
+exports('SetAppearance', function(src, appearance)
+    local d = Players[src]
+    if not d or type(appearance) ~= 'table' then return false end
+    d.appearance = appearance
+    sync(src)
+    save(src)
+    return true
+end)
 exports('SetItems', function(src, items)
     if Players[src] then Players[src].items = items sync(src) end
 end)
