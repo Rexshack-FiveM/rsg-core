@@ -31,3 +31,29 @@ Config.Density = {
 }
 Config.DensityPersist = true -- keep /density changes across restarts
 Config.AmbientExtras = { cops = true, boats = true, trains = true, garbageTrucks = true } -- false turns that random spawn off
+
+-- Discord webhooks. The URLs are never kept here: put them in server.cfg with `set` (not `setr`), so clients never see them.
+--   set rsg_webhook "https://discord.com/api/webhooks/..."            -- default for every channel
+--   set rsg_webhook_banking "https://discord.com/api/webhooks/..."    -- one channel only (see Channels)
+--   set rsg_webhook_role "123456789012345678"                         -- optional role pinged on alerts
+Config.Webhooks = {
+    Enabled = true,
+    Username = 'RSG Logs',
+    Avatar = '',                  -- optional image URL for the webhook avatar
+    BatchSeconds = 3,             -- entries are grouped (up to 10 per message) to stay under Discord's rate limit
+    MaxQueue = 200,               -- per webhook; the oldest entries are dropped past this
+    IncludeIdentifiers = true,    -- show the license of the player in each entry
+    IncludeDiscord = true,        -- show the player as a Discord mention (embeds never ping)
+    IncludeCoords = true,         -- show where the player was
+    PingOnAlert = true,           -- ping rsg_webhook_role on entries with level 'alert'
+    LogConnections = true,        -- core: players connecting and leaving
+    MoneyMin = 25000,             -- core: log any money change of at least this much (0 turns it off)
+    MoneyAlert = 250000,          -- core: money changes this large get the alert level
+    LogResources = 'rsg-',        -- core: log start and stop of resources whose name starts with this (false turns it off)
+    -- Names of the channels, one per resource. The same names are used in the convars above.
+    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'banking', 'admin', 'weather' },
+    -- Turn off a whole channel ('voice') or one event ('banking:deposit').
+    Disabled = {},
+    -- Convars that older versions used for a single channel; they still work.
+    Legacy = { inventory = 'rsg_inventory_webhook', admin = 'rsg_admin_webhook' },
+}

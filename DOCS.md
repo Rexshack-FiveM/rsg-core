@@ -60,3 +60,39 @@ About 10 seconds after `rsg-core` starts, each RSG resource's version is compare
 - To publish an update, raise `version` in that resource's fxmanifest (`major.minor.patch`) and push to `main`.
 - To track another resource, add `repository 'https://github.com/Rexshack-FiveM/<name>'` to its fxmanifest.
 - The account is set by `Config.VersionOwner`. Repositories must be public.
+
+## Discord webhooks
+Every RSG resource logs to Discord through one shared system in rsg-core. Nothing is sent until you set a webhook URL. Put the URLs in server.cfg with `set` (never `setr`, which would show them to players):
+
+```
+set rsg_webhook "https://discord.com/api/webhooks/..."            # default for every channel
+set rsg_webhook_banking "https://discord.com/api/webhooks/..."    # one channel only
+set rsg_webhook_role "123456789012345678"                         # optional: role pinged on alerts
+```
+
+Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `banking`, `admin`, `weather`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work. rsg-hud has no server side and logs nothing.
+
+What an entry looks like: an embed with a title, colour by level (info blue, success green, warn yellow, alert red, admin purple), the player block (name and id, character and citizen id, job, Discord mention, license, position), the event fields and a timestamp. Discord mentions inside embeds never ping, and `@everyone` or `@here` in anything a player types is neutralised.
+
+What core logs: players connecting and leaving (with the reason), characters loading and logging out, large money changes (`Config.Webhooks.MoneyMin`, and alert level from `MoneyAlert`), deaths and respawns, job changes, and start and stop of resources starting with `rsg-`.
+
+Delivery: entries are grouped (up to 10 embeds per message, every `BatchSeconds`), a rate limit from Discord is waited out and retried, server errors are retried up to three times, and a deleted webhook is paused for five minutes. The queue holds `MaxQueue` entries per webhook; past that the oldest are dropped and a note is added to the next message. Only real Discord webhook URLs are accepted.
+
+Options in `Config.Webhooks` (shared/config.lua): `Enabled`, `Username`, `Avatar`, `BatchSeconds`, `MaxQueue`, `IncludeIdentifiers`, `IncludeDiscord`, `IncludeCoords`, `PingOnAlert`, `LogConnections`, `MoneyMin`, `MoneyAlert`, `LogResources`, `Channels`, `Disabled` and `Legacy`. Turn off a whole channel with `Disabled = { voice = true }` or one event with `Disabled = { ['banking:deposit'] = true }`.
+
+Command: `/webhooktest [channel]` (admin, or console) sends a test entry to one channel or all of them and tells you which have no webhook.
+
+For your own resources (server side only):
+
+```lua
+exports['rsg-core']:Log('mychannel', 'event_name', {
+    src = source,                 -- player who did it (optional)
+    target = otherId,             -- another player involved (optional)
+    title = 'Something happened',
+    text = 'Longer description',  -- optional
+    level = 'warn',               -- info, success, warn, alert or admin
+    fields = { { name = 'Amount', value = '$500' }, { name = 'Note', value = 'text', inline = false } },
+    ping = false,                 -- true pings rsg_webhook_role
+})
+```
+Add the channel name to `Config.Webhooks.Channels` so `/webhooktest` knows it, and use `set rsg_webhook_mychannel`. Entries are English; text typed by players is cut and cleaned before it is sent.

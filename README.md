@@ -17,3 +17,6 @@ See DOCS.md for the API.
 See DOCS.md for saving, health and medic commands.
 
 Checks RSG resources for updates on start and with `/rsgversion`. See DOCS.md.
+
+## Discord log
+One shared webhook system for every RSG resource: `set rsg_webhook "https://discord.com/api/webhooks/..."` in server.cfg (or one `rsg_webhook_<channel>` per resource), `/webhooktest` to check. Core logs joins and leaves, logins, large money changes, deaths, job changes and resource starts. See DOCS.md.

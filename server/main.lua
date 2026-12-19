@@ -1,4 +1,5 @@
 local Players = {}
+RSGPlayers = Players -- read by server/webhook.lua
 local spawned, deadSince, loading = {}, {}, {} -- per src; cleared on logout because server IDs are reused
 
 MySQL.ready(function()
@@ -146,8 +147,11 @@ exports('RemoveMoney', function(src, account, amount) return positive(amount) an
 local function setJob(src, name, grade)
     local d, job = Players[src], Config.Jobs[name]
     if not d or not job or not job.grades[grade] then return false end
+    local old = d.job
     d.job = { name = name, label = job.label, grade = grade }
     sync(src)
+    RSGLog('core', 'job', { src = src, title = 'Job changed', level = 'info', fields = {
+        { name = 'From', value = old and ('%s (%s)'):format(old.label, old.grade) or '-' }, { name = 'To', value = ('%s (%s)'):format(job.label, grade) } } })
     return true
 end
 exports('SetJob', setJob)
@@ -202,6 +206,7 @@ RegisterNetEvent('rsg-core:server:died', function()
     d.metadata.dead, d.metadata.health, deadSince[src] = true, 0, GetGameTimer()
     sync(src)
     save(src)
+    RSGLog('core', 'death', { src = src, title = 'Player died', level = 'warn' })
 end)
 
 RegisterNetEvent('rsg-core:server:respawn', function()
@@ -213,6 +218,7 @@ RegisterNetEvent('rsg-core:server:respawn', function()
     d.metadata.thirst = math.max(d.metadata.thirst, Config.RespawnNeeds)
     local h = Config.Hospital
     revive(src, Config.MaxHealth, { x = h.x, y = h.y, z = h.z, w = h.w })
+    RSGLog('core', 'respawn', { src = src, title = 'Player respawned at the hospital', level = 'info' })
 end)
 
 CreateThread(function()
