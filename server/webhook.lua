@@ -233,13 +233,13 @@ AddEventHandler('rsg-core:server:playerUnloaded', function(src)
     if not dropping[src] then RSGLog('core', 'logout', { src = src, title = 'Character logged out', level = 'info' }) end
 end)
 
-AddEventHandler('rsg-core:server:moneyChanged', function(src, account, balance, amount)
+AddEventHandler('rsg-core:server:moneyChanged', function(src, account, balance, amount, reason, by)
     if C.MoneyMin <= 0 or math.abs(amount) < C.MoneyMin then return end
     RSGLog('core', 'money', {
         src = src, title = amount > 0 and 'Large money gain' or 'Large money loss',
         level = math.abs(amount) >= C.MoneyAlert and 'alert' or 'warn',
         fields = { { name = 'Account', value = account }, { name = 'Change', value = ('%s$%d'):format(amount > 0 and '+' or '-', math.abs(amount)) },
-            { name = 'New balance', value = '$' .. tostring(balance) } },
+            { name = 'New balance', value = '$' .. tostring(balance) }, { name = 'Reason', value = reason or '-' }, { name = 'By', value = by or '-' } },
     })
 end)
 

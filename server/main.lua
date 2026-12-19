@@ -132,17 +132,19 @@ exports('SetItems', function(src, items)
     if Players[src] then Players[src].items = items sync(src) end
 end)
 
-local function money(src, account, amount)
+-- reason: short text saying why the money moved (for the economy ledger); by: the resource that did it.
+-- A reason starting with 'transfer' or 'refund' is not counted as money created or removed.
+local function money(src, account, amount, reason, by)
     local d = Players[src]
     if not d or d.money[account] == nil or d.money[account] + amount < 0 then return false end
     d.money[account] = d.money[account] + amount
     sync(src)
-    TriggerEvent('rsg-core:server:moneyChanged', src, account, d.money[account], amount)
+    TriggerEvent('rsg-core:server:moneyChanged', src, account, d.money[account], amount, type(reason) == 'string' and reason:sub(1, 40) or nil, by)
     return true
 end
 local function positive(n) return math.type(n) == 'integer' and n > 0 end
-exports('AddMoney', function(src, account, amount) return positive(amount) and money(src, account, amount) end)
-exports('RemoveMoney', function(src, account, amount) return positive(amount) and money(src, account, -amount) end)
+exports('AddMoney', function(src, account, amount, reason) return positive(amount) and money(src, account, amount, reason, GetInvokingResource()) end)
+exports('RemoveMoney', function(src, account, amount, reason) return positive(amount) and money(src, account, -amount, reason, GetInvokingResource()) end)
 
 local function setJob(src, name, grade)
     local d, job = Players[src], Config.Jobs[name]

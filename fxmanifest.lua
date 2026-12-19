@@ -7,5 +7,5 @@ description 'RSG core for FiveM for GTA V Enhanced'
 shared_scripts { 'shared/config.lua', 'shared/locale.lua' }
 client_scripts { 'client/main.lua', 'client/density.lua' }
 server_scripts { '@oxmysql/lib/MySQL.lua', 'server/webhook.lua', 'server/main.lua', 'server/density.lua', 'server/version.lua' }
-files { 'locales/*.json', 'shared/locale.lua', 'shared/callback.lua' }
+files { 'locales/*.json', 'shared/locale.lua', 'shared/callback.lua', 'shared/economy.lua' }
 dependency 'oxmysql'

@@ -9,7 +9,7 @@ Player data, money, jobs, hunger and thirst, saving, respawn and callbacks.
 Settings: `shared/config.lua`. Language: `setr rsg_locale "en"`.
 
 ## API
-Server exports: `GetPlayerData(src)`, `AddMoney/RemoveMoney(src, account, amount)`, `SetJob(src, name, grade)`, `GetJobs()`, `IsDead(src)` (true, false, or nil before login; cheaper than `GetPlayerData`), `AddNeed(src, need, amount)`, `SetMetadata(src, key, value)`, `Logout(src)`, `Save(src)`. `GetCharacters`, `CreateCharacter`, `DeleteCharacter`, `Login`, `SetItems` and `SetAppearance` are for the other framework resources.
+Server exports: `GetPlayerData(src)`, `AddMoney/RemoveMoney(src, account, amount, reason)` (the optional `reason` string, for example `shop:general` or `transfer:bank_deposit`, is recorded by rsg-economy; reasons starting with `transfer` or `refund` do not count as money created or removed), `SetJob(src, name, grade)`, `GetJobs()`, `IsDead(src)` (true, false, or nil before login; cheaper than `GetPlayerData`), `AddNeed(src, need, amount)`, `SetMetadata(src, key, value)`, `Logout(src)`, `Save(src)`. `GetCharacters`, `CreateCharacter`, `DeleteCharacter`, `Login`, `SetItems` and `SetAppearance` are for the other framework resources.
 
 Client exports: `GetPlayerData()`, `Notify(msg)`.
 
@@ -70,7 +70,7 @@ set rsg_webhook_banking "https://discord.com/api/webhooks/..."    # one channel 
 set rsg_webhook_role "123456789012345678"                         # optional: role pinged on alerts
 ```
 
-Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `banking`, `admin`, `weather`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work. rsg-hud has no server side and logs nothing.
+Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `banking`, `admin`, `weather`, `economy`, `anticheat`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work. rsg-hud has no server side and logs nothing.
 
 What an entry looks like: an embed with a title, colour by level (info blue, success green, warn yellow, alert red, admin purple), the player block (name and id, character and citizen id, job, Discord mention, license, position), the event fields and a timestamp. Discord mentions inside embeds never ping, and `@everyone` or `@here` in anything a player types is neutralised.
 
@@ -96,3 +96,6 @@ exports['rsg-core']:Log('mychannel', 'event_name', {
 })
 ```
 Add the channel name to `Config.Webhooks.Channels` so `/webhooktest` knows it, and use `set rsg_webhook_mychannel`. Entries are English; text typed by players is cut and cleaned before it is sent.
+
+## Economy helper
+`@rsg-core/shared/economy.lua` (add it to `server_scripts`) gives a global `Economy` that talks to rsg-economy when it is running and does nothing when it is not: `Price(category, base, item)` (categories `shop`, `fare`, `service`; `shop` and `service` include the sales tax), `Collect(total, reason)` (moves the sales-tax part of a sale to the treasury), `Fee(kind, amount)` (`transfer` or `withdraw`), `Deposit(amount, reason)`, `Demand(item, count)` and `Treasury()`. `rsg-core:server:moneyChanged` now passes `(src, account, balance, amount, reason, resource)`.
