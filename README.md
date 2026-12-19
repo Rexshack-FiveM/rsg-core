@@ -8,6 +8,8 @@ Requires oxmysql. Add `ensure rsg-core` to server.cfg after its dependencies. Ta
 
 Admins can teleport to their map waypoint with `/tpm`.
 
+Admins can control traffic, pedestrian and animal density live with `/density`. See DOCS.md.
+
 Settings: `shared/config.lua`. Language: `setr rsg_locale "en"`.
 
 See DOCS.md for the API.

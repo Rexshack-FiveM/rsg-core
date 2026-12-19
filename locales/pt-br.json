@@ -10,5 +10,6 @@
   "version_outdated": "Atualização disponível: %s -> %s  %s",
   "version_unknown": "Não foi possível verificar a versão (HTTP %s).",
     "no_waypoint": "Primeiro marque um ponto no mapa.",
-    "no_ground": "Não foi possível encontrar o chão no ponto marcado."
+    "no_ground": "Não foi possível encontrar o chão no ponto marcado.",
+  "density_status": "Densidade %%: trânsito %s, estacionados %s, pedestres %s, cenários %s, animais %s"
 }

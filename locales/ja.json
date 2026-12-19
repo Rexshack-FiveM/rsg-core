@@ -10,5 +10,6 @@
   "version_outdated": "アップデートがあります: %s -> %s  %s",
   "version_unknown": "バージョンを確認できませんでした (HTTP %s)。",
     "no_waypoint": "先にマップで目的地を設定してください。",
-    "no_ground": "目的地の地面が見つかりませんでした。"
+    "no_ground": "目的地の地面が見つかりませんでした。",
+  "density_status": "密度 %%：交通 %s、駐車 %s、歩行者 %s、シナリオ %s、動物 %s"
 }

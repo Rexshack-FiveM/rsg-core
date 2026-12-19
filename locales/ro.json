@@ -10,5 +10,6 @@
   "version_outdated": "Actualizare disponibilă: %s -> %s  %s",
   "version_unknown": "Nu s-a putut verifica versiunea (HTTP %s).",
     "no_waypoint": "Setează mai întâi un punct pe hartă.",
-    "no_ground": "Nu s-a găsit solul la punctul marcat."
+    "no_ground": "Nu s-a găsit solul la punctul marcat.",
+  "density_status": "Densitate %%: trafic %s, parcate %s, pietoni %s, scenarii %s, animale %s"
 }

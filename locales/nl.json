@@ -10,5 +10,6 @@
   "version_outdated": "Update beschikbaar: %s -> %s  %s",
   "version_unknown": "Kan de versie niet controleren (HTTP %s).",
     "no_waypoint": "Zet eerst een waypoint op de kaart.",
-    "no_ground": "Geen grond gevonden bij je waypoint."
+    "no_ground": "Geen grond gevonden bij je waypoint.",
+  "density_status": "Dichtheid %%: verkeer %s, geparkeerd %s, voetgangers %s, scenario %s, dieren %s"
 }

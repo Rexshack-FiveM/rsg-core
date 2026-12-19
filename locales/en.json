@@ -10,5 +10,6 @@
   "version_outdated": "Update available: %s -> %s  %s",
   "version_unknown": "Could not check the version (HTTP %s).",
     "no_waypoint": "Set a waypoint on the map first.",
-    "no_ground": "Could not find the ground at your waypoint."
+    "no_ground": "Could not find the ground at your waypoint.",
+  "density_status": "Density %%: traffic %s, parked %s, peds %s, scenario %s, animals %s"
 }

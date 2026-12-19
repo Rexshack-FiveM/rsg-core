@@ -10,5 +10,6 @@
   "version_outdated": "Dostępna aktualizacja: %s -> %s  %s",
   "version_unknown": "Nie udało się sprawdzić wersji (HTTP %s).",
     "no_waypoint": "Najpierw ustaw punkt na mapie.",
-    "no_ground": "Nie znaleziono podłoża w wyznaczonym punkcie."
+    "no_ground": "Nie znaleziono podłoża w wyznaczonym punkcie.",
+  "density_status": "Gęstość %%: ruch %s, zaparkowane %s, piesi %s, scenariusze %s, zwierzęta %s"
 }

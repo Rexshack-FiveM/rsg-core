@@ -20,3 +20,14 @@ Config.StarveDamage = 5 -- per empty need
 Config.MedicJobs = { ambulance = true }
 Config.MedicDistance = 3.0
 Config.Hospital = vector4(298.5, -584.5, 43.26, 70.0)
+
+-- World density, in percent: 100 is the game default, 0 removes it. Admins change it live with /density.
+Config.Density = {
+    traffic = 100,     -- moving vehicles
+    parked = 100,      -- parked vehicles
+    pedestrians = 100, -- walking pedestrians
+    scenario = 100,    -- pedestrians doing things (sitting, smoking, ...)
+    animals = 100,     -- ambient animals (dogs, birds, wildlife); players' own pets are never removed
+}
+Config.DensityPersist = true -- keep /density changes across restarts
+Config.AmbientExtras = { cops = true, boats = true, trains = true, garbageTrucks = true } -- false turns that random spawn off

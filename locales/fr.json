@@ -10,5 +10,6 @@
   "version_outdated": "Mise à jour disponible : %s -> %s  %s",
   "version_unknown": "Impossible de vérifier la version (HTTP %s).",
     "no_waypoint": "Placez d'abord un point de passage sur la carte.",
-    "no_ground": "Impossible de trouver le sol au point de passage."
+    "no_ground": "Impossible de trouver le sol au point de passage.",
+  "density_status": "Densité %% : trafic %s, stationnés %s, piétons %s, scénarios %s, animaux %s"
 }
