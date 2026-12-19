@@ -145,6 +145,7 @@ local function setJob(src, name, grade)
     return true
 end
 exports('SetJob', setJob)
+exports('GetJobs', function() return Config.Jobs end) -- name -> { label, grades = { [grade] = label } }
 
 local function changeNeed(d, need, amount)
     d.metadata[need] = math.min(100, math.max(0, d.metadata[need] + amount))
