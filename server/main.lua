@@ -108,6 +108,12 @@ end)
 
 exports('Logout', logout)
 exports('GetPlayerData', function(src) return Players[src] end)
+-- Cheap check for hot paths: GetPlayerData copies the whole record across resources. nil until a character is loaded.
+exports('IsDead', function(src)
+    local d = Players[src]
+    if not d then return nil end
+    return d.metadata.dead == true
+end)
 exports('Save', save)
 exports('SetMetadata', function(src, key, value)
     if Players[src] then Players[src].metadata[key] = value sync(src) end

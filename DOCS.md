@@ -9,7 +9,7 @@ Player data, money, jobs, hunger and thirst, saving, respawn and callbacks.
 Settings: `shared/config.lua`. Language: `setr rsg_locale "en"`.
 
 ## API
-Server exports: `GetPlayerData(src)`, `AddMoney/RemoveMoney(src, account, amount)`, `SetJob(src, name, grade)`, `GetJobs()`, `AddNeed(src, need, amount)`, `SetMetadata(src, key, value)`, `Logout(src)`, `Save(src)`. `GetCharacters`, `CreateCharacter`, `DeleteCharacter`, `Login`, `SetItems` and `SetAppearance` are for the other framework resources.
+Server exports: `GetPlayerData(src)`, `AddMoney/RemoveMoney(src, account, amount)`, `SetJob(src, name, grade)`, `GetJobs()`, `IsDead(src)` (true, false, or nil before login; cheaper than `GetPlayerData`), `AddNeed(src, need, amount)`, `SetMetadata(src, key, value)`, `Logout(src)`, `Save(src)`. `GetCharacters`, `CreateCharacter`, `DeleteCharacter`, `Login`, `SetItems` and `SetAppearance` are for the other framework resources.
 
 Client exports: `GetPlayerData()`, `Notify(msg)`.
 
