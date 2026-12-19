@@ -7,6 +7,16 @@ Config.Jobs = {
     police = { label = 'Police', grades = { [0] = 'Recruit', [1] = 'Officer', [2] = 'Chief' } },
     ambulance = { label = 'EMS', grades = { [0] = 'Trainee', [1] = 'Paramedic', [2] = 'Chief' } },
 }
+-- Players may hold several jobs at once and switch between them. The job they are working is player.job (everything
+-- else in the framework keeps reading that); player.jobs lists every job held with its grade. The default job
+-- (unemployed) is always available and does not count towards MaxJobs.
+Config.MultiJob = {
+    MaxJobs = 3,
+    SwitchCooldown = 30, -- seconds between switches
+    AllowQuit = true,    -- players may give up a job themselves
+    Command = 'jobs',    -- opens the job panel (false for no command)
+    Key = false,         -- default key to open it, for example 'F6' (players can rebind it)
+}
 Config.NeedsInterval = 60000 -- ms between hunger/thirst ticks
 Config.HungerRate = 1
 Config.ThirstRate = 1.5

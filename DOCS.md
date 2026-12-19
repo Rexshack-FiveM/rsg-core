@@ -9,15 +9,22 @@ Player data, money, jobs, hunger and thirst, saving, respawn and callbacks.
 Settings: `shared/config.lua`. Language: `setr rsg_locale "en"`.
 
 ## API
-Server exports: `GetPlayerData(src)`, `AddMoney/RemoveMoney(src, account, amount, reason)` (the optional `reason` string, for example `shop:general` or `transfer:bank_deposit`, is recorded by rsg-economy; reasons starting with `transfer` or `refund` do not count as money created or removed), `SetJob(src, name, grade)`, `GetJobs()`, `IsDead(src)` (true, false, or nil before login; cheaper than `GetPlayerData`), `AddNeed(src, need, amount)`, `SetMetadata(src, key, value)`, `Logout(src)`, `Save(src)`. `GetCharacters`, `CreateCharacter`, `DeleteCharacter`, `Login`, `SetItems` and `SetAppearance` are for the other framework resources.
+Server exports: `GetPlayerData(src)`, `AddMoney/RemoveMoney(src, account, amount, reason)` (the optional `reason` string, for example `shop:general` or `transfer:bank_deposit`, is recorded by rsg-economy; reasons starting with `transfer` or `refund` do not count as money created or removed), `SetJob(src, name, grade)` (works the job and holds it; setting the default job leaves the one being worked), `AddJob`, `RemoveJob(src, name)`, `SwitchJob(src, name)`, `GetPlayerJobs(src)`, `HasJob(src, name, minGrade)` (held, not necessarily active), `GetJobs()`, `IsDead(src)` (true, false, or nil before login; cheaper than `GetPlayerData`), `AddNeed(src, need, amount)`, `SetMetadata(src, key, value)`, `Logout(src)`, `Save(src)`. `GetCharacters`, `CreateCharacter`, `DeleteCharacter`, `Login`, `SetItems` and `SetAppearance` are for the other framework resources.
 
 Client exports: `GetPlayerData()`, `Notify(msg)`.
 
 Server event: `rsg-core:server:moneyChanged (src, account, balance, change)` fires after every money change (rsg-inventory uses it to keep the cash item in step).
 
-Commands (ace restricted): `/givemoney`, `/setjob`, `/tpm`, `/density`.
+Commands (ace restricted): `/givemoney`, `/setjob`, `/addjob`, `/removejob`, `/tpm`, `/density`. Player command: `/jobs`.
 
 Server exports for density: `GetDensity()`, `SetDensity(key, percent)`.
+
+## Multi job
+Characters can hold several jobs. `player.job` is the one being worked (everything else in the framework keeps reading it), `player.jobs` is `{ [name] = grade }` for every job held. The default job (unemployed) is always available and does not count. `Config.MultiJob`: `MaxJobs` (3), `SwitchCooldown` (30 s), `AllowQuit`, `Command` (`jobs`) and `Key` (for example `'F6'`). The `/jobs` panel lists the held jobs; the player can work one or quit it. Switching is refused while dead and during the cooldown.
+- `SetJob(src, name, grade)` works a job and holds it (returns false when the limit is reached and the job is new; `JobLimitReached(src, name)` says whether that was the reason). `AddJob` holds a job without switching, `RemoveJob` drops it (the player becomes unemployed if it was the job worked), `SwitchJob` works a held job, `GetPlayerJobs(src)` returns `{ name, label, grade, gradeLabel, active }` for each job.
+- Event `rsg-core:server:jobChanged (src, newJob, oldJob)` fires whenever the job worked changes. Existing characters are upgraded on login (their current job becomes the first held job).
+- Pay (rsg-economy) and job-locked features follow the job being worked, so players cannot collect two wages at once. Resources that should recognise every held job can use `HasJob`.
+- rsg-admin's Set job action has the modes set, add and remove.
 
 ## Teleport to waypoint
 Set a waypoint on the map, then type `/tpm`. If you are driving, the vehicle comes with you; as a passenger you teleport alone. Over water you arrive at the surface. If no ground or water is found, you are returned to where you started.

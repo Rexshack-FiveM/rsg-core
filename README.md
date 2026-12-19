@@ -18,5 +18,8 @@ See DOCS.md for saving, health and medic commands.
 
 Checks RSG resources for updates on start and with `/rsgversion`. See DOCS.md.
 
+## Multi job
+Players can hold up to `Config.MultiJob.MaxJobs` jobs (default 3) and switch between them with `/jobs`. Staff use `/setjob`, `/addjob` and `/removejob` or the rsg-admin Set job action. Pay and job features follow the job being worked. See DOCS.md.
+
 ## Discord log
 One shared webhook system for every RSG resource: `set rsg_webhook "https://discord.com/api/webhooks/..."` in server.cfg (or one `rsg_webhook_<channel>` per resource), `/webhooktest` to check. Core logs joins and leaves, logins, large money changes, deaths, job changes and resource starts. See DOCS.md.

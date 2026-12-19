@@ -54,6 +54,7 @@ local function logout(src)
     if not Players[src] then return end
     save(src)
     Players[src], spawned[src], deadSince[src] = nil, nil, nil
+    if RSGJobsLeft then RSGJobsLeft(src) end
     local state = Player(src).state
     state:set('hunger', nil, true)
     state:set('thirst', nil, true)
@@ -76,7 +77,7 @@ exports('CreateCharacter', function(src, slot, charinfo, appearance)
     local d = {
         citizenid = newCitizenId(), charinfo = charinfo, appearance = appearance,
         money = { cash = Config.StartMoney.cash, bank = Config.StartMoney.bank },
-        job = { name = Config.DefaultJob.name, label = Config.DefaultJob.label, grade = Config.DefaultJob.grade },
+        job = { name = Config.DefaultJob.name, label = Config.DefaultJob.label, grade = Config.DefaultJob.grade }, jobs = {},
         metadata = { hunger = 100, thirst = 100, health = Config.MaxHealth, dead = false }, items = {},
     }
     local ok = pcall(MySQL.insert.await, 'INSERT INTO rsg_characters (citizenid, license, slot, data) VALUES (?, ?, ?, ?)',
@@ -99,6 +100,7 @@ exports('Login', function(src, citizenid)
     if not ok or not raw or license(src) ~= owner or Players[src] then return false end
     local d = json.decode(raw)
     d.items = d.items or {}
+    RSGNormaliseJobs(d)
     d.metadata.health = d.metadata.health or Config.MaxHealth
     d.metadata.dead = d.metadata.dead == true
     Players[src] = d
@@ -146,17 +148,9 @@ local function positive(n) return math.type(n) == 'integer' and n > 0 end
 exports('AddMoney', function(src, account, amount, reason) return positive(amount) and money(src, account, amount, reason, GetInvokingResource()) end)
 exports('RemoveMoney', function(src, account, amount, reason) return positive(amount) and money(src, account, -amount, reason, GetInvokingResource()) end)
 
-local function setJob(src, name, grade)
-    local d, job = Players[src], Config.Jobs[name]
-    if not d or not job or not job.grades[grade] then return false end
-    local old = d.job
-    d.job = { name = name, label = job.label, grade = grade }
-    sync(src)
-    RSGLog('core', 'job', { src = src, title = 'Job changed', level = 'info', fields = {
-        { name = 'From', value = old and ('%s (%s)'):format(old.label, old.grade) or '-' }, { name = 'To', value = ('%s (%s)'):format(job.label, grade) } } })
-    return true
-end
-exports('SetJob', setJob)
+-- Jobs: see server/jobs.lua (setJob, AddJob, RemoveJob, SwitchJob and the job panel).
+RSGSync = sync -- used by server/jobs.lua
+
 exports('GetJobs', function() return Config.Jobs end) -- name -> { label, grades = { [grade] = label } }
 
 local function changeNeed(d, need, amount)
@@ -277,8 +271,18 @@ RegisterCommand('givemoney', function(src, a)
 end, true)
 
 RegisterCommand('setjob', function(src, a)
-    local ok = setJob(tonumber(a[1]), a[2], math.tointeger(tonumber(a[3] or 0)))
-    reply(src, ok and L('done') or L('usage', '/setjob [id] [job] [grade]'))
+    local ok, err = RSGJobs.set(tonumber(a[1]), a[2], math.tointeger(tonumber(a[3] or 0)))
+    reply(src, ok and L('done') or err == 'max_jobs' and L('job_max', Config.MultiJob.MaxJobs) or L('usage', '/setjob [id] [job] [grade]'))
+end, true)
+
+-- Admin: /addjob [id] [job] [grade] gives an extra job without switching to it, /removejob [id] [job] takes one away.
+RegisterCommand('addjob', function(src, a)
+    local ok, err = RSGJobs.add(tonumber(a[1]), a[2], math.tointeger(tonumber(a[3] or 0)))
+    reply(src, ok and L('done') or err == 'max_jobs' and L('job_max', Config.MultiJob.MaxJobs) or L('usage', '/addjob [id] [job] [grade]'))
+end, true)
+RegisterCommand('removejob', function(src, a)
+    local ok = RSGJobs.remove(tonumber(a[1]), a[2])
+    reply(src, ok and L('done') or L('usage', '/removejob [id] [job]'))
 end, true)
 
 -- Admin: /revive [id], or yourself with no id.
