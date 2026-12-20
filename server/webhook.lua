@@ -3,7 +3,7 @@
 local C = Config.Webhooks
 local COLORS = { info = 0x5B8DEF, success = 0x34D399, warn = 0xFBBF24, alert = 0xF87171, admin = 0xA78BFA }
 local ZW = '\226\128\139' -- zero width space: stops @everyone and @here from ever pinging
-local queues, blocked, inflight, dropped, warned, due = {}, {}, {}, {}, {}, {}
+local queues, blocked, inflight, dropped, warned = {}, {}, {}, {}, {}
 
 local function now() return GetGameTimer() end
 

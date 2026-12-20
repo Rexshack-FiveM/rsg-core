@@ -9,11 +9,11 @@ Player data, money, jobs, hunger and thirst, saving, respawn and callbacks.
 Settings: `shared/config.lua`. Language: `setr rsg_locale "en"`.
 
 ## API
-Server exports: `GetPlayerData(src)`, `AddMoney/RemoveMoney(src, account, amount, reason)` (the optional `reason` string, for example `shop:general` or `transfer:bank_deposit`, is recorded by rsg-economy; reasons starting with `transfer` or `refund` do not count as money created or removed), `SetJob(src, name, grade)` (works the job and holds it; setting the default job leaves the one being worked), `AddJob`, `RemoveJob(src, name)`, `SwitchJob(src, name)`, `GetPlayerJobs(src)`, `HasJob(src, name, minGrade)` (held, not necessarily active), `GetJobs()`, `IsDead(src)` (true, false, or nil before login; cheaper than `GetPlayerData`), `AddNeed(src, need, amount)`, `SetMetadata(src, key, value)`, `Logout(src)`, `Save(src)`. `GetCharacters`, `CreateCharacter`, `DeleteCharacter`, `Login`, `SetItems` and `SetAppearance` are for the other framework resources.
+Server exports: `GetPlayerData(src)`, `AddMoney/RemoveMoney(src, account, amount, reason)` (the optional `reason` string, for example `shop:general` or `transfer:bank_deposit`, is recorded by rsg-economy; reasons starting with `transfer` or `refund` do not count as money created or removed), `SetJob(src, name, grade)` (works the job and holds it; setting the default job leaves the one being worked), `AddJob`, `RemoveJob(src, name)`, `SwitchJob(src, name)`, `GetPlayerJobs(src)`, `HasJob(src, name, minGrade)` (held, not necessarily active), `GetJobs()`, `IsDead(src)` (true, false, or nil before login; cheaper than `GetPlayerData`), `GetJob(src)`, `GetCitizenId(src)` and `GetMoney(src, account)` (cheap reads that do not copy the whole record, use them in per-request checks), `AddNeed(src, need, amount)`, `SetMetadata(src, key, value)`, `Logout(src)`, `Save(src)`. `GetCharacters`, `CreateCharacter`, `DeleteCharacter`, `Login`, `SetItems` and `SetAppearance` are for the other framework resources.
 
 Client exports: `GetPlayerData()`, `Notify(msg)`.
 
-Server event: `rsg-core:server:moneyChanged (src, account, balance, change)` fires after every money change (rsg-inventory uses it to keep the cash item in step).
+Server event: `rsg-core:server:moneyChanged (src, account, balance, change, reason, by, citizenid)` fires after every money change (rsg-inventory uses it to keep the cash item in step). Balances above `Config.MaxBalance` (2,000,000,000) are refused. Other server-only events (clients cannot fire them): `rsg-core:server:playerSpawned (src)` after a character is placed, `rsg-core:server:respawned (src)` after a respawn or revive, and `rsg-core:server:characterDeleted (citizenid)` after a character is deleted (rsg-phone, rsg-banking, rsg-inventory and rsg-dealership clear their data for it).
 
 Commands (ace restricted): `/givemoney`, `/setjob`, `/addjob`, `/removejob`, `/tpm`, `/density`. Player command: `/jobs`.
 
@@ -36,19 +36,20 @@ Controls traffic, parked cars, pedestrians, scenario pedestrians and ambient ani
 - `/density` shows the current values.
 - `/density [traffic|parked|pedestrians|scenario|animals|all] [0-100]` changes one value, or all of them, live.
 - `/density reset` restores the values in the config.
-- Changes are sent to every player at once and to players who join later. With `DensityPersist` they are kept across restarts (resource key-value store); `reset` clears them back to the config.
+- Changes are sent to every player at once and to players who join later. With `DensityPersist` they are kept across restarts (table `rsg_core_settings`, created automatically; an old key-value value is migrated once); `reset` clears them back to the config.
 - Lowering a value stops new spawns straight away; ones already in the world despawn as the game cycles them. Animals are thinned out by the script, ambient only: pets and animals spawned by scripts are never removed.
 - From other resources: `exports['rsg-core']:SetDensity('traffic', 30)`.
 
 ## Health and death
 - Health and death are saved with the character, so relogging does not heal or revive.
 - While hunger or thirst is 0 the player takes damage until they eat or drink.
+- The server checks a death report against the ped's real health; a false report is refused and flagged to rsg-anticheat as `fake_death`.
 - A downed player waits for a medic, or presses E to respawn after `RespawnSeconds`.
 - Medic commands (job in `MedicJobs`): `/medrevive`, `/medheal` on the closest player. Admin: `/revive [id]`, `/kill [id]` (no id means yourself).
 - Server export: `Revive(src)`. A custom character resource must trigger the client event `rsg-core:client:spawned` after placing the player.
 
 ## Database
-`rsg_characters`
+`rsg_characters`, `rsg_core_settings` (saved world density)
 
 ## Languages
 en, de, el, es, fr, ja, nl, pl, pt-br, ro
@@ -106,3 +107,9 @@ Add the channel name to `Config.Webhooks.Channels` so `/webhooktest` knows it, a
 
 ## Economy helper
 `@rsg-core/shared/economy.lua` (add it to `server_scripts`) gives a global `Economy` that talks to rsg-economy when it is running and does nothing when it is not: `Price(category, base, item)` (categories `shop`, `fare`, `service`; `shop` and `service` include the sales tax), `Collect(total, reason)` (moves the sales-tax part of a sale to the treasury), `Fee(kind, amount)` (`transfer` or `withdraw`), `Deposit(amount, reason)`, `Demand(item, count)` and `Treasury()`. `rsg-core:server:moneyChanged` now passes `(src, account, balance, amount, reason, resource)`.
+
+## Needs sync
+The hunger and thirst tick sends only the two values (`rsg-core:client:needs`) and updates `PlayerData.metadata` in place; the full record is sent only when something else changes.
+
+## Colour blindness
+Good and bad states use a teal and an orange (and a vermillion for solid buttons with white text) instead of green and red, so they stay apart for red-green colour blindness. State is also shown by a sign, symbol, label or position, not by colour alone.

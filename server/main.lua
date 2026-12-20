@@ -38,6 +38,16 @@ local function sync(src)
     state:set('thirst', data.metadata.thirst, true)
 end
 
+-- The needs tick only changes hunger and thirst, so it sends just those instead of the whole record every time.
+local function syncNeeds(src)
+    local data = Players[src]
+    if not data then return end
+    TriggerClientEvent('rsg-core:client:needs', src, data.metadata.hunger, data.metadata.thirst)
+    local state = Player(src).state
+    state:set('hunger', data.metadata.hunger, true)
+    state:set('thirst', data.metadata.thirst, true)
+end
+
 -- Never yields, so it is safe inside loops over Players and while the resource is stopping.
 local function save(src)
     local d = Players[src]
@@ -87,7 +97,10 @@ end)
 
 exports('DeleteCharacter', function(src, citizenid)
     if Players[src] then return false end
-    return MySQL.update.await('DELETE FROM rsg_characters WHERE citizenid = ? AND license = ?', { citizenid, license(src) }) == 1
+    local ok = MySQL.update.await('DELETE FROM rsg_characters WHERE citizenid = ? AND license = ?', { citizenid, license(src) }) == 1
+    -- Lets every resource drop what it stored for the character (phone number, bank history, personal stashes, cars).
+    if ok then TriggerEvent('rsg-core:server:characterDeleted', citizenid) end
+    return ok
 end)
 
 exports('Login', function(src, citizenid)
@@ -117,6 +130,19 @@ exports('IsDead', function(src)
     if not d then return nil end
     return d.metadata.dead == true
 end)
+-- Cheap reads for hot paths (GetPlayerData copies the whole record, tattoos and items included).
+exports('GetJob', function(src)
+    local d = Players[src]
+    return d and d.job or nil
+end)
+exports('GetCitizenId', function(src)
+    local d = Players[src]
+    return d and d.citizenid or nil
+end)
+exports('GetMoney', function(src, account)
+    local d = Players[src]
+    return d and d.money[account] or nil
+end)
 exports('Save', save)
 exports('SetMetadata', function(src, key, value)
     if Players[src] then Players[src].metadata[key] = value sync(src) end
@@ -138,10 +164,11 @@ end)
 -- A reason starting with 'transfer' or 'refund' is not counted as money created or removed.
 local function money(src, account, amount, reason, by)
     local d = Players[src]
-    if not d or d.money[account] == nil or d.money[account] + amount < 0 then return false end
+    if not d or d.money[account] == nil or d.money[account] + amount < 0 or d.money[account] + amount > Config.MaxBalance then return false end
     d.money[account] = d.money[account] + amount
     sync(src)
-    TriggerEvent('rsg-core:server:moneyChanged', src, account, d.money[account], amount, type(reason) == 'string' and reason:sub(1, 40) or nil, by)
+    -- citizenid is passed so listeners (rsg-economy) need no GetPlayerData, which copies the whole record across resources.
+    TriggerEvent('rsg-core:server:moneyChanged', src, account, d.money[account], amount, type(reason) == 'string' and reason:sub(1, 40) or nil, by, d.citizenid)
     return true
 end
 local function positive(n) return math.type(n) == 'integer' and n > 0 end
@@ -161,7 +188,7 @@ exports('AddNeed', function(src, need, amount)
     local d = Players[src]
     if not d or (need ~= 'hunger' and need ~= 'thirst') or type(amount) ~= 'number' then return false end
     changeNeed(d, need, amount)
-    sync(src)
+    syncNeeds(src)
     return true
 end)
 
@@ -171,7 +198,7 @@ CreateThread(function()
         for src, d in pairs(Players) do
             changeNeed(d, 'hunger', -Config.HungerRate)
             changeNeed(d, 'thirst', -Config.ThirstRate)
-            sync(src)
+            syncNeeds(src)
         end
     end
 end)
@@ -193,12 +220,27 @@ RegisterNetEvent('rsg-core:server:spawned', function()
     if not d or spawned[src] then return end
     spawned[src] = true
     if d.metadata.dead then deadSince[src] = GetGameTimer() end
+    -- Server-only event (not a net event), so a client cannot fire it: rsg-anticheat uses it to give movement grace.
+    TriggerEvent('rsg-core:server:playerSpawned', src)
 end)
 
 RegisterNetEvent('rsg-core:server:died', function()
     local src = source
     local d = Players[src]
     if not d or not spawned[src] or d.metadata.dead then return end
+    -- The client only reports a death; believe it when the server sees the ped down as well. Without this a player
+    -- could report a death, wait out the timer and respawn at the hospital as a free teleport, heal and needs refill.
+    local ped = GetPlayerPed(src)
+    if ped == 0 or GetEntityHealth(ped) > 105 then
+        Wait(1500) -- the health may not have reached the server yet
+        ped = GetPlayerPed(src)
+        if Players[src] ~= d or d.metadata.dead then return end
+        local health = ped ~= 0 and GetEntityHealth(ped) or 0
+        if health > 105 then
+            if GetResourceState('rsg-anticheat') == 'started' then exports['rsg-anticheat']:Flag(src, 'fake_death', ('reported death at health %d'):format(health)) end
+            return
+        end
+    end
     d.metadata.dead, d.metadata.health, deadSince[src] = true, 0, GetGameTimer()
     sync(src)
     save(src)
@@ -214,6 +256,7 @@ RegisterNetEvent('rsg-core:server:respawn', function()
     d.metadata.thirst = math.max(d.metadata.thirst, Config.RespawnNeeds)
     local h = Config.Hospital
     revive(src, Config.MaxHealth, { x = h.x, y = h.y, z = h.z, w = h.w })
+    TriggerEvent('rsg-core:server:respawned', src) -- server-only, like playerSpawned
     RSGLog('core', 'respawn', { src = src, title = 'Player respawned at the hospital', level = 'info' })
 end)
 
@@ -266,7 +309,11 @@ end
 -- Restricted commands: grant with "add_ace group.admin command allow" in server.cfg.
 RegisterCommand('givemoney', function(src, a)
     local id, amount = tonumber(a[1]), math.tointeger(tonumber(a[3]))
-    local ok = id and positive(amount) and money(id, a[2], amount)
+    local ok = id and positive(amount) and money(id, a[2], amount, 'admin', 'rsg-core')
+    if ok then
+        RSGLog('core', 'givemoney', { src = src > 0 and src or nil, target = id, title = 'Admin gave money', level = 'admin',
+            text = src == 0 and 'Run from the server console.' or nil, fields = { { name = 'Account', value = tostring(a[2]) }, { name = 'Amount', value = '$' .. amount } } })
+    end
     reply(src, ok and L('done') or L('usage', '/givemoney [id] [cash|bank] [amount]'))
 end, true)
 

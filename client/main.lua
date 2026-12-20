@@ -17,6 +17,12 @@ RegisterNetEvent('rsg-core:client:playerData', function(data)
     if first then TriggerEvent('rsg-core:client:playerLoaded', data) end
 end)
 
+-- Hunger and thirst ticks update the record in place (everyone holding PlayerData sees it) instead of resending all of it.
+RegisterNetEvent('rsg-core:client:needs', function(hunger, thirst)
+    if not PlayerData or not PlayerData.metadata then return end
+    PlayerData.metadata.hunger, PlayerData.metadata.thirst = tonumber(hunger) or 0, tonumber(thirst) or 0
+end)
+
 local spawned, dead, respawnAt = false, false, 0
 
 local function setHealth(value)

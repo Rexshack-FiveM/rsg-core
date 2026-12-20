@@ -1,6 +1,7 @@
 Config = {}
 Config.VersionOwner = 'Rexshack-FiveM' -- GitHub account the version check reads from
 Config.StartMoney = { cash = 500, bank = 5000 }
+Config.MaxBalance = 2000000000 -- the most any single account may hold; AddMoney is refused above this (database columns are 32 bit)
 Config.DefaultJob = { name = 'unemployed', label = 'Civilian', grade = 0 }
 Config.Jobs = {
     unemployed = { label = 'Civilian', grades = { [0] = 'Freelancer' } },

@@ -3,26 +3,55 @@ local density = {}
 
 local function clamp(v) return math.max(0.0, math.min(100.0, v)) end
 
-local function load()
-    local saved = Config.DensityPersist and GetResourceKvpString('density')
-    saved = saved and json.decode(saved) or {}
-    for _, k in ipairs(KEYS) do
-        local v = tonumber(saved[k])
-        if v == nil then v = tonumber(Config.Density[k]) end
-        density[k] = clamp(v or 100.0)
-    end
+-- The config values first; the saved ones (table rsg_core_settings) replace them once the database is ready.
+local function defaults()
+    for _, k in ipairs(KEYS) do density[k] = clamp(tonumber(Config.Density[k]) or 100.0) end
 end
-load()
+defaults()
+
+local function save()
+    if not Config.DensityPersist then return end
+    MySQL.update('INSERT INTO rsg_core_settings (name, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = VALUES(value)', { 'density', json.encode(density) })
+end
 
 local function publish()
-    if Config.DensityPersist then SetResourceKvp('density', json.encode(density)) end
+    save()
     TriggerClientEvent('rsg-core:client:density', -1, density)
 end
 
--- Each client asks once when it starts, so late joiners get the current values.
-RegisterNetEvent('rsg-core:server:requestDensity', function()
-    TriggerClientEvent('rsg-core:client:density', source, density)
+MySQL.ready(function()
+    MySQL.query.await([[CREATE TABLE IF NOT EXISTS rsg_core_settings (
+        name VARCHAR(40) NOT NULL PRIMARY KEY,
+        value TEXT NOT NULL
+    )]])
+    if not Config.DensityPersist then return end
+    local raw = MySQL.scalar.await('SELECT value FROM rsg_core_settings WHERE name = ?', { 'density' })
+    if not raw then
+        -- One-time move from the old key-value store (earlier versions kept the values there; server state belongs in SQL).
+        raw = GetResourceKvpString('density')
+        if raw then
+            DeleteResourceKvp('density')
+            MySQL.update('INSERT INTO rsg_core_settings (name, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = VALUES(value)', { 'density', raw })
+        end
+    end
+    local ok, saved = pcall(json.decode, raw or '{}')
+    if not ok or type(saved) ~= 'table' then return end
+    for _, k in ipairs(KEYS) do
+        local v = tonumber(saved[k])
+        if v then density[k] = clamp(v) end
+    end
+    TriggerClientEvent('rsg-core:client:density', -1, density)
 end)
+
+-- Each client asks once when it starts, so late joiners get the current values (at most once every 5 seconds each).
+local asked = {}
+RegisterNetEvent('rsg-core:server:requestDensity', function()
+    local src, now = source, GetGameTimer()
+    if asked[src] and now - asked[src] < 5000 then return end
+    asked[src] = now
+    TriggerClientEvent('rsg-core:client:density', src, density)
+end)
+AddEventHandler('playerDropped', function() asked[source] = nil end)
 
 exports('GetDensity', function() return density end)
 
@@ -58,7 +87,7 @@ RegisterCommand('density', function(src, a)
     local usage = '/density [traffic|parked|pedestrians|scenario|animals|all] [0-100] | reset'
     if not a[1] then return reply(src, status()) end
     if a[1] == 'reset' then
-        for _, k in ipairs(KEYS) do density[k] = clamp(tonumber(Config.Density[k]) or 100.0) end
+        defaults()
         publish()
         return reply(src, status())
     end

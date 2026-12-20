@@ -6,3 +6,7 @@ CREATE TABLE IF NOT EXISTS rsg_characters (
         updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         UNIQUE KEY license_slot (license, slot)
     );
+CREATE TABLE IF NOT EXISTS rsg_core_settings (
+        name VARCHAR(40) NOT NULL PRIMARY KEY,
+        value TEXT NOT NULL
+    );
