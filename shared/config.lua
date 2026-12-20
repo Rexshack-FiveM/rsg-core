@@ -34,9 +34,9 @@ Config.Hospital = vector4(298.5, -584.5, 43.26, 70.0)
 
 -- World density, in percent: 100 is the game default, 0 removes it. Admins change it live with /density.
 Config.Density = {
-    traffic = 100,     -- moving vehicles
-    parked = 100,      -- parked vehicles
-    pedestrians = 100, -- walking pedestrians
+    traffic = 10,       -- moving vehicles
+    parked = 10,        -- parked vehicles
+    pedestrians = 10, -- walking pedestrians
     scenario = 100,    -- pedestrians doing things (sitting, smoking, ...)
     animals = 100,     -- ambient animals (dogs, birds, wildlife); players' own pets are never removed
 }
