@@ -1,7 +1,7 @@
 fx_version 'cerulean'
 game 'gta5'
 name 'rsg-core'
-version '2.8.0'
+version '2.9.0'
 repository 'https://github.com/Rexshack-FiveM/rsg-core'
 description 'RSG core for FiveM for GTA V Enhanced'
 shared_scripts { 'shared/config.lua', 'shared/locale.lua', 'shared/callback.lua' }
