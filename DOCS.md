@@ -113,3 +113,9 @@ The hunger and thirst tick sends only the two values (`rsg-core:client:needs`) a
 
 ## Colour blindness
 Good and bad states use a teal and an orange (and a vermillion for solid buttons with white text) instead of green and red, so they stay apart for red-green colour blindness. State is also shown by a sign, symbol, label or position, not by colour alone.
+
+## Health regeneration while starving (2.7.2)
+`client/main.lua` checks hunger and thirst once a second. While either is 0 the player's native health recharge multiplier is 0, so `Config.StarveDamage` sticks; otherwise it is the game's default 1.0. Other scripts that change the recharge multiplier may conflict.
+
+## Revive and needs (2.8.0)
+`Revive(src, fillNeeds)`: with `fillNeeds` true hunger and thirst are set to 100 before the player is revived. Used by `/revive` and the rsg-admin Revive action. `/medrevive` keeps the needs as they are, and the hospital respawn only raises them to `Config.RespawnNeeds`.

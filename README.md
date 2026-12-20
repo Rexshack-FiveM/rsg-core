@@ -23,3 +23,9 @@ Players can hold up to `Config.MultiJob.MaxJobs` jobs (default 3) and switch bet
 
 ## Discord log
 One shared webhook system for every RSG resource: `set rsg_webhook "https://discord.com/api/webhooks/..."` in server.cfg (or one `rsg_webhook_<channel>` per resource), `/webhooktest` to check. Core logs joins and leaves, logins, large money changes, deaths, job changes and resource starts. See DOCS.md.
+
+## 2.7.2: starvation damage no longer regenerates
+GTA's native health regeneration refilled players to about 50% health while starving or dehydrated. It is now switched off (`SetPlayerHealthRechargeMultiplier` 0) while hunger or thirst is 0 and restored once both are above 0.
+
+## 2.8.0: staff revive refills food and water
+`/revive` and the rsg-admin Revive button now set hunger and thirst to 100 as well as health. `exports['rsg-core']:Revive(src, fillNeeds)` takes the new optional second argument (default false, so the medic revive and the hospital respawn are unchanged).

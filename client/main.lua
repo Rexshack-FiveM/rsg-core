@@ -124,6 +124,21 @@ RegisterNetEvent('rsg-core:client:starve', function(damage)
     SetEntityHealth(ped, math.max(0, GetEntityHealth(ped) - damage))
 end)
 
+-- GTA's own health regeneration refills the ped up to about half health. While starving or dehydrated it is switched off, so the
+-- damage from the empty need is not undone; it comes back as soon as both needs are above zero.
+CreateThread(function()
+    local off = false
+    while true do
+        Wait(1000)
+        local m = PlayerData and PlayerData.metadata
+        local empty = spawned and not dead and m and ((tonumber(m.hunger) or 100) <= 0 or (tonumber(m.thirst) or 100) <= 0) or false
+        if empty ~= off then
+            off = empty
+            SetPlayerHealthRechargeMultiplier(PlayerId(), off and 0.0 or 1.0)
+        end
+    end
+end)
+
 local function helpText(msg)
     BeginTextCommandDisplayHelp('STRING')
     AddTextComponentSubstringPlayerName(msg)

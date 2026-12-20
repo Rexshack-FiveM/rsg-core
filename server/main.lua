@@ -204,15 +204,16 @@ CreateThread(function()
 end)
 
 -- Health, death and starvation. 'spawned' stops the creator ped's health being recorded.
-local function revive(src, health, coords)
+local function revive(src, health, coords, fillNeeds)
     local d = Players[src]
     if not d then return false end
+    if fillNeeds then d.metadata.hunger, d.metadata.thirst = 100, 100 end -- staff revive: back on full food and water
     d.metadata.dead, d.metadata.health, deadSince[src] = false, health, nil
     sync(src)
     TriggerClientEvent('rsg-core:client:revive', src, health, coords)
     return true
 end
-exports('Revive', function(src) return revive(src, Config.ReviveHealth) end)
+exports('Revive', function(src, fillNeeds) return revive(src, Config.ReviveHealth, nil, fillNeeds == true) end)
 
 RegisterNetEvent('rsg-core:server:spawned', function()
     local src = source
@@ -335,7 +336,7 @@ end, true)
 -- Admin: /revive [id], or yourself with no id.
 RegisterCommand('revive', function(src, a)
     local id = math.tointeger(tonumber(a[1] or src))
-    local ok = id and revive(id, Config.MaxHealth)
+    local ok = id and revive(id, Config.MaxHealth, nil, true)
     reply(src, ok and L('done') or L('usage', '/revive [id]'))
 end, true)
 
