@@ -1,12 +1,12 @@
 fx_version 'cerulean'
 game 'gta5'
 name 'rsg-core'
-version '2.10.0'
+version '2.11.0'
 repository 'https://github.com/Rexshack-FiveM/rsg-core'
 description 'RSG core for FiveM for GTA V Enhanced'
-shared_scripts { 'shared/config.lua', 'shared/locale.lua', 'shared/callback.lua' }
-client_scripts { 'client/main.lua', 'client/density.lua', 'client/jobs.lua' }
-server_scripts { '@oxmysql/lib/MySQL.lua', 'server/webhook.lua', 'server/main.lua', 'server/jobs.lua', 'server/density.lua', 'server/version.lua' }
+shared_scripts { 'shared/config.lua', 'shared/locale.lua', 'shared/callback.lua', 'shared/notify.lua' }
+client_scripts { 'client/notify.lua', 'client/main.lua', 'client/density.lua', 'client/jobs.lua' }
+server_scripts { '@oxmysql/lib/MySQL.lua', 'server/webhook.lua', 'server/main.lua', 'server/notify.lua', 'server/jobs.lua', 'server/density.lua', 'server/version.lua' }
 ui_page 'html/index.html'
 files { 'html/*', 'locales/*.json', 'shared/locale.lua', 'shared/callback.lua', 'shared/economy.lua' }
 dependency 'oxmysql'

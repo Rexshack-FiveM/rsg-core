@@ -11,11 +11,13 @@ Settings: `shared/config.lua`. Language: `setr rsg_locale "en"`.
 ## API
 Server exports: `GetPlayerData(src)`, `AddMoney/RemoveMoney(src, account, amount, reason)` (the optional `reason` string, for example `shop:general` or `transfer:bank_deposit`, is recorded by rsg-economy; reasons starting with `transfer` or `refund` do not count as money created or removed), `SetJob(src, name, grade)` (works the job and holds it; setting the default job leaves the one being worked), `AddJob`, `RemoveJob(src, name)`, `SwitchJob(src, name)`, `GetPlayerJobs(src)`, `HasJob(src, name, minGrade)` (held, not necessarily active), `GetJobs()`, `IsDead(src)` (true, false, or nil before login; cheaper than `GetPlayerData`), `GetJob(src)`, `GetCitizenId(src)` and `GetMoney(src, account)` (cheap reads that do not copy the whole record, use them in per-request checks), `AddNeed(src, need, amount)`, `SetMetadata(src, key, value)`, `Logout(src)`, `Save(src)`. `GetCharacters`, `CreateCharacter`, `DeleteCharacter`, `Login`, `SetItems` and `SetAppearance` are for the other framework resources.
 
-Client exports: `GetPlayerData()`, `Notify(msg)`.
+Client exports: `GetPlayerData()`, `Notify(msg | data, type, duration)` (see Notifications below).
+
+Server exports for notifications: `Notify`, `NotifyMany`, `NotifyAll`, `NotifyJob`, `NotifyUpdate`, `NotifyDismiss`, `NotifyClear` (see Notifications below).
 
 Server event: `rsg-core:server:moneyChanged (src, account, balance, change, reason, by, citizenid)` fires after every money change (rsg-inventory uses it to keep the cash item in step). Balances above `Config.MaxBalance` (2,000,000,000) are refused. Other server-only events (clients cannot fire them): `rsg-core:server:playerSpawned (src)` after a character is placed, `rsg-core:server:respawned (src)` after a respawn or revive, and `rsg-core:server:characterDeleted (citizenid)` after a character is deleted (rsg-phone, rsg-banking, rsg-inventory and rsg-dealership clear their data for it).
 
-Commands (ace restricted): `/givemoney`, `/setjob`, `/addjob`, `/removejob`, `/tpm`, `/density`. Player command: `/jobs`.
+Commands (ace restricted): `/givemoney`, `/setjob`, `/addjob`, `/removejob`, `/tpm`, `/density`. Player commands: `/jobs`, `/notifications`, `/dnd`. Staff also have `/notify`.
 
 Server exports for density: `GetDensity()`, `SetDensity(key, percent)`.
 
@@ -119,3 +121,57 @@ Good and bad states use a teal and an orange (and a vermillion for solid buttons
 
 ## Revive and needs (2.8.0)
 `Revive(src, fillNeeds)`: with `fillNeeds` true hunger and thirst are set to 100 before the player is revived. Used by `/revive` and the rsg-admin Revive action. `/medrevive` keeps the needs as they are, and the hospital respawn only raises them to `Config.RespawnNeeds`.
+
+## Notifications (2.11.0)
+One notification system for the whole framework. Toasts and the history panel are drawn by rsg-core's NUI, which never takes input focus (the panel keeps push-to-talk working). `Config.Notify` holds the settings; players keep their own position, sound and do-not-disturb choice (client KVP).
+
+### Client exports
+```lua
+exports['rsg-core']:Notify('Saved')                                  -- plain text, info
+exports['rsg-core']:Notify('Saved', 'success', 3000)                 -- text, type, duration in ms
+exports['rsg-core']:Notify({
+    id = 'download',            -- optional: the same id replaces the toast instead of adding another
+    title = 'Download',         -- up to 60 characters
+    description = 'Starting',   -- up to 300 characters ('text' and 'message' also work)
+    type = 'info',              -- info, success, warn, error
+    duration = 5000,            -- ms; 0 stays until dismissed
+    icon = 'money',             -- info, success, warn, error, bell, money, car, briefcase, heart, phone, mail, lock, star, shield
+    position = 'top-right',     -- top-right, top-left, top, bottom-right, bottom-left, bottom (default: the player's choice)
+    sound = false,              -- false for no sound
+    priority = true,            -- shown even when the player is in do not disturb
+    progress = true,            -- show the time-left bar
+    value = 40,                 -- 0-100: a progress bar instead of the timer
+})
+exports['rsg-core']:NotifyUpdate('download', { description = 'Halfway', value = 50 })  -- change one still on screen; value 100 closes it after 2.5 s
+exports['rsg-core']:NotifyDismiss('download')
+exports['rsg-core']:NotifyClear()
+exports['rsg-core']:OpenNotifications()          -- the history and settings panel
+exports['rsg-core']:SetDoNotDisturb(true)        -- and IsDoNotDisturb()
+```
+Do not disturb hides info and success toasts (they still go to the history). Warnings, errors and `priority` notifications always show. Identical notifications without an id are merged into one with a counter (`Config.Notify.Stack`). Each corner shows at most `MaxVisible`; the oldest goes first.
+
+### Server exports
+All of them validate the target and clean the data; they return false or 0 when nothing was sent. A client can never trigger them.
+```lua
+exports['rsg-core']:Notify(src, data, kind, duration)       -- data is text or the table above
+exports['rsg-core']:NotifyMany({ 1, 2, 3 }, data)           -- returns how many were reached
+exports['rsg-core']:NotifyAll(data)
+exports['rsg-core']:NotifyJob('police', data, includeHeld)  -- players working that job (includeHeld: everyone who holds it); returns how many
+exports['rsg-core']:NotifyUpdate(src, id, data)
+exports['rsg-core']:NotifyDismiss(src, id)
+exports['rsg-core']:NotifyClear(src)
+```
+The old way still works: `TriggerClientEvent('rsg-core:client:notify', src, 'text')` (a string or a table). Anything that does not fit (unknown type, icon or position, too long, control characters) is corrected or dropped by `shared/notify.lua` before it reaches the NUI; text is shown as plain text only.
+
+### Commands
+- `/notifications` opens the history (last `Config.Notify.History`) and settings; `/dnd` toggles do not disturb. Both can be renamed or switched off (`Command`, `DndCommand`), and `Key` gives the panel a rebindable key.
+- Staff (ace restricted): `/notify [id|all] [info|success|warn|error] [text]`. Logged to the Discord channel `core` (event `notify`, admin level) when `LogAdmin` is on. Exports are not logged.
+
+### Notes
+- `Config.Notify.Mode = 'feed'` falls back to the plain GTA feed.
+- The sounds in `Config.Notify.Sounds` and the layout have not been checked in game. The toasts share the screen with rsg-hud, so pick the corner that suits your HUD.
+- Types are told apart by icon shape and a text label as well as colour (red-green colour blind safe).
+- New locale keys: `notify_*` (all 10 languages).
+
+## Support
+https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

@@ -29,3 +29,9 @@ GTA's native health regeneration refilled players to about 50% health while star
 
 ## 2.8.0: staff revive refills food and water
 `/revive` and the rsg-admin Revive button now set hunger and thirst to 100 as well as health. `exports['rsg-core']:Revive(src, fillNeeds)` takes the new optional second argument (default false, so the medic revive and the hospital respawn are unchanged).
+
+## 2.11.0: notification system
+`exports['rsg-core']:Notify` now draws stacked toasts (info, success, warning, error) in the top right, with an icon, a title and text, a time-left bar, a sound, a x2/x3 counter for repeats and a dismiss button. Players open a history and settings panel with `/notifications` (position, sound, do not disturb) and toggle do not disturb with `/dnd`. Plain strings still work, so no existing resource needs changing. Other resources can send from the client or the server, to one player, a list, everyone or a job, and can update a notification that is still on screen (progress bars, countdowns). Staff use `/notify [id|all] [type] [text]`. Settings: `Config.Notify`. See DOCS.md.
+
+## Support
+https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

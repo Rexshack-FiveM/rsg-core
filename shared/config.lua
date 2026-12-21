@@ -18,6 +18,29 @@ Config.MultiJob = {
     Command = 'jobs',    -- opens the job panel (false for no command)
     Key = false,         -- default key to open it, for example 'F6' (players can rebind it)
 }
+-- Notifications (exports['rsg-core']:Notify). Players choose their own position, sound and do-not-disturb in /notifications.
+Config.Notify = {
+    Mode = 'nui',                 -- 'nui' (stacked toasts and history) or 'feed' (the plain GTA feed at the map)
+    Position = 'top-right',       -- default: top-right, top-left, top, bottom-right, bottom-left, bottom
+    MaxVisible = 5,               -- per corner; the oldest goes when a new one arrives
+    History = 50,                 -- notifications kept in the /notifications list
+    Duration = { info = 5000, success = 5000, warn = 7000, error = 8000 }, -- ms; a notification can set its own, 0 stays until dismissed
+    Progress = true,              -- show the time-left bar
+    Stack = true,                 -- identical notifications are merged into one with a x2, x3 counter
+    Sound = true,                 -- default for new players; false removes the sound for everyone via Sounds = false
+    Sounds = {                    -- { sound name, sound set }; check them in game
+        info = { 'NAV_UP_DOWN', 'HUD_FRONTEND_DEFAULT_SOUNDSET' },
+        success = { 'CHECKPOINT_PERFECT', 'HUD_MINI_GAME_SOUNDSET' },
+        warn = { 'TIMER_STOP', 'HUD_MINI_GAME_SOUNDSET' },
+        error = { 'ERROR', 'HUD_FRONTEND_DEFAULT_SOUNDSET' },
+    },
+    HideInPauseMenu = true,
+    Command = 'notifications',    -- opens the history and settings panel (false for no command)
+    Key = false,                  -- default key for it, for example 'F7'
+    DndCommand = 'dnd',           -- toggles do not disturb (false for no command)
+    AdminCommand = 'notify',      -- staff: /notify [id|all] [type] [text] (ace restricted; false for no command)
+    LogAdmin = true,              -- Discord log (channel core) for /notify
+}
 Config.NeedsInterval = 60000 -- ms between hunger/thirst ticks
 Config.HungerRate = 1
 Config.ThirstRate = 1.5

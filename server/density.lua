@@ -72,8 +72,8 @@ local function setDensity(key, percent)
 end
 exports('SetDensity', setDensity)
 
-local function reply(src, msg)
-    if src == 0 then print(msg) else TriggerClientEvent('rsg-core:client:notify', src, msg) end
+local function reply(src, msg, kind)
+    if src == 0 then print(msg) else TriggerClientEvent('rsg-core:client:notify', src, msg, kind or 'warn') end
 end
 
 local function status()
@@ -85,12 +85,12 @@ end
 -- Admin: /density shows the values, /density [traffic|parked|pedestrians|scenario|animals|all] [0-100] sets one, /density reset restores the config.
 RegisterCommand('density', function(src, a)
     local usage = '/density [traffic|parked|pedestrians|scenario|animals|all] [0-100] | reset'
-    if not a[1] then return reply(src, status()) end
+    if not a[1] then return reply(src, status(), 'info') end
     if a[1] == 'reset' then
         defaults()
         publish()
-        return reply(src, status())
+        return reply(src, status(), 'info')
     end
     if not setDensity(a[1], a[2]) then return reply(src, L('usage', usage)) end
-    reply(src, status())
+    reply(src, status(), 'info')
 end, true)

@@ -2,13 +2,8 @@ local PlayerData = nil
 
 exports('GetPlayerData', function() return PlayerData end)
 
-local function notify(msg)
-    BeginTextCommandThefeedPost('STRING')
-    AddTextComponentSubstringPlayerName(msg)
-    EndTextCommandThefeedPostTicker(false, false)
-end
-exports('Notify', notify)
-RegisterNetEvent('rsg-core:client:notify', notify)
+-- Notifications live in client/notify.lua (RSGNotify is a global from there).
+local function notify(msg, kind, duration) return RSGNotify(msg, kind, duration) end
 
 RegisterNetEvent('rsg-core:client:playerData', function(data)
     local first = PlayerData == nil
@@ -74,7 +69,7 @@ local teleporting = false
 RegisterNetEvent('rsg-core:client:tpm', function()
     if teleporting then return end
     local blip = GetFirstBlipInfoId(8) -- 8 is the map waypoint
-    if not DoesBlipExist(blip) then return notify(L('no_waypoint')) end
+    if not DoesBlipExist(blip) then return notify(L('no_waypoint'), 'warn') end
     teleporting = true
     local target = GetBlipInfoIdCoord(blip)
     local ped = PlayerPedId()
@@ -105,7 +100,7 @@ RegisterNetEvent('rsg-core:client:tpm', function()
         if entity == vehicle then SetVehicleOnGroundProperly(vehicle) end
     else
         SetEntityCoordsNoOffset(entity, start.x, start.y, start.z, false, false, false)
-        notify(L('no_ground'))
+        notify(L('no_ground'), 'error')
     end
     FreezeEntityPosition(entity, false)
     DoScreenFadeIn(250)
@@ -117,7 +112,7 @@ RegisterNetEvent('rsg-core:client:starve', function(damage)
     if not spawned or dead then return end
     if not starving then
         starving = true
-        notify(L('starving'))
+        notify(L('starving'), 'warn')
         SetTimeout(60000, function() starving = false end)
     end
     local ped = PlayerPedId()

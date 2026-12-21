@@ -303,8 +303,8 @@ AddEventHandler('onResourceStop', function(name)
     end
 end)
 
-local function reply(src, msg)
-    if src == 0 then print(msg) else TriggerClientEvent('rsg-core:client:notify', src, msg) end
+local function reply(src, msg, kind)
+    if src == 0 then print(msg) else TriggerClientEvent('rsg-core:client:notify', src, msg, kind or (msg == L('done') and 'success' or 'warn')) end
 end
 
 -- Restricted commands: grant with "add_ace group.admin command allow" in server.cfg.

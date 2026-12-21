@@ -12,6 +12,7 @@ end
 local function close()
     if not isOpen then return end
     isOpen = false
+    JobsPanelOpen = false
     SetNuiFocusKeepInput(false)
     SetNuiFocus(false, false)
     SendNUIMessage({ action = 'hide' })
@@ -19,10 +20,12 @@ end
 
 local function open()
     if isOpen then return close() end
+    if NotifyPanelOpen then return end
     if not core:GetPlayerData() or IsEntityDead(PlayerPedId()) then return end
     local res = Callback.await('jobs')
-    if not res or not res.ok then return core:Notify(L('err_generic')) end
+    if not res or not res.ok then return core:Notify(L('err_generic'), 'error') end
     isOpen = true
+    JobsPanelOpen = true
     SetNuiFocus(true, true)
     SetNuiFocusKeepInput(true) -- voice chat keeps working
     SendNUIMessage({ action = 'open', labels = labels(), data = res })
@@ -42,7 +45,7 @@ RegisterNUICallback('switch', function(data, cb)
     if type(name) ~= 'string' then return cb({ ok = false }) end
     local res = Callback.await('switchJob', name) or { ok = false, err = 'err_generic' }
     if res.ok then
-        for _, j in ipairs(res.jobs) do if j.active then core:Notify(L('job_now', j.label)) end end
+        for _, j in ipairs(res.jobs) do if j.active then core:Notify({ description = L('job_now', j.label), type = 'success', icon = 'briefcase' }) end end
     end
     cb(res)
 end)

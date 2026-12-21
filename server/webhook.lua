@@ -252,7 +252,7 @@ AddEventHandler('onResourceStop', function(name) resourceEvent(name, 'resource',
 
 ---------------------------------------------------------------- test command
 local function reply(src, msg)
-    if src == 0 then print('[rsg-core] ' .. msg) else TriggerClientEvent('rsg-core:client:notify', src, msg) end
+    if src == 0 then print('[rsg-core] ' .. msg) else TriggerClientEvent('rsg-core:client:notify', src, msg, 'info') end
 end
 
 -- /webhooktest [channel]: sends a test entry to one channel, or to all of them.
