@@ -226,7 +226,10 @@ RegisterNetEvent('rsg-core:server:spawned', function()
     local d = Players[src]
     if not d or spawned[src] then return end
     spawned[src] = true
-    if d.metadata.dead then deadSince[src] = GetGameTimer() end
+    if d.metadata.dead then
+        deadSince[src] = GetGameTimer()
+        TriggerEvent('rsg-core:server:playerDied', src) -- still down from last time: they need a medic too
+    end
     -- Server-only event (not a net event), so a client cannot fire it: rsg-anticheat uses it to give movement grace.
     TriggerEvent('rsg-core:server:playerSpawned', src)
 end)
@@ -251,6 +254,7 @@ RegisterNetEvent('rsg-core:server:died', function()
     d.metadata.dead, d.metadata.health, deadSince[src] = true, 0, GetGameTimer()
     sync(src)
     save(src)
+    TriggerEvent('rsg-core:server:playerDied', src) -- server-only, after the checks above (rsg-medic sends help)
     RSGLog('core', 'death', { src = src, title = 'Player died', level = 'warn' })
 end)
 

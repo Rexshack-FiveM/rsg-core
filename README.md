@@ -61,3 +61,6 @@ Added the job `salvage` (Salvage Diver) to `Config.Jobs` and the Discord channel
 
 ## 2.11.8: stash house raids
 Added the Discord channel `stashhouse` (`set rsg_webhook_stashhouse`), used by rsg-stashhouse.
+
+## 2.12.0: medic job
+Added the server event `rsg-core:server:playerDied (src)` and the Discord channel `medic` (`set rsg_webhook_medic`), used by rsg-medic.
