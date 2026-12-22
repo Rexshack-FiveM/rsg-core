@@ -80,7 +80,7 @@ set rsg_webhook_banking "https://discord.com/api/webhooks/..."    # one channel 
 set rsg_webhook_role "123456789012345678"                         # optional: role pinged on alerts
 ```
 
-Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `tow`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
+Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `tow`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
 
 What an entry looks like: an embed with a title, colour by level (info blue, success green, warn yellow, alert red, admin purple), the player block (name and id, character and citizen id, job, Discord mention, license, position), the event fields and a timestamp. Discord mentions inside embeds never ping, and `@everyone` or `@here` in anything a player types is neutralised.
 
@@ -193,3 +193,6 @@ Added the `hud` Discord channel (`set rsg_webhook_hud`), used by rsg-hud for ser
 
 ## 2.11.3: taxi driver job
 Added the job `taxi` (Taxi Driver) to `Config.Jobs`, used by the driver job in rsg-taxi.
+
+## 2.11.6: player owned businesses
+Added the Discord channel `business` (`set rsg_webhook_business`), used by rsg-business.

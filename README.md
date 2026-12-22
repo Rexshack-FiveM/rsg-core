@@ -52,3 +52,6 @@ Added the job `pizza` (Pizza Rider) to `Config.Jobs` and the Discord channel `pi
 
 ## 2.11.5: tow truck job
 Added the job `tow` (Tow Truck Driver) to `Config.Jobs` and the Discord channel `tow` (`set rsg_webhook_tow`), used by rsg-tow.
+
+## 2.11.6: player owned businesses
+Added the Discord channel `business` (`set rsg_webhook_business`), used by rsg-business.
