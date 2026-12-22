@@ -80,7 +80,7 @@ set rsg_webhook_banking "https://discord.com/api/webhooks/..."    # one channel 
 set rsg_webhook_role "123456789012345678"                         # optional: role pinged on alerts
 ```
 
-Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `tow`, `salvage`, `garbage`, `medic`, `stashhouse`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
+Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `tow`, `salvage`, `garbage`, `medic`, `stashhouse`, `storerobbery`, `streetdealer`, `securityvan`, `cartheft`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
 
 What an entry looks like: an embed with a title, colour by level (info blue, success green, warn yellow, alert red, admin purple), the player block (name and id, character and citizen id, job, Discord mention, license, position), the event fields and a timestamp. Discord mentions inside embeds never ping, and `@everyone` or `@here` in anything a player types is neutralised.
 
@@ -208,3 +208,15 @@ Added the server event `rsg-core:server:playerDied (src)` and the Discord channe
 
 ## 2.13.0: garbage collection job
 Added the job `garbage` (Garbage Collector) to `Config.Jobs` and the Discord channel `garbage` (`set rsg_webhook_garbage`), used by rsg-garbage.
+
+## 2.13.1: store robberies
+Added the Discord channel `storerobbery` (`set rsg_webhook_storerobbery`), used by rsg-storerobbery.
+
+## 2.13.2: street dealers
+Added the Discord channel `streetdealer` (`set rsg_webhook_streetdealer`), used by rsg-streetdealer.
+
+## 2.13.3: security vans
+Added the Discord channel `securityvan` (`set rsg_webhook_securityvan`), used by rsg-securityvan.
+
+## 2.13.4: car theft to order
+Added the Discord channel `cartheft` (`set rsg_webhook_cartheft`), used by rsg-cartheft.

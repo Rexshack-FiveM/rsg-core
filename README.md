@@ -67,3 +67,15 @@ Added the server event `rsg-core:server:playerDied (src)` and the Discord channe
 
 ## 2.13.0: garbage collection job
 Added the job `garbage` (Garbage Collector) to `Config.Jobs` and the Discord channel `garbage` (`set rsg_webhook_garbage`), used by rsg-garbage.
+
+## 2.13.1: store robberies
+Added the Discord channel `storerobbery` (`set rsg_webhook_storerobbery`), used by rsg-storerobbery.
+
+## 2.13.2: street dealers
+Added the Discord channel `streetdealer` (`set rsg_webhook_streetdealer`), used by rsg-streetdealer.
+
+## 2.13.3: security vans
+Added the Discord channel `securityvan` (`set rsg_webhook_securityvan`), used by rsg-securityvan.
+
+## 2.13.4: car theft to order
+Added the Discord channel `cartheft` (`set rsg_webhook_cartheft`), used by rsg-cartheft.
