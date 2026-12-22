@@ -12,6 +12,13 @@ RegisterNetEvent('rsg-core:client:playerData', function(data)
     if first then TriggerEvent('rsg-core:client:playerLoaded', data) end
 end)
 
+-- One part of the record changed (items or money): update it in place and tell listeners as usual.
+RegisterNetEvent('rsg-core:client:patch', function(key, value)
+    if not PlayerData or (key ~= 'items' and key ~= 'money') then return end
+    PlayerData[key] = value
+    TriggerEvent('rsg-core:client:dataChanged', PlayerData)
+end)
+
 -- Hunger and thirst ticks update the record in place (everyone holding PlayerData sees it) instead of resending all of it.
 RegisterNetEvent('rsg-core:client:needs', function(hunger, thirst)
     if not PlayerData or not PlayerData.metadata then return end

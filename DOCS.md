@@ -178,3 +178,8 @@ https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
 
 ## 2.11.1
 Added the `hud` Discord channel (`set rsg_webhook_hud`), used by rsg-hud for server default layout changes.
+
+## 2.11.2: fixes
+
+- Item and money changes send only that part of the character record to the client (`rsg-core:client:patch`) instead of the whole record. `rsg-core:client:dataChanged` fires as before.
+- `/medrevive` and `/medheal` are logged to the Discord `core` channel (event `medic`). Switch: `Config.LogMedic`.

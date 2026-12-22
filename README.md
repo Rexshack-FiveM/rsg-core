@@ -33,6 +33,11 @@ GTA's native health regeneration refilled players to about 50% health while star
 ## 2.11.0: notification system
 `exports['rsg-core']:Notify` now draws stacked toasts (info, success, warning, error) in the top right, with an icon, a title and text, a time-left bar, a sound, a x2/x3 counter for repeats and a dismiss button. Players open a history and settings panel with `/notifications` (position, sound, do not disturb) and toggle do not disturb with `/dnd`. Plain strings still work, so no existing resource needs changing. Other resources can send from the client or the server, to one player, a list, everyone or a job, and can update a notification that is still on screen (progress bars, countdowns). Staff use `/notify [id|all] [type] [text]`. Settings: `Config.Notify`. See DOCS.md.
 
+## 2.11.2: fixes
+
+- Item and money changes send only that part of the character record to the client (`rsg-core:client:patch`) instead of the whole record. `rsg-core:client:dataChanged` fires as before.
+- `/medrevive` and `/medheal` are logged to the Discord `core` channel (event `medic`). Switch: `Config.LogMedic`.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
 

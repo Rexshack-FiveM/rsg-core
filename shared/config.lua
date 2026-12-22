@@ -41,6 +41,7 @@ Config.Notify = {
     AdminCommand = 'notify',      -- staff: /notify [id|all] [type] [text] (ace restricted; false for no command)
     LogAdmin = true,              -- Discord log (channel core) for /notify
 }
+Config.LogMedic = true -- Discord log (channel core) for /medrevive and /medheal
 Config.NeedsInterval = 60000 -- ms between hunger/thirst ticks
 Config.HungerRate = 1
 Config.ThirstRate = 1.5

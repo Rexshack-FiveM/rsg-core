@@ -39,6 +39,12 @@ local function sync(src)
 end
 
 -- The needs tick only changes hunger and thirst, so it sends just those instead of the whole record every time.
+-- Items and money change often (every shot updates ammo), so only that key is sent instead of the whole record.
+local function syncKey(src, key)
+    local data = Players[src]
+    if data then TriggerClientEvent('rsg-core:client:patch', src, key, data[key]) end
+end
+
 local function syncNeeds(src)
     local data = Players[src]
     if not data then return end
@@ -157,7 +163,7 @@ exports('SetAppearance', function(src, appearance)
     return true
 end)
 exports('SetItems', function(src, items)
-    if Players[src] then Players[src].items = items sync(src) end
+    if Players[src] then Players[src].items = items syncKey(src, 'items') end
 end)
 
 -- reason: short text saying why the money moved (for the economy ledger); by: the resource that did it.
@@ -166,7 +172,7 @@ local function money(src, account, amount, reason, by)
     local d = Players[src]
     if not d or d.money[account] == nil or d.money[account] + amount < 0 or d.money[account] + amount > Config.MaxBalance then return false end
     d.money[account] = d.money[account] + amount
-    sync(src)
+    syncKey(src, 'money')
     -- citizenid is passed so listeners (rsg-economy) need no GetPlayerData, which copies the whole record across resources.
     TriggerEvent('rsg-core:server:moneyChanged', src, account, d.money[account], amount, type(reason) == 'string' and reason:sub(1, 40) or nil, by, d.citizenid)
     return true
@@ -369,10 +375,15 @@ local function patient(src, wantDead)
     return best, 'no_patient'
 end
 
+local function medicLog(src, id, title)
+    if Config.LogMedic then RSGLog('core', 'medic', { src = src, target = id, title = title, level = 'info' }) end
+end
+
 RegisterCommand('medrevive', function(src)
     local id, err = patient(src, true)
     if not id then return reply(src, L(err)) end
     revive(id, Config.ReviveHealth)
+    medicLog(src, id, 'Player revived by a medic')
     reply(src, L('done'))
 end, false)
 
@@ -381,5 +392,6 @@ RegisterCommand('medheal', function(src)
     if not id then return reply(src, L(err)) end
     Players[id].metadata.health = Config.MaxHealth
     TriggerClientEvent('rsg-core:client:heal', id, Config.MaxHealth)
+    medicLog(src, id, 'Player healed by a medic')
     reply(src, L('done'))
 end, false)
