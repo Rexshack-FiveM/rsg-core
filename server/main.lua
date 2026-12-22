@@ -365,10 +365,16 @@ RegisterCommand('tpm', function(src)
 end, true)
 
 -- Medics act on the closest player; the server picks the target.
+local medicAt = {} -- [src] = time of the last /medrevive or /medheal
+AddEventHandler('rsg-core:server:playerUnloaded', function(src) medicAt[src] = nil end)
+
 local function patient(src, wantDead)
     local medic = Players[src]
     if not medic or not Config.MedicJobs[medic.job.name] then return nil, 'not_medic' end
     if medic.metadata.dead then return nil, 'no_patient' end
+    if Config.MedicDutyOnly and GetResourceState('rsg-medic') == 'started' and not exports['rsg-medic']:IsOnDuty(src) then return nil, 'medic_duty' end
+    local wait = medicAt[src] and Config.MedicCooldown - (os.time() - medicAt[src]) or 0
+    if wait > 0 then return nil, 'medic_wait', wait end
     local pos, best, dist = GetEntityCoords(GetPlayerPed(src)), nil, Config.MedicDistance
     for id, d in pairs(Players) do
         if id ~= src and spawned[id] and d.metadata.dead == wantDead and GetPlayerRoutingBucket(id) == GetPlayerRoutingBucket(src) then
@@ -384,16 +390,18 @@ local function medicLog(src, id, title)
 end
 
 RegisterCommand('medrevive', function(src)
-    local id, err = patient(src, true)
-    if not id then return reply(src, L(err)) end
+    local id, err, arg = patient(src, true)
+    if not id then return reply(src, L(err, arg)) end
+    medicAt[src] = os.time()
     revive(id, Config.ReviveHealth)
     medicLog(src, id, 'Player revived by a medic')
     reply(src, L('done'))
 end, false)
 
 RegisterCommand('medheal', function(src)
-    local id, err = patient(src, false)
-    if not id then return reply(src, L(err)) end
+    local id, err, arg = patient(src, false)
+    if not id then return reply(src, L(err, arg)) end
+    medicAt[src] = os.time()
     Players[id].metadata.health = Config.MaxHealth
     TriggerClientEvent('rsg-core:client:heal', id, Config.MaxHealth)
     medicLog(src, id, 'Player healed by a medic')

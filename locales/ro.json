@@ -5,6 +5,8 @@
   "respawn_prompt": "Apasă ~INPUT_PICKUP~ pentru a reapărea la spital.",
   "starving": "Mori de foame sau de sete. Mănâncă sau bea acum.",
   "not_medic": "Nu ești medic.",
+  "medic_duty": "Nu ești în serviciu ca medic.",
+  "medic_wait": "Așteaptă %s secunde înainte să tratezi din nou pe cineva.",
   "no_patient": "Niciun pacient în apropiere.",
   "version_current": "La zi (%s).",
   "version_outdated": "Actualizare disponibilă: %s -> %s  %s",

@@ -5,6 +5,8 @@
   "respawn_prompt": "Appuyez sur ~INPUT_PICKUP~ pour réapparaître à l’hôpital.",
   "starving": "Vous mourez de faim ou de soif. Mangez ou buvez.",
   "not_medic": "Vous n’êtes pas médecin.",
+  "medic_duty": "Vous n’êtes pas en service comme médecin.",
+  "medic_wait": "Attendez %s secondes avant de soigner à nouveau quelqu’un.",
   "no_patient": "Aucun patient à proximité.",
   "version_current": "À jour (%s).",
   "version_outdated": "Mise à jour disponible : %s -> %s  %s",

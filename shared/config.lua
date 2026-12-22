@@ -59,6 +59,8 @@ Config.StarveInterval = 10000 -- ms between damage while hunger or thirst is 0
 Config.StarveDamage = 5 -- per empty need
 Config.MedicJobs = { ambulance = true }
 Config.MedicDistance = 3.0
+Config.MedicDutyOnly = true -- /medrevive and /medheal: with rsg-medic running, only for medics who are on duty there
+Config.MedicCooldown = 30 -- seconds between two uses of /medrevive or /medheal by the same medic
 Config.Hospital = vector4(298.5, -584.5, 43.26, 70.0)
 
 -- World density, in percent: 100 is the game default, 0 removes it. Admins change it live with /density.
@@ -91,7 +93,7 @@ Config.Webhooks = {
     MoneyAlert = 250000,          -- core: money changes this large get the alert level
     LogResources = 'rsg-',        -- core: log start and stop of resources whose name starts with this (false turns it off)
     -- Names of the channels, one per resource. The same names are used in the convars above.
-    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'pizza', 'tow', 'salvage', 'garbage', 'medic', 'stashhouse', 'storerobbery', 'streetdealer', 'securityvan', 'cartheft', 'business', 'banking', 'admin', 'weather', 'economy', 'anticheat', 'dealership', 'fuel', 'casino', 'reputation', 'screenshot', 'hud' },
+    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'pizza', 'tow', 'salvage', 'garbage', 'medic', 'stashhouse', 'storerobbery', 'streetdealer', 'securityvan', 'cartheft', 'casinoheist', 'business', 'banking', 'admin', 'weather', 'economy', 'anticheat', 'dealership', 'fuel', 'casino', 'reputation', 'screenshot', 'hud' },
     -- Turn off a whole channel ('voice') or one event ('banking:deposit').
     Disabled = {},
     -- Convars that older versions used for a single channel; they still work.

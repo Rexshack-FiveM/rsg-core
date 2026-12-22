@@ -79,3 +79,9 @@ Added the Discord channel `securityvan` (`set rsg_webhook_securityvan`), used by
 
 ## 2.13.4: car theft to order
 Added the Discord channel `cartheft` (`set rsg_webhook_cartheft`), used by rsg-cartheft.
+
+## 2.13.5: casino heist
+Added the Discord channel `casinoheist` (`set rsg_webhook_casinoheist`), used by rsg-casinoheist.
+
+## 2.14.0: medic commands
+`/medrevive` and `/medheal` have a cooldown (`Config.MedicCooldown`, 30 seconds). When rsg-medic runs they only work for medics who are on duty (`Config.MedicDutyOnly`).

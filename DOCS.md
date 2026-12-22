@@ -47,7 +47,7 @@ Controls traffic, parked cars, pedestrians, scenario pedestrians and ambient ani
 - While hunger or thirst is 0 the player takes damage until they eat or drink.
 - The server checks a death report against the ped's real health; a false report is refused and flagged to rsg-anticheat as `fake_death`.
 - A downed player waits for a medic, or presses E to respawn after `RespawnSeconds`.
-- Medic commands (job in `MedicJobs`): `/medrevive`, `/medheal` on the closest player. Admin: `/revive [id]`, `/kill [id]` (no id means yourself).
+- Medic commands (job in `MedicJobs`): `/medrevive`, `/medheal` on the closest player, once every `MedicCooldown` seconds (30). With rsg-medic running the medic also has to be on duty there; `MedicDutyOnly = false` turns that off, which you need when `MedicJobs` holds a job that rsg-medic does not use. Admin: `/revive [id]`, `/kill [id]` (no id means yourself).
 - Server export: `Revive(src)`. A custom character resource must trigger the client event `rsg-core:client:spawned` after placing the player.
 
 ## Database
@@ -80,7 +80,7 @@ set rsg_webhook_banking "https://discord.com/api/webhooks/..."    # one channel 
 set rsg_webhook_role "123456789012345678"                         # optional: role pinged on alerts
 ```
 
-Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `tow`, `salvage`, `garbage`, `medic`, `stashhouse`, `storerobbery`, `streetdealer`, `securityvan`, `cartheft`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
+Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `tow`, `salvage`, `garbage`, `medic`, `stashhouse`, `storerobbery`, `streetdealer`, `securityvan`, `cartheft`, `casinoheist`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
 
 What an entry looks like: an embed with a title, colour by level (info blue, success green, warn yellow, alert red, admin purple), the player block (name and id, character and citizen id, job, Discord mention, license, position), the event fields and a timestamp. Discord mentions inside embeds never ping, and `@everyone` or `@here` in anything a player types is neutralised.
 
@@ -220,3 +220,9 @@ Added the Discord channel `securityvan` (`set rsg_webhook_securityvan`), used by
 
 ## 2.13.4: car theft to order
 Added the Discord channel `cartheft` (`set rsg_webhook_cartheft`), used by rsg-cartheft.
+
+## 2.13.5: casino heist
+Added the Discord channel `casinoheist` (`set rsg_webhook_casinoheist`), used by rsg-casinoheist.
+
+## 2.14.0: medic commands
+`Config.MedicCooldown` and `Config.MedicDutyOnly` limit `/medrevive` and `/medheal`. With rsg-medic open for hiring, anybody could sign up and revive friends at once and without going on duty.

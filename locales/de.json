@@ -5,6 +5,8 @@
   "respawn_prompt": "Drücke ~INPUT_PICKUP~, um im Krankenhaus aufzuwachen.",
   "starving": "Du verhungerst oder verdurstest. Iss oder trink jetzt.",
   "not_medic": "Du bist kein Sanitäter.",
+  "medic_duty": "Du bist nicht als Sanitäter im Dienst.",
+  "medic_wait": "Warte %s Sekunden, bevor du wieder jemanden behandelst.",
   "no_patient": "Kein Patient in der Nähe.",
   "version_current": "Aktuell (%s).",
   "version_outdated": "Update verfügbar: %s -> %s  %s",
