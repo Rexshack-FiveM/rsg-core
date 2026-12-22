@@ -64,3 +64,6 @@ Added the Discord channel `stashhouse` (`set rsg_webhook_stashhouse`), used by r
 
 ## 2.12.0: medic job
 Added the server event `rsg-core:server:playerDied (src)` and the Discord channel `medic` (`set rsg_webhook_medic`), used by rsg-medic.
+
+## 2.13.0: garbage collection job
+Added the job `garbage` (Garbage Collector) to `Config.Jobs` and the Discord channel `garbage` (`set rsg_webhook_garbage`), used by rsg-garbage.
