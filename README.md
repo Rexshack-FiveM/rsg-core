@@ -49,3 +49,6 @@ Added the job `taxi` (Taxi Driver) to `Config.Jobs`, used by the driver job in r
 
 ## 2.11.4: pizza delivery job
 Added the job `pizza` (Pizza Rider) to `Config.Jobs` and the Discord channel `pizza` (`set rsg_webhook_pizza`), used by rsg-pizza.
+
+## 2.11.5: tow truck job
+Added the job `tow` (Tow Truck Driver) to `Config.Jobs` and the Discord channel `tow` (`set rsg_webhook_tow`), used by rsg-tow.
