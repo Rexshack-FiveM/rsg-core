@@ -43,3 +43,6 @@ https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
 
 ## 2.11.1
 Added the `hud` Discord channel (`set rsg_webhook_hud`), used by rsg-hud for server default layout changes.
+
+## 2.11.3: taxi driver job
+Added the job `taxi` (Taxi Driver) to `Config.Jobs`, used by the driver job in rsg-taxi.

@@ -183,3 +183,6 @@ Added the `hud` Discord channel (`set rsg_webhook_hud`), used by rsg-hud for ser
 
 - Item and money changes send only that part of the character record to the client (`rsg-core:client:patch`) instead of the whole record. `rsg-core:client:dataChanged` fires as before.
 - `/medrevive` and `/medheal` are logged to the Discord `core` channel (event `medic`). Switch: `Config.LogMedic`.
+
+## 2.11.3: taxi driver job
+Added the job `taxi` (Taxi Driver) to `Config.Jobs`, used by the driver job in rsg-taxi.

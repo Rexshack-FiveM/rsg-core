@@ -7,6 +7,7 @@ Config.Jobs = {
     unemployed = { label = 'Civilian', grades = { [0] = 'Freelancer' } },
     police = { label = 'Police', grades = { [0] = 'Recruit', [1] = 'Officer', [2] = 'Chief' } },
     ambulance = { label = 'EMS', grades = { [0] = 'Trainee', [1] = 'Paramedic', [2] = 'Chief' } },
+    taxi = { label = 'Taxi Driver', grades = { [0] = 'Driver' } }, -- rsg-taxi
 }
 -- Players may hold several jobs at once and switch between them. The job they are working is player.job (everything
 -- else in the framework keeps reading that); player.jobs lists every job held with its grade. The default job
