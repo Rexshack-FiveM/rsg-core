@@ -46,3 +46,6 @@ Added the `hud` Discord channel (`set rsg_webhook_hud`), used by rsg-hud for ser
 
 ## 2.11.3: taxi driver job
 Added the job `taxi` (Taxi Driver) to `Config.Jobs`, used by the driver job in rsg-taxi.
+
+## 2.11.4: pizza delivery job
+Added the job `pizza` (Pizza Rider) to `Config.Jobs` and the Discord channel `pizza` (`set rsg_webhook_pizza`), used by rsg-pizza.

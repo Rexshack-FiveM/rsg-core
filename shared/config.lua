@@ -8,6 +8,7 @@ Config.Jobs = {
     police = { label = 'Police', grades = { [0] = 'Recruit', [1] = 'Officer', [2] = 'Chief' } },
     ambulance = { label = 'EMS', grades = { [0] = 'Trainee', [1] = 'Paramedic', [2] = 'Chief' } },
     taxi = { label = 'Taxi Driver', grades = { [0] = 'Driver' } }, -- rsg-taxi
+    pizza = { label = 'Pizza Rider', grades = { [0] = 'Rider' } }, -- rsg-pizza
 }
 -- Players may hold several jobs at once and switch between them. The job they are working is player.job (everything
 -- else in the framework keeps reading that); player.jobs lists every job held with its grade. The default job
@@ -87,7 +88,7 @@ Config.Webhooks = {
     MoneyAlert = 250000,          -- core: money changes this large get the alert level
     LogResources = 'rsg-',        -- core: log start and stop of resources whose name starts with this (false turns it off)
     -- Names of the channels, one per resource. The same names are used in the convars above.
-    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'banking', 'admin', 'weather', 'economy', 'anticheat', 'dealership', 'fuel', 'casino', 'reputation', 'screenshot', 'hud' },
+    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'pizza', 'banking', 'admin', 'weather', 'economy', 'anticheat', 'dealership', 'fuel', 'casino', 'reputation', 'screenshot', 'hud' },
     -- Turn off a whole channel ('voice') or one event ('banking:deposit').
     Disabled = {},
     -- Convars that older versions used for a single channel; they still work.
