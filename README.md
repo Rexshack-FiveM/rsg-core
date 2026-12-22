@@ -58,3 +58,6 @@ Added the Discord channel `business` (`set rsg_webhook_business`), used by rsg-b
 
 ## 2.11.7: underwater salvage job
 Added the job `salvage` (Salvage Diver) to `Config.Jobs` and the Discord channel `salvage` (`set rsg_webhook_salvage`), used by rsg-salvage.
+
+## 2.11.8: stash house raids
+Added the Discord channel `stashhouse` (`set rsg_webhook_stashhouse`), used by rsg-stashhouse.
