@@ -85,3 +85,6 @@ Added the Discord channel `casinoheist` (`set rsg_webhook_casinoheist`), used by
 
 ## 2.14.0: medic commands
 `/medrevive` and `/medheal` have a cooldown (`Config.MedicCooldown`, 30 seconds). When rsg-medic runs they only work for medics who are on duty (`Config.MedicDutyOnly`).
+
+## 2.14.1: jewel store heist
+Added the Discord channel `jewelheist` (`set rsg_webhook_jewelheist`), used by rsg-jewelheist.
