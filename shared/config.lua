@@ -95,7 +95,7 @@ Config.Webhooks = {
     MoneyAlert = 250000,          -- core: money changes this large get the alert level
     LogResources = 'rsg-',        -- core: log start and stop of resources whose name starts with this (false turns it off)
     -- Names of the channels, one per resource. The same names are used in the convars above.
-    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'pizza', 'tow', 'salvage', 'garbage', 'medic', 'mechanic', 'police', 'jobcentre', 'housing', 'realestate', 'doorlock', 'chat', 'stashhouse', 'storerobbery', 'streetdealer', 'securityvan', 'cartheft', 'casinoheist', 'jewelheist', 'paletoheist', 'customs', 'business', 'banking', 'admin', 'weather', 'economy', 'anticheat', 'dealership', 'fuel', 'casino', 'reputation', 'screenshot', 'hud' },
+    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'pizza', 'tow', 'salvage', 'garbage', 'medic', 'mechanic', 'police', 'jobcentre', 'housing', 'realestate', 'doorlock', 'chat', 'stashhouse', 'storerobbery', 'streetdealer', 'drugs', 'securityvan', 'cartheft', 'casinoheist', 'jewelheist', 'paletoheist', 'customs', 'business', 'banking', 'admin', 'weather', 'economy', 'anticheat', 'dealership', 'fuel', 'casino', 'reputation', 'screenshot', 'hud' },
     -- Turn off a whole channel ('voice') or one event ('banking:deposit').
     Disabled = {},
     -- Convars that older versions used for a single channel; they still work.
