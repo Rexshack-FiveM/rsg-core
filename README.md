@@ -102,3 +102,6 @@ Added the Discord channel `customs` (`set rsg_webhook_customs`), used by rsg-cus
 
 ## 2.15.0: mechanic job
 Added the job `mechanic` and the Discord channel `mechanic` (`set rsg_webhook_mechanic`), used by rsg-mechanic.
+
+## 2.15.1: police job
+Added the Discord channel `police` (`set rsg_webhook_police`), used by rsg-police. The job `police` was already there.
