@@ -108,3 +108,6 @@ Added the job `mechanic` and the Discord channel `mechanic` (`set rsg_webhook_me
 
 ## 2.15.1: police job
 Added the Discord channel `police` (`set rsg_webhook_police`), used by rsg-police. The job `police` was already there.
+
+## 2.17.0: housing and estate agents
+Added the job `realestate` (Junior Agent, Agent, Senior Agent), used by rsg-realestate, the Discord channels `housing` and `realestate` (`set rsg_webhook_housing`, `set rsg_webhook_realestate`) and the notification icon `home`.

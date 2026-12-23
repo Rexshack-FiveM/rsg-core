@@ -13,6 +13,7 @@ Config.Jobs = {
     salvage = { label = 'Salvage Diver', grades = { [0] = 'Junior Diver', [1] = 'Diver', [2] = 'Senior Diver' } }, -- rsg-salvage
     garbage = { label = 'Garbage Collector', grades = { [0] = 'Junior Collector', [1] = 'Collector', [2] = 'Senior Collector' } }, -- rsg-garbage
     mechanic = { label = 'Mechanic', grades = { [0] = 'Junior Mechanic', [1] = 'Mechanic', [2] = 'Senior Mechanic' } }, -- rsg-mechanic
+    realestate = { label = 'Estate Agent', grades = { [0] = 'Junior Agent', [1] = 'Agent', [2] = 'Senior Agent' } }, -- rsg-realestate
 }
 -- Players may hold several jobs at once and switch between them. The job they are working is player.job (everything
 -- else in the framework keeps reading that); player.jobs lists every job held with its grade. The default job
@@ -94,7 +95,7 @@ Config.Webhooks = {
     MoneyAlert = 250000,          -- core: money changes this large get the alert level
     LogResources = 'rsg-',        -- core: log start and stop of resources whose name starts with this (false turns it off)
     -- Names of the channels, one per resource. The same names are used in the convars above.
-    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'pizza', 'tow', 'salvage', 'garbage', 'medic', 'mechanic', 'police', 'jobcentre', 'stashhouse', 'storerobbery', 'streetdealer', 'securityvan', 'cartheft', 'casinoheist', 'jewelheist', 'paletoheist', 'customs', 'business', 'banking', 'admin', 'weather', 'economy', 'anticheat', 'dealership', 'fuel', 'casino', 'reputation', 'screenshot', 'hud' },
+    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'pizza', 'tow', 'salvage', 'garbage', 'medic', 'mechanic', 'police', 'jobcentre', 'housing', 'realestate', 'stashhouse', 'storerobbery', 'streetdealer', 'securityvan', 'cartheft', 'casinoheist', 'jewelheist', 'paletoheist', 'customs', 'business', 'banking', 'admin', 'weather', 'economy', 'anticheat', 'dealership', 'fuel', 'casino', 'reputation', 'screenshot', 'hud' },
     -- Turn off a whole channel ('voice') or one event ('banking:deposit').
     Disabled = {},
     -- Convars that older versions used for a single channel; they still work.
