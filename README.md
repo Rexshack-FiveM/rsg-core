@@ -111,3 +111,6 @@ Added the Discord channel `police` (`set rsg_webhook_police`), used by rsg-polic
 
 ## 2.17.0: housing and estate agents
 Added the job `realestate` (Junior Agent, Agent, Senior Agent), used by rsg-realestate, the Discord channels `housing` and `realestate` (`set rsg_webhook_housing`, `set rsg_webhook_realestate`) and the notification icon `home`.
+
+## 2.17.1: door locks
+Added the Discord channel `doorlock` (`set rsg_webhook_doorlock`), used by rsg-doorlock.
