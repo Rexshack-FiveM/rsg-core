@@ -99,3 +99,6 @@ Added the Discord channel `paletoheist` (`set rsg_webhook_paletoheist`), used by
 
 ## 2.14.3: car customs
 Added the Discord channel `customs` (`set rsg_webhook_customs`), used by rsg-customs.
+
+## 2.15.0: mechanic job
+Added the job `mechanic` and the Discord channel `mechanic` (`set rsg_webhook_mechanic`), used by rsg-mechanic.
