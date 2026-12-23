@@ -18,7 +18,7 @@ local function license(src)
 end
 
 local function newCitizenId()
-    local chars, id = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', nil
+    local chars, id = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
     repeat
         id = ''
         for _ = 1, 8 do

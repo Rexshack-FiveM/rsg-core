@@ -38,6 +38,11 @@ GTA's native health regeneration refilled players to about 50% health while star
 - Item and money changes send only that part of the character record to the client (`rsg-core:client:patch`) instead of the whole record. `rsg-core:client:dataChanged` fires as before.
 - `/medrevive` and `/medheal` are logged to the Discord `core` channel (event `medic`). Switch: `Config.LogMedic`.
 
+## 2.14.4: fixes
+
+- A character whose working job or grade is no longer in `Config.Jobs` becomes unemployed on login. Before, the old job stayed active and could break the jobs panel.
+- When the server does not confirm a death, the player is no longer stuck on the respawn screen: the death is reported again, or the player is let go when they are alive.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
 

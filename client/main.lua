@@ -26,6 +26,7 @@ RegisterNetEvent('rsg-core:client:needs', function(hunger, thirst)
 end)
 
 local spawned, dead, respawnAt = false, false, 0
+local unheardAt, reports = nil, 0 -- a death the server has not confirmed yet
 
 local function setHealth(value)
     local ped = PlayerPedId()
@@ -38,6 +39,22 @@ end
 local function goDown()
     dead = true
     respawnAt = GetGameTimer() + Config.RespawnSeconds * 1000
+    unheardAt, reports = nil, 0
+end
+
+-- The server did not accept the death (or something else stood the ped up again): without this the player stays on the respawn
+-- screen for good. After 4 seconds a dead ped is reported again, up to three times, and a living one is simply let go.
+local function confirmDeath()
+    if not PlayerData or PlayerData.metadata.dead then unheardAt = nil return end
+    unheardAt = unheardAt or GetGameTimer()
+    if GetGameTimer() - unheardAt < 4000 then return end
+    unheardAt = nil
+    if not IsEntityDead(PlayerPedId()) then
+        dead = false
+    elseif reports < 3 then
+        reports = reports + 1
+        TriggerServerEvent('rsg-core:server:died')
+    end
 end
 
 -- Fired by the character resource once the player is standing in the world.
@@ -154,6 +171,7 @@ CreateThread(function()
             goDown()
             TriggerServerEvent('rsg-core:server:died')
         elseif spawned and dead then
+            confirmDeath()
             local left = math.ceil((respawnAt - GetGameTimer()) / 1000)
             if left > 0 then
                 helpText(L('respawning', left))

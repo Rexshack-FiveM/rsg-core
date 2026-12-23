@@ -180,6 +180,11 @@ Added the job `pizza` (Pizza Rider) to `Config.Jobs` and the Discord channel `pi
 Added the job `tow` (Tow Truck Driver) to `Config.Jobs` and the Discord channel `tow` (`set rsg_webhook_tow`), used by rsg-tow.
 
 
+## 2.14.4: fixes
+
+- A character whose working job or grade is no longer in `Config.Jobs` becomes unemployed on login. Before, the old job stayed active and could break the jobs panel.
+- When the server does not confirm a death, the player is no longer stuck on the respawn screen: the death is reported again, or the player is let go when they are alive.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
 

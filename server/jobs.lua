@@ -5,7 +5,8 @@ local default = Config.DefaultJob.name
 local switchedAt = {} -- [src] = os.time() of the last switch; cleared on logout because server IDs are reused
 RSGJobs = {}
 
--- Cleans the job list of a loaded character: unknown jobs and grades are dropped, the working job is always held.
+-- Cleans the job list of a loaded character: unknown jobs and grades are dropped, the working job is always held. A working job or
+-- grade that is no longer in the config becomes the default job.
 function RSGNormaliseJobs(d)
     local held = {}
     if type(d.jobs) == 'table' then
@@ -15,7 +16,13 @@ function RSGNormaliseJobs(d)
         end
     end
     local cur = d.job
-    if cur and cur.name ~= default and Config.Jobs[cur.name] and held[cur.name] == nil then held[cur.name] = cur.grade end
+    if not cur or cur.name ~= default then
+        local job, g = cur and Config.Jobs[cur.name], cur and math.tointeger(tonumber(cur.grade))
+        if job and held[cur.name] == nil and g and job.grades[g] then held[cur.name] = g end
+        g = cur and held[cur.name]
+        if g then cur.grade = g
+        else d.job = { name = default, label = Config.DefaultJob.label, grade = Config.DefaultJob.grade } end
+    end
     d.jobs = held
 end
 
