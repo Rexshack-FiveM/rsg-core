@@ -120,3 +120,6 @@ Added the Discord channel `chat` (`set rsg_webhook_chat`), used by rsg-chat.
 
 ## 2.17.3: drug labs
 Added the Discord channel `drugs` (`set rsg_webhook_drugs`), used by rsg-drugs.
+
+## 2.17.4: DJ system
+Added the Discord channel `dj` (`set rsg_webhook_dj`), used by rsg-dj.
