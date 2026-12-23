@@ -114,3 +114,6 @@ Added the job `realestate` (Junior Agent, Agent, Senior Agent), used by rsg-real
 
 ## 2.17.1: door locks
 Added the Discord channel `doorlock` (`set rsg_webhook_doorlock`), used by rsg-doorlock.
+
+## 2.17.2: chat
+Added the Discord channel `chat` (`set rsg_webhook_chat`), used by rsg-chat.
