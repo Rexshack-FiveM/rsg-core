@@ -34,6 +34,9 @@ local function count(d)
     return n
 end
 
+-- Server-only event for resources that keep a staff list (rsg-jobcentre): the jobs held, or a grade, changed.
+local function heldChanged(src) TriggerEvent('rsg-core:server:heldJobsChanged', src) end
+
 -- Makes a job the one the player is working.
 local function activate(src, d, name, grade)
     local job, old = Config.Jobs[name], d.job
@@ -63,6 +66,7 @@ function RSGJobs.set(src, name, grade)
         d.jobs[name] = g
     end
     activate(src, d, name, g)
+    heldChanged(src)
     return true
 end
 
@@ -74,6 +78,7 @@ function RSGJobs.add(src, name, grade)
     d.jobs[name] = g
     if d.job and d.job.name == name then activate(src, d, name, g) else sync(src) end
     RSGLog('core', 'job', { src = src, title = 'Job added', level = 'info', fields = { { name = 'Job', value = ('%s (%s)'):format(Config.Jobs[name].label, g) } } })
+    heldChanged(src)
     return true
 end
 
@@ -87,6 +92,7 @@ function RSGJobs.remove(src, name)
         sync(src)
     end
     RSGLog('core', 'job', { src = src, title = 'Job removed', level = 'info', fields = { { name = 'Job', value = Config.Jobs[name] and Config.Jobs[name].label or name } } })
+    heldChanged(src)
     return true
 end
 

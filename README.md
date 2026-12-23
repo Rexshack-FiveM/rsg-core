@@ -43,6 +43,9 @@ GTA's native health regeneration refilled players to about 50% health while star
 - A character whose working job or grade is no longer in `Config.Jobs` becomes unemployed on login. Before, the old job stayed active and could break the jobs panel.
 - When the server does not confirm a death, the player is no longer stuck on the respawn screen: the death is reported again, or the player is let go when they are alive.
 
+## 2.16.0: job centre
+Junior, normal and senior ranks for `taxi`, `pizza`, `tow`, `salvage`, `garbage` and `mechanic`. Everybody who had one of these jobs is now a junior. New: `@rsg-core/shared/employment.lua` for jobs that work with rsg-jobcentre, the server event `rsg-core:server:heldJobsChanged (src)` when a player gets, loses or changes a held job, and the Discord channel `jobcentre`. Update rsg-banking to 2.0.2 at the same time.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
 

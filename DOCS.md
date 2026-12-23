@@ -80,7 +80,7 @@ set rsg_webhook_banking "https://discord.com/api/webhooks/..."    # one channel 
 set rsg_webhook_role "123456789012345678"                         # optional: role pinged on alerts
 ```
 
-Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `tow`, `salvage`, `garbage`, `medic`, `mechanic`, `police`, `stashhouse`, `storerobbery`, `streetdealer`, `securityvan`, `cartheft`, `casinoheist`, `jewelheist`, `paletoheist`, `customs`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
+Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `tow`, `salvage`, `garbage`, `medic`, `mechanic`, `police`, `jobcentre`, `stashhouse`, `storerobbery`, `streetdealer`, `securityvan`, `cartheft`, `casinoheist`, `jewelheist`, `paletoheist`, `customs`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
 
 What an entry looks like: an embed with a title, colour by level (info blue, success green, warn yellow, alert red, admin purple), the player block (name and id, character and citizen id, job, Discord mention, license, position), the event fields and a timestamp. Discord mentions inside embeds never ping, and `@everyone` or `@here` in anything a player types is neutralised.
 
@@ -184,6 +184,9 @@ Added the job `tow` (Tow Truck Driver) to `Config.Jobs` and the Discord channel 
 
 - A character whose working job or grade is no longer in `Config.Jobs` becomes unemployed on login. Before, the old job stayed active and could break the jobs panel.
 - When the server does not confirm a death, the player is no longer stuck on the respawn screen: the death is reported again, or the player is let go when they are alive.
+
+## 2.16.0: job centre
+Junior, normal and senior ranks for `taxi`, `pizza`, `tow`, `salvage`, `garbage` and `mechanic`. Everybody who had one of these jobs is now a junior. New: `@rsg-core/shared/employment.lua` for jobs that work with rsg-jobcentre, the server event `rsg-core:server:heldJobsChanged (src)` when a player gets, loses or changes a held job, and the Discord channel `jobcentre`. Update rsg-banking to 2.0.2 at the same time.
 
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
