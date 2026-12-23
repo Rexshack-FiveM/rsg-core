@@ -91,3 +91,6 @@ Added the Discord channel `jewelheist` (`set rsg_webhook_jewelheist`), used by r
 
 ## 2.14.2: Paleto Bay bank heist
 Added the Discord channel `paletoheist` (`set rsg_webhook_paletoheist`), used by rsg-paletoheist.
+
+## 2.14.3: car customs
+Added the Discord channel `customs` (`set rsg_webhook_customs`), used by rsg-customs.
