@@ -88,3 +88,6 @@ Added the Discord channel `casinoheist` (`set rsg_webhook_casinoheist`), used by
 
 ## 2.14.1: jewel store heist
 Added the Discord channel `jewelheist` (`set rsg_webhook_jewelheist`), used by rsg-jewelheist.
+
+## 2.14.2: Paleto Bay bank heist
+Added the Discord channel `paletoheist` (`set rsg_webhook_paletoheist`), used by rsg-paletoheist.
