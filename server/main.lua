@@ -1,5 +1,6 @@
 local Players = {}
 RSGPlayers = Players -- read by server/webhook.lua
+RSGOffline = { editing = {}, joining = {}, left = {} } -- per citizen ID, see server/offline.lua
 local spawned, deadSince, loading = {}, {}, {} -- per src; cleared on logout because server IDs are reused
 
 MySQL.ready(function()
@@ -68,9 +69,11 @@ end
 
 local function logout(src)
     if not Players[src] then return end
+    local cid = Players[src].citizenid
     save(src)
     Players[src], spawned[src], deadSince[src] = nil, nil, nil
     if RSGJobsLeft then RSGJobsLeft(src) end
+    RSGOffline.left[cid] = GetGameTimer()
     local state = Player(src).state
     state:set('hunger', nil, true)
     state:set('thirst', nil, true)
@@ -110,11 +113,13 @@ exports('DeleteCharacter', function(src, citizenid)
 end)
 
 exports('Login', function(src, citizenid)
-    if Players[src] or loading[src] then return false end
+    if Players[src] or loading[src] or type(citizenid) ~= 'string' then return false end
     loading[src] = true
     local owner = license(src)
+    while RSGOffline.editing[citizenid] do Wait(50) end -- staff are changing this character right now
+    RSGOffline.joining[citizenid] = true
     local ok, raw = pcall(MySQL.scalar.await, 'SELECT data FROM rsg_characters WHERE citizenid = ? AND license = ?', { citizenid, owner })
-    loading[src] = nil
+    loading[src], RSGOffline.joining[citizenid] = nil, nil -- nothing below waits, so the character is in Players before anybody else looks
     -- The player may have left during the query, and their ID may already belong to someone else.
     if not ok or not raw or license(src) ~= owner or Players[src] then return false end
     local d = json.decode(raw)

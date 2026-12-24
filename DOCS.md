@@ -188,6 +188,12 @@ Added the job `tow` (Tow Truck Driver) to `Config.Jobs` and the Discord channel 
 ## 2.16.0: job centre
 Junior, normal and senior ranks for `taxi`, `pizza`, `tow`, `salvage`, `garbage` and `mechanic`. Everybody who had one of these jobs is now a junior. New: `@rsg-core/shared/employment.lua` for jobs that work with rsg-jobcentre, the server event `rsg-core:server:heldJobsChanged (src)` when a player gets, loses or changes a held job, and the Discord channel `jobcentre`. Update rsg-banking to 2.0.2 at the same time.
 
+## 2.18.0: characters that are offline
+Server exports for staff tools (`server/offline.lua`). Both return true, or false and a reason (`online`, `busy`, `not_found`, `invalid`, `funds`, `max_jobs`, `not_held`, `failed`):
+- `OfflineMoney(citizenid, 'cash' or 'bank', amount, reason)`: a negative amount takes money. Fires the server event `rsg-core:server:offlineMoneyChanged (citizenid, account, amount, reason, resource)`.
+- `OfflineJob(citizenid, 'set', 'add' or 'remove', job, grade)`
+A login waits for a change that is going on.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
 
@@ -263,4 +269,4 @@ Added the Discord channel `chat` (`set rsg_webhook_chat`), used by rsg-chat.
 Added the Discord channel `drugs` (`set rsg_webhook_drugs`), used by rsg-drugs.
 
 ## 2.17.4: DJ system
-Added the Discord channel `dj` (`set rsg_webhook_dj`), used by rsg-dj.
+Added the Discord channel `dj` (`set rsg_webhook_dj`), used by rsg-nightclubs.

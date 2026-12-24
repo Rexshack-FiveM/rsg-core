@@ -122,4 +122,4 @@ Added the Discord channel `chat` (`set rsg_webhook_chat`), used by rsg-chat.
 Added the Discord channel `drugs` (`set rsg_webhook_drugs`), used by rsg-drugs.
 
 ## 2.17.4: DJ system
-Added the Discord channel `dj` (`set rsg_webhook_dj`), used by rsg-dj.
+Added the Discord channel `dj` (`set rsg_webhook_dj`), used by rsg-nightclubs.
