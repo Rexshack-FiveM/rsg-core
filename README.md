@@ -49,6 +49,9 @@ Junior, normal and senior ranks for `taxi`, `pizza`, `tow`, `salvage`, `garbage`
 ## 2.18.1: drones
 Added the Discord channel `drone` (`set rsg_webhook_drone`), used by rsg-drone.
 
+## 2.18.2: hunting
+Added the Discord channel `hunting` (`set rsg_webhook_hunting`), used by rsg-hunting.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
 
