@@ -141,3 +141,6 @@ Added the Discord channel `importexport` (`set rsg_webhook_importexport`), used 
 
 ## 2.19.2: fixes
 - A key bound to `/jobs` or to the notification panel no longer opens it while you type on another page.
+
+## 2.19.3: gangs
+Added the Discord channel `gangs` (`set rsg_webhook_gangs`), used by rsg-gangs.
