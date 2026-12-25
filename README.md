@@ -46,6 +46,9 @@ GTA's native health regeneration refilled players to about 50% health while star
 ## 2.16.0: job centre
 Junior, normal and senior ranks for `taxi`, `pizza`, `tow`, `salvage`, `garbage` and `mechanic`. Everybody who had one of these jobs is now a junior. New: `@rsg-core/shared/employment.lua` for jobs that work with rsg-jobcentre, the server event `rsg-core:server:heldJobsChanged (src)` when a player gets, loses or changes a held job, and the Discord channel `jobcentre`. Update rsg-banking to 2.0.2 at the same time.
 
+## 2.18.1: drones
+Added the Discord channel `drone` (`set rsg_webhook_drone`), used by rsg-drone.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
 
