@@ -144,3 +144,6 @@ Added the Discord channel `importexport` (`set rsg_webhook_importexport`), used 
 
 ## 2.19.3: gangs
 Added the Discord channel `gangs` (`set rsg_webhook_gangs`), used by rsg-gangs.
+
+## 2.19.4: fishing
+Added the Discord channel `fishing` (`set rsg_webhook_fishing`), used by rsg-fishing.
