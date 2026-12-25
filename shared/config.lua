@@ -1,6 +1,7 @@
 Config = {}
 Config.VersionOwner = 'Rexshack-FiveM' -- GitHub account the version check reads from
 Config.StartMoney = { cash = 500, bank = 5000 }
+Config.StartMoneyOnce = true -- once per character slot of a player: a new character in a slot that was used before starts with $0
 Config.MaxBalance = 2000000000 -- the most any single account may hold; AddMoney is refused above this (database columns are 32 bit)
 Config.DefaultJob = { name = 'unemployed', label = 'Civilian', grade = 0 }
 Config.Jobs = {
@@ -95,7 +96,7 @@ Config.Webhooks = {
     MoneyAlert = 250000,          -- core: money changes this large get the alert level
     LogResources = 'rsg-',        -- core: log start and stop of resources whose name starts with this (false turns it off)
     -- Names of the channels, one per resource. The same names are used in the convars above.
-    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'pizza', 'tow', 'salvage', 'garbage', 'medic', 'mechanic', 'police', 'jobcentre', 'housing', 'realestate', 'doorlock', 'chat', 'dj', 'drone', 'hunting', 'stashhouse', 'storerobbery', 'streetdealer', 'drugs', 'securityvan', 'cartheft', 'casinoheist', 'jewelheist', 'paletoheist', 'customs', 'business', 'banking', 'admin', 'weather', 'economy', 'anticheat', 'dealership', 'fuel', 'casino', 'reputation', 'screenshot', 'hud' },
+    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'pizza', 'tow', 'salvage', 'garbage', 'medic', 'mechanic', 'police', 'jobcentre', 'housing', 'realestate', 'doorlock', 'chat', 'dj', 'drone', 'hunting', 'stashhouse', 'storerobbery', 'streetdealer', 'drugs', 'securityvan', 'cartheft', 'chopshop', 'weaponplant', 'importexport', 'casinoheist', 'jewelheist', 'paletoheist', 'customs', 'business', 'banking', 'admin', 'weather', 'economy', 'anticheat', 'dealership', 'fuel', 'casino', 'reputation', 'screenshot', 'hud' },
     -- Turn off a whole channel ('voice') or one event ('banking:deposit').
     Disabled = {},
     -- Convars that older versions used for a single channel; they still work.

@@ -52,6 +52,12 @@ Added the Discord channel `drone` (`set rsg_webhook_drone`), used by rsg-drone.
 ## 2.18.2: hunting
 Added the Discord channel `hunting` (`set rsg_webhook_hunting`), used by rsg-hunting.
 
+## 2.18.6: chop shop
+Added the Discord channel `chopshop` (`set rsg_webhook_chopshop`), used by rsg-chopshop.
+
+## 2.19.0: weapons plant
+Added the Discord channel `weaponplant` (`set rsg_webhook_weaponplant`), used by rsg-weaponplant.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
 
@@ -129,3 +135,9 @@ Added the Discord channel `drugs` (`set rsg_webhook_drugs`), used by rsg-drugs.
 
 ## 2.17.4: DJ system
 Added the Discord channel `dj` (`set rsg_webhook_dj`), used by rsg-nightclubs.
+
+## 2.19.1: import and export company
+Added the Discord channel `importexport` (`set rsg_webhook_importexport`), used by rsg-importexport.
+
+## 2.19.2: fixes
+- A key bound to `/jobs` or to the notification panel no longer opens it while you type on another page.

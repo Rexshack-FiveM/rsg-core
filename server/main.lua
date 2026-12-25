@@ -4,7 +4,7 @@ RSGOffline = { editing = {}, joining = {}, left = {} } -- per citizen ID, see se
 local spawned, deadSince, loading = {}, {}, {} -- per src; cleared on logout because server IDs are reused
 
 MySQL.ready(function()
-    MySQL.query([[CREATE TABLE IF NOT EXISTS rsg_characters (
+    MySQL.query.await([[CREATE TABLE IF NOT EXISTS rsg_characters (
         citizenid VARCHAR(12) NOT NULL PRIMARY KEY,
         license VARCHAR(60) NOT NULL,
         slot TINYINT NOT NULL,
@@ -12,6 +12,14 @@ MySQL.ready(function()
         updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         UNIQUE KEY license_slot (license, slot)
     )]])
+    -- Slots that already had their start money, so deleting a character and making a new one does not give it again.
+    MySQL.query.await([[CREATE TABLE IF NOT EXISTS rsg_start_money (
+        license VARCHAR(60) NOT NULL,
+        slot TINYINT NOT NULL,
+        given TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (license, slot)
+    )]])
+    MySQL.query.await('INSERT IGNORE INTO rsg_start_money (license, slot) SELECT license, slot FROM rsg_characters') -- characters from before this table
 end)
 
 local function license(src)
@@ -91,24 +99,51 @@ exports('GetCharacters', function(src)
     return list
 end)
 
+-- Money that a new character brings, or that goes with a deleted one, for the ledger of rsg-economy.
+local function noteMoney(citizenid, balances, sign, reason)
+    for _, account in ipairs({ 'cash', 'bank' }) do
+        local n = math.tointeger(balances and balances[account]) or 0
+        if n > 0 then TriggerEvent('rsg-core:server:offlineMoneyChanged', citizenid, account, sign * n, reason, 'rsg-core') end
+    end
+end
+
 -- charinfo and appearance must already be validated by the caller.
 exports('CreateCharacter', function(src, slot, charinfo, appearance)
+    local owner, first = license(src), true
+    if Config.StartMoneyOnce then
+        local ok, rows = pcall(MySQL.update.await, 'INSERT IGNORE INTO rsg_start_money (license, slot) VALUES (?, ?)', { owner, slot })
+        if not ok then return false end
+        first = rows == 1
+    end
     local d = {
         citizenid = newCitizenId(), charinfo = charinfo, appearance = appearance,
-        money = { cash = Config.StartMoney.cash, bank = Config.StartMoney.bank },
+        money = { cash = first and Config.StartMoney.cash or 0, bank = first and Config.StartMoney.bank or 0 },
         job = { name = Config.DefaultJob.name, label = Config.DefaultJob.label, grade = Config.DefaultJob.grade }, jobs = {},
         metadata = { hunger = 100, thirst = 100, health = Config.MaxHealth, dead = false }, items = {},
     }
     local ok = pcall(MySQL.insert.await, 'INSERT INTO rsg_characters (citizenid, license, slot, data) VALUES (?, ?, ?, ?)',
-        { d.citizenid, license(src), slot, json.encode(d) })
-    return ok and d.citizenid or false
+        { d.citizenid, owner, slot, json.encode(d) })
+    if not ok then
+        -- A slot that is still taken keeps its mark; otherwise the start money is still to come.
+        if Config.StartMoneyOnce and first then
+            pcall(MySQL.update.await, 'DELETE FROM rsg_start_money WHERE license = ? AND slot = ? AND NOT EXISTS (SELECT 1 FROM rsg_characters WHERE license = ? AND slot = ?)', { owner, slot, owner, slot })
+        end
+        return false
+    end
+    noteMoney(d.citizenid, d.money, 1, 'character:start')
+    return d.citizenid
 end)
 
 exports('DeleteCharacter', function(src, citizenid)
     if Players[src] then return false end
+    local raw = MySQL.scalar.await('SELECT data FROM rsg_characters WHERE citizenid = ? AND license = ?', { citizenid, license(src) })
     local ok = MySQL.update.await('DELETE FROM rsg_characters WHERE citizenid = ? AND license = ?', { citizenid, license(src) }) == 1
     -- Lets every resource drop what it stored for the character (phone number, bank history, personal stashes, cars).
-    if ok then TriggerEvent('rsg-core:server:characterDeleted', citizenid) end
+    if ok then
+        local read, d = pcall(json.decode, raw or '')
+        if read and type(d) == 'table' then noteMoney(citizenid, d.money, -1, 'character:deleted') end
+        TriggerEvent('rsg-core:server:characterDeleted', citizenid)
+    end
     return ok
 end)
 
@@ -172,7 +207,7 @@ exports('SetItems', function(src, items)
 end)
 
 -- reason: short text saying why the money moved (for the economy ledger); by: the resource that did it.
--- A reason starting with 'transfer' or 'refund' is not counted as money created or removed.
+-- A reason starting with 'transfer' is not counted as money created or removed; 'refund' lowers the money removed.
 local function money(src, account, amount, reason, by)
     local d = Players[src]
     if not d or d.money[account] == nil or d.money[account] + amount < 0 or d.money[account] + amount > Config.MaxBalance then return false end

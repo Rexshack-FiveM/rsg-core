@@ -140,7 +140,7 @@ RegisterNUICallback('notifySetting', function(data, cb)
 end)
 
 if cfg.Command then
-    RegisterCommand(cfg.Command, openPanel, false)
+    RegisterCommand(cfg.Command, function() if NotifyPanelOpen or not IsNuiFocused() then openPanel() end end, false)
     if cfg.Key then RegisterKeyMapping(cfg.Command, L('notify_title'), 'keyboard', cfg.Key) end
 end
 if cfg.DndCommand then

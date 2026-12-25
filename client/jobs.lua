@@ -57,7 +57,7 @@ RegisterNUICallback('quit', function(data, cb)
 end)
 
 if Config.MultiJob.Command then
-    RegisterCommand(Config.MultiJob.Command, open, false)
+    RegisterCommand(Config.MultiJob.Command, function() if isOpen or not IsNuiFocused() then open() end end, false)
     if Config.MultiJob.Key then RegisterKeyMapping(Config.MultiJob.Command, L('jobs_title'), 'keyboard', Config.MultiJob.Key) end
 end
 exports('OpenJobs', open)

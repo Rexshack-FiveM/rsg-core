@@ -11,7 +11,8 @@ function Economy.Active() return eco() ~= nil end
 
 -- Final price: base price times the global and category multipliers and the item's demand.
 -- categories 'shop' and 'service' also include the sales tax. Whole dollars, at least $1 when base is above 0.
--- category: 'shop', 'fare' or 'service'. item: the item name, for shop prices that follow demand (optional).
+-- category: 'shop', 'fare' (pay for work) or 'service'. item: the item name, for shop prices that follow demand (optional).
+-- For a 'fare' that a player pays, such as a fine, pass 'cost' as the item: it then stays out of the automatic balance of pay.
 function Economy.Price(category, base, item)
     local e = eco()
     if not e or type(base) ~= 'number' then return base end

@@ -9,7 +9,7 @@ Player data, money, jobs, hunger and thirst, saving, respawn and callbacks.
 Settings: `shared/config.lua`. Language: `setr rsg_locale "en"`.
 
 ## API
-Server exports: `GetPlayerData(src)`, `AddMoney/RemoveMoney(src, account, amount, reason)` (the optional `reason` string, for example `shop:general` or `transfer:bank_deposit`, is recorded by rsg-economy; reasons starting with `transfer` or `refund` do not count as money created or removed), `SetJob(src, name, grade)` (works the job and holds it; setting the default job leaves the one being worked), `AddJob`, `RemoveJob(src, name)`, `SwitchJob(src, name)`, `GetPlayerJobs(src)`, `HasJob(src, name, minGrade)` (held, not necessarily active), `GetJobs()`, `IsDead(src)` (true, false, or nil before login; cheaper than `GetPlayerData`), `GetJob(src)`, `GetCitizenId(src)` and `GetMoney(src, account)` (cheap reads that do not copy the whole record, use them in per-request checks), `AddNeed(src, need, amount)`, `SetMetadata(src, key, value)`, `Logout(src)`, `Save(src)`. `GetCharacters`, `CreateCharacter`, `DeleteCharacter`, `Login`, `SetItems` and `SetAppearance` are for the other framework resources.
+Server exports: `GetPlayerData(src)`, `AddMoney/RemoveMoney(src, account, amount, reason)` (the optional `reason` string, for example `shop:general` or `transfer:bank_deposit`, is recorded by rsg-economy; reasons starting with `transfer` do not count as money created or removed, and `refund` lowers the money removed), `SetJob(src, name, grade)` (works the job and holds it; setting the default job leaves the one being worked), `AddJob`, `RemoveJob(src, name)`, `SwitchJob(src, name)`, `GetPlayerJobs(src)`, `HasJob(src, name, minGrade)` (held, not necessarily active), `GetJobs()`, `IsDead(src)` (true, false, or nil before login; cheaper than `GetPlayerData`), `GetJob(src)`, `GetCitizenId(src)` and `GetMoney(src, account)` (cheap reads that do not copy the whole record, use them in per-request checks), `AddNeed(src, need, amount)`, `SetMetadata(src, key, value)`, `Logout(src)`, `Save(src)`. `GetCharacters`, `CreateCharacter`, `DeleteCharacter`, `Login`, `SetItems` and `SetAppearance` are for the other framework resources.
 
 Client exports: `GetPlayerData()`, `Notify(msg | data, type, duration)` (see Notifications below).
 
@@ -80,7 +80,7 @@ set rsg_webhook_banking "https://discord.com/api/webhooks/..."    # one channel 
 set rsg_webhook_role "123456789012345678"                         # optional: role pinged on alerts
 ```
 
-Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `tow`, `salvage`, `garbage`, `medic`, `mechanic`, `police`, `jobcentre`, `housing`, `realestate`, `doorlock`, `chat`, `dj`, `drone`, `hunting`, `stashhouse`, `storerobbery`, `streetdealer`, `drugs`, `securityvan`, `cartheft`, `casinoheist`, `jewelheist`, `paletoheist`, `customs`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
+Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `tow`, `salvage`, `garbage`, `medic`, `mechanic`, `police`, `jobcentre`, `housing`, `realestate`, `doorlock`, `chat`, `dj`, `drone`, `hunting`, `stashhouse`, `storerobbery`, `streetdealer`, `drugs`, `securityvan`, `cartheft`, `chopshop`, `weaponplant`, `importexport`, `casinoheist`, `jewelheist`, `paletoheist`, `customs`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
 
 What an entry looks like: an embed with a title, colour by level (info blue, success green, warn yellow, alert red, admin purple), the player block (name and id, character and citizen id, job, Discord mention, license, position), the event fields and a timestamp. Discord mentions inside embeds never ping, and `@everyone` or `@here` in anything a player types is neutralised.
 
@@ -200,6 +200,15 @@ Added the Discord channel `drone` (`set rsg_webhook_drone`), used by rsg-drone.
 ## 2.18.2: hunting
 Added the Discord channel `hunting` (`set rsg_webhook_hunting`), used by rsg-hunting.
 
+## 2.18.5: automatic balance
+Comment only in `shared/economy.lua`: pass `'cost'` as the item to `Economy.Price('fare', ...)` when a player pays the amount (see rsg-economy 1.4.0).
+
+## 2.18.6: chop shop
+Added the Discord channel `chopshop` (`set rsg_webhook_chopshop`), used by rsg-chopshop.
+
+## 2.19.0: weapons plant
+Added the Discord channel `weaponplant` (`set rsg_webhook_weaponplant`), used by rsg-weaponplant.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
 
@@ -276,3 +285,15 @@ Added the Discord channel `drugs` (`set rsg_webhook_drugs`), used by rsg-drugs.
 
 ## 2.17.4: DJ system
 Added the Discord channel `dj` (`set rsg_webhook_dj`), used by rsg-nightclubs.
+
+## 2.18.3: economy
+The server event `rsg-core:server:offlineMoneyChanged (citizenid, account, amount, reason, resource)` now also fires for the money of a new character (`character:start`) and of a deleted one (`character:deleted`, negative), so rsg-economy sees it. Other resources can trigger it for money that appears or disappears outside the cash and bank of an online player. Reasons starting with `refund` lower the money removed; only `transfer` is neutral.
+
+## 2.18.4: start money once
+`Config.StartMoney` is given once per character slot of a player (table `rsg_start_money`, made on start, also in `sql/rsg-core.sql`). Characters that exist already count. A new character in a slot that was used before starts with $0. To give a player the start money again, delete their row in that table. `Config.StartMoneyOnce = false` turns the rule off.
+
+## 2.19.1: import and export company
+Added the Discord channel `importexport` (`set rsg_webhook_importexport`), used by rsg-importexport.
+
+## 2.19.2: fixes
+- A key bound to `/jobs` or to the notification panel no longer opens it while you type on another page.
