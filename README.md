@@ -58,6 +58,9 @@ Added the Discord channel `chopshop` (`set rsg_webhook_chopshop`), used by rsg-c
 ## 2.19.0: weapons plant
 Added the Discord channel `weaponplant` (`set rsg_webhook_weaponplant`), used by rsg-weaponplant.
 
+## 2.19.5: garages
+Added the Discord channel `garages` (`set rsg_webhook_garages`), used by rsg-garages.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
 
