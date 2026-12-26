@@ -48,5 +48,6 @@
   "notify_pos_top": "En haut au centre",
   "notify_pos_bottom_right": "En bas à droite",
   "notify_pos_bottom_left": "En bas à gauche",
-  "notify_pos_bottom": "En bas au centre"
+  "notify_pos_bottom": "En bas au centre",
+  "dirty_paid": "C'est de l'argent sale. Les magasins et les banques le refusent tant qu'il n'est pas blanchi."
 }

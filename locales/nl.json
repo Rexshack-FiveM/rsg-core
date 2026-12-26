@@ -48,5 +48,6 @@
   "notify_pos_top": "Boven midden",
   "notify_pos_bottom_right": "Rechtsonder",
   "notify_pos_bottom_left": "Linksonder",
-  "notify_pos_bottom": "Onder midden"
+  "notify_pos_bottom": "Onder midden",
+  "dirty_paid": "Dit is zwart geld. Winkels en banken weigeren het tot het witgewassen is."
 }

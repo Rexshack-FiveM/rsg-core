@@ -48,5 +48,6 @@
   "notify_pos_top": "上中央",
   "notify_pos_bottom_right": "右下",
   "notify_pos_bottom_left": "左下",
-  "notify_pos_bottom": "下中央"
+  "notify_pos_bottom": "下中央",
+  "dirty_paid": "これは汚れた金です。洗浄するまで店も銀行も受け取りません。"
 }

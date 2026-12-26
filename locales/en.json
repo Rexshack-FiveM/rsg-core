@@ -48,5 +48,6 @@
   "notify_pos_top": "Top centre",
   "notify_pos_bottom_right": "Bottom right",
   "notify_pos_bottom_left": "Bottom left",
-  "notify_pos_bottom": "Bottom centre"
+  "notify_pos_bottom": "Bottom centre",
+  "dirty_paid": "This is dirty money. Shops and banks refuse it until it has been washed."
 }

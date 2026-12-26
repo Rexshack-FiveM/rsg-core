@@ -48,5 +48,6 @@
   "notify_pos_top": "Superior central",
   "notify_pos_bottom_right": "Inferior direito",
   "notify_pos_bottom_left": "Inferior esquerdo",
-  "notify_pos_bottom": "Inferior central"
+  "notify_pos_bottom": "Inferior central",
+  "dirty_paid": "Isto é dinheiro sujo. Lojas e bancos recusam até ele ser lavado."
 }

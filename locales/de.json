@@ -48,5 +48,6 @@
   "notify_pos_top": "Oben Mitte",
   "notify_pos_bottom_right": "Unten rechts",
   "notify_pos_bottom_left": "Unten links",
-  "notify_pos_bottom": "Unten Mitte"
+  "notify_pos_bottom": "Unten Mitte",
+  "dirty_paid": "Das ist Schwarzgeld. Läden und Banken nehmen es erst, wenn es gewaschen ist."
 }

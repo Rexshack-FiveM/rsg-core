@@ -19,6 +19,14 @@ Config.Jobs = {
     mechanic = { label = 'Mechanic', grades = { [0] = 'Junior Mechanic', [1] = 'Mechanic', [2] = 'Senior Mechanic' } }, -- rsg-mechanic
     realestate = { label = 'Estate Agent', grades = { [0] = 'Junior Agent', [1] = 'Agent', [2] = 'Senior Agent' } }, -- rsg-realestate
 }
+-- Dirty money: crimes pay it, and no shop, bank, dealership or estate agent takes it. It has to be washed first (rsg-carwash).
+-- It is an account like cash ('dirty'), and rsg-inventory shows it as an item that can be given away, hidden and taken by the police.
+Config.DirtyMoney = {
+    Enabled = true,             -- the one switch. false: crimes pay ordinary cash again, and dirty money players still have turns into cash
+    Reasons = { 'crime:' },     -- payments whose reason starts with one of these are dirty
+    Except = {},                -- reasons that stay clean, for example ['crime:streetdealer'] = true
+    NotifyMinutes = 15,         -- tell a player that their money is dirty at most once in this many minutes (0: never)
+}
 -- Players may hold several jobs at once and switch between them. The job they are working is player.job (everything
 -- else in the framework keeps reading that); player.jobs lists every job held with its grade. The default job
 -- (unemployed) is always available and does not count towards MaxJobs.
@@ -99,7 +107,7 @@ Config.Webhooks = {
     MoneyAlert = 250000,          -- core: money changes this large get the alert level
     LogResources = 'rsg-',        -- core: log start and stop of resources whose name starts with this (false turns it off)
     -- Names of the channels, one per resource. The same names are used in the convars above.
-    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'pizza', 'newspaper', 'forklift', 'tow', 'salvage', 'garbage', 'medic', 'firefighter', 'mechanic', 'police', 'jobcentre', 'housing', 'realestate', 'doorlock', 'chat', 'dj', 'drone', 'hunting', 'fishing', 'stashhouse', 'storerobbery', 'streetdealer', 'drugs', 'securityvan', 'cartheft', 'getaway', 'chopshop', 'weaponplant', 'importexport', 'gangs', 'casinoheist', 'kortzheist', 'jewelheist', 'paletoheist', 'customs', 'business', 'banking', 'admin', 'weather', 'economy', 'anticheat', 'dealership', 'garages', 'cctv', 'fuel', 'casino', 'reputation', 'screenshot', 'hud' },
+    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'pizza', 'newspaper', 'forklift', 'tow', 'salvage', 'garbage', 'medic', 'firefighter', 'mechanic', 'police', 'jobcentre', 'housing', 'realestate', 'doorlock', 'chat', 'dj', 'drone', 'hunting', 'fishing', 'stashhouse', 'storerobbery', 'streetdealer', 'drugs', 'securityvan', 'cartheft', 'getaway', 'chopshop', 'weaponplant', 'importexport', 'gangs', 'casinoheist', 'kortzheist', 'jewelheist', 'paletoheist', 'customs', 'carwash', 'weedshop', 'helitours', 'business', 'banking', 'admin', 'weather', 'economy', 'anticheat', 'dealership', 'garages', 'cctv', 'fuel', 'casino', 'reputation', 'screenshot', 'hud' },
     -- Turn off a whole channel ('voice') or one event ('banking:deposit').
     Disabled = {},
     -- Convars that older versions used for a single channel; they still work.

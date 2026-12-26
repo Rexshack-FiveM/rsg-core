@@ -48,5 +48,6 @@
   "notify_pos_top": "Arriba en el centro",
   "notify_pos_bottom_right": "Abajo a la derecha",
   "notify_pos_bottom_left": "Abajo a la izquierda",
-  "notify_pos_bottom": "Abajo en el centro"
+  "notify_pos_bottom": "Abajo en el centro",
+  "dirty_paid": "Esto es dinero negro. Las tiendas y los bancos lo rechazan hasta que esté blanqueado."
 }

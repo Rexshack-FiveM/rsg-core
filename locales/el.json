@@ -48,5 +48,6 @@
   "notify_pos_top": "Πάνω στο κέντρο",
   "notify_pos_bottom_right": "Κάτω δεξιά",
   "notify_pos_bottom_left": "Κάτω αριστερά",
-  "notify_pos_bottom": "Κάτω στο κέντρο"
+  "notify_pos_bottom": "Κάτω στο κέντρο",
+  "dirty_paid": "Αυτό είναι βρώμικο χρήμα. Τα καταστήματα και οι τράπεζες δεν το δέχονται μέχρι να ξεπλυθεί."
 }

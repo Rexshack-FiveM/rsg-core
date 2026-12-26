@@ -35,7 +35,7 @@ end
 
 -- amount: a whole number, negative takes money away.
 exports('OfflineMoney', function(cid, account, amount, reason)
-    if (account ~= 'cash' and account ~= 'bank') or math.type(amount) ~= 'integer' or amount == 0 then return false, 'invalid' end
+    if (account ~= 'cash' and account ~= 'bank' and account ~= 'dirty') or math.type(amount) ~= 'integer' or amount == 0 then return false, 'invalid' end
     local by = GetInvokingResource()
     local ok, err = change(cid, function(d)
         local after = (math.tointeger(d.money[account]) or 0) + amount

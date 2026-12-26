@@ -165,3 +165,18 @@ Added the Discord channel `getaway` (`set rsg_webhook_getaway`), used by rsg-get
 
 ## 2.21.0: newspaper round and forklift jobs
 Added the jobs `newspaper` (Newspaper Rider) and `forklift` (Forklift Driver) to `Config.Jobs`, and the Discord channels `newspaper` and `forklift` (`set rsg_webhook_newspaper`, `set rsg_webhook_forklift`), used by rsg-newspaper and rsg-forklift.
+
+## 2.22.0: dirty money
+Crimes pay dirty money: a third account, `dirty`, next to `cash` and `bank`. No shop, bank, dealership or estate agent takes it. rsg-carwash washes it.
+- **One switch:** `Config.DirtyMoney.Enabled`. With `false`, crimes pay ordinary cash again, and dirty money players still have turns into cash.
+- `AddMoney` puts every payment whose reason starts with an entry of `Config.DirtyMoney.Reasons` (`crime:`) in the account `dirty`. A crime needs no change of its own. Keep a reason clean with `Config.DirtyMoney.Except`, for example `['crime:streetdealer'] = true`.
+- `AddMoney`, `RemoveMoney`, `GetMoney` and `OfflineMoney` know the account `dirty`. `exports['rsg-core']:DirtyMoney()` tells whether it is on.
+- Players are told that their money is dirty at most every 15 minutes (`NotifyMinutes`).
+- Update rsg-inventory (2.19.0) and rsg-economy (1.7.0) together with this version.
+- New Discord channel `carwash` (`set rsg_webhook_carwash`), used by rsg-carwash.
+
+## 2.22.1
+New Discord channel `weedshop` (`set rsg_webhook_weedshop`), used by rsg-weedshop.
+
+## 2.22.2
+New Discord channel `helitours` (`set rsg_webhook_helitours`), used by rsg-helitours.

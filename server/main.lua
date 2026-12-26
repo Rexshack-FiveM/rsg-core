@@ -1,6 +1,7 @@
 local Players = {}
 RSGPlayers = Players -- read by server/webhook.lua
 RSGOffline = { editing = {}, joining = {}, left = {} } -- per citizen ID, see server/offline.lua
+local toldDirty = {} -- [src] = when they were last told that their money is dirty
 local spawned, deadSince, loading = {}, {}, {} -- per src; cleared on logout because server IDs are reused
 
 MySQL.ready(function()
@@ -79,7 +80,7 @@ local function logout(src)
     if not Players[src] then return end
     local cid = Players[src].citizenid
     save(src)
-    Players[src], spawned[src], deadSince[src] = nil, nil, nil
+    Players[src], spawned[src], deadSince[src], toldDirty[src] = nil, nil, nil, nil
     if RSGJobsLeft then RSGJobsLeft(src) end
     RSGOffline.left[cid] = GetGameTimer()
     local state = Player(src).state
@@ -101,7 +102,7 @@ end)
 
 -- Money that a new character brings, or that goes with a deleted one, for the ledger of rsg-economy.
 local function noteMoney(citizenid, balances, sign, reason)
-    for _, account in ipairs({ 'cash', 'bank' }) do
+    for _, account in ipairs({ 'cash', 'bank', 'dirty' }) do
         local n = math.tointeger(balances and balances[account]) or 0
         if n > 0 then TriggerEvent('rsg-core:server:offlineMoneyChanged', citizenid, account, sign * n, reason, 'rsg-core') end
     end
@@ -117,7 +118,7 @@ exports('CreateCharacter', function(src, slot, charinfo, appearance)
     end
     local d = {
         citizenid = newCitizenId(), charinfo = charinfo, appearance = appearance,
-        money = { cash = first and Config.StartMoney.cash or 0, bank = first and Config.StartMoney.bank or 0 },
+        money = { cash = first and Config.StartMoney.cash or 0, bank = first and Config.StartMoney.bank or 0, dirty = 0 },
         job = { name = Config.DefaultJob.name, label = Config.DefaultJob.label, grade = Config.DefaultJob.grade }, jobs = {},
         metadata = { hunger = 100, thirst = 100, health = Config.MaxHealth, dead = false }, items = {},
     }
@@ -162,7 +163,9 @@ exports('Login', function(src, citizenid)
     RSGNormaliseJobs(d)
     d.metadata.health = d.metadata.health or Config.MaxHealth
     d.metadata.dead = d.metadata.dead == true
+    d.money.dirty = math.tointeger(d.money.dirty) or 0 -- characters from before dirty money
     Players[src] = d
+    if d.money.dirty > 0 then RSGCleanLeftover(src) end
     sync(src)
     TriggerEvent('rsg-core:server:playerLoaded', src, d)
     return d
@@ -215,10 +218,41 @@ local function money(src, account, amount, reason, by)
     syncKey(src, 'money')
     -- citizenid is passed so listeners (rsg-economy) need no GetPlayerData, which copies the whole record across resources.
     TriggerEvent('rsg-core:server:moneyChanged', src, account, d.money[account], amount, type(reason) == 'string' and reason:sub(1, 40) or nil, by, d.citizenid)
+    if account == 'dirty' and amount > 0 then RSGCleanLeftover(src) end
     return true
 end
 local function positive(n) return math.type(n) == 'integer' and n > 0 end
-exports('AddMoney', function(src, account, amount, reason) return positive(amount) and money(src, account, amount, reason, GetInvokingResource()) end)
+
+-- What a crime pays is dirty (Config.DirtyMoney). Crimes ask for ordinary money; this is the one place that decides.
+local function isDirty(reason)
+    local D = Config.DirtyMoney
+    if not D.Enabled or type(reason) ~= 'string' or D.Except[reason] then return false end
+    for _, p in ipairs(D.Reasons) do if reason:sub(1, #p) == p then return true end end
+    return false
+end
+local function add(src, account, amount, reason, by)
+    if account == 'dirty' or not isDirty(reason) then return money(src, account, amount, reason, by) end
+    if not money(src, 'dirty', amount, reason, by) then return false end
+    local minutes, now = Config.DirtyMoney.NotifyMinutes, os.time()
+    if minutes > 0 and (not toldDirty[src] or now - toldDirty[src] >= minutes * 60) then
+        toldDirty[src] = now
+        TriggerClientEvent('rsg-core:client:notify', src, L('dirty_paid'), 'warn')
+    end
+    return true
+end
+-- With dirty money switched off, what somebody still has (or takes out of a stash) becomes cash. A moment later, so rsg-inventory is done with it.
+function RSGCleanLeftover(src)
+    if Config.DirtyMoney.Enabled then return end
+    local cid = Players[src] and Players[src].citizenid
+    SetTimeout(1500, function()
+        local d = Players[src]
+        local n = d and d.citizenid == cid and d.money.dirty or 0
+        if n < 1 or not money(src, 'dirty', -n, 'transfer:dirty_off', 'rsg-core') then return end
+        if not money(src, 'cash', n, 'transfer:dirty_off', 'rsg-core') then money(src, 'dirty', n, 'transfer:dirty_off', 'rsg-core') end
+    end)
+end
+exports('DirtyMoney', function() return Config.DirtyMoney.Enabled == true end)
+exports('AddMoney', function(src, account, amount, reason) return positive(amount) and add(src, account, amount, reason, GetInvokingResource()) end)
 exports('RemoveMoney', function(src, account, amount, reason) return positive(amount) and money(src, account, -amount, reason, GetInvokingResource()) end)
 
 -- Jobs: see server/jobs.lua (setJob, AddJob, RemoveJob, SwitchJob and the job panel).
