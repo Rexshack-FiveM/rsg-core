@@ -153,3 +153,15 @@ Added the Discord channel `gangs` (`set rsg_webhook_gangs`), used by rsg-gangs.
 
 ## 2.19.4: fishing
 Added the Discord channel `fishing` (`set rsg_webhook_fishing`), used by rsg-fishing.
+
+## 2.19.7: Kortz Center heist
+Added the Discord channel `kortzheist` (`set rsg_webhook_kortzheist`), used by rsg-kortzheist.
+
+## 2.20.0: firefighter job
+Added the job `fire` (Fire Department: Recruit, Firefighter, Captain) and the Discord channel `firefighter` (`set rsg_webhook_firefighter`), used by rsg-firefighter.
+
+## 2.20.1: getaway driver
+Added the Discord channel `getaway` (`set rsg_webhook_getaway`), used by rsg-getaway.
+
+## 2.21.0: newspaper round and forklift jobs
+Added the jobs `newspaper` (Newspaper Rider) and `forklift` (Forklift Driver) to `Config.Jobs`, and the Discord channels `newspaper` and `forklift` (`set rsg_webhook_newspaper`, `set rsg_webhook_forklift`), used by rsg-newspaper and rsg-forklift.

@@ -80,7 +80,7 @@ set rsg_webhook_banking "https://discord.com/api/webhooks/..."    # one channel 
 set rsg_webhook_role "123456789012345678"                         # optional: role pinged on alerts
 ```
 
-Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `tow`, `salvage`, `garbage`, `medic`, `mechanic`, `police`, `jobcentre`, `housing`, `realestate`, `doorlock`, `chat`, `dj`, `drone`, `hunting`, `fishing`, `stashhouse`, `storerobbery`, `streetdealer`, `drugs`, `securityvan`, `cartheft`, `chopshop`, `weaponplant`, `importexport`, `gangs`, `casinoheist`, `jewelheist`, `paletoheist`, `customs`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `garages`, `cctv`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
+Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `newspaper`, `forklift`, `tow`, `salvage`, `garbage`, `medic`, `firefighter`, `mechanic`, `police`, `jobcentre`, `housing`, `realestate`, `doorlock`, `chat`, `dj`, `drone`, `hunting`, `fishing`, `stashhouse`, `storerobbery`, `streetdealer`, `drugs`, `securityvan`, `cartheft`, `getaway`, `chopshop`, `weaponplant`, `importexport`, `gangs`, `casinoheist`, `kortzheist`, `jewelheist`, `paletoheist`, `customs`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `garages`, `cctv`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
 
 What an entry looks like: an embed with a title, colour by level (info blue, success green, warn yellow, alert red, admin purple), the player block (name and id, character and citizen id, job, Discord mention, license, position), the event fields and a timestamp. Discord mentions inside embeds never ping, and `@everyone` or `@here` in anything a player types is neutralised.
 
@@ -309,3 +309,15 @@ Added the Discord channel `gangs` (`set rsg_webhook_gangs`), used by rsg-gangs.
 
 ## 2.19.4: fishing
 Added the Discord channel `fishing` (`set rsg_webhook_fishing`), used by rsg-fishing.
+
+## 2.19.7: Kortz Center heist
+Added the Discord channel `kortzheist` (`set rsg_webhook_kortzheist`), used by rsg-kortzheist.
+
+## 2.20.0: firefighter job
+Added the job `fire` (Fire Department: Recruit, Firefighter, Captain) and the Discord channel `firefighter` (`set rsg_webhook_firefighter`), used by rsg-firefighter.
+
+## 2.20.1: getaway driver
+Added the Discord channel `getaway` (`set rsg_webhook_getaway`), used by rsg-getaway.
+
+## 2.21.0: newspaper round and forklift jobs
+Added the jobs `newspaper` (Newspaper Rider) and `forklift` (Forklift Driver) to `Config.Jobs`, and the Discord channels `newspaper` and `forklift` (`set rsg_webhook_newspaper`, `set rsg_webhook_forklift`), used by rsg-newspaper and rsg-forklift.
