@@ -183,3 +183,9 @@ New Discord channel `helitours` (`set rsg_webhook_helitours`), used by rsg-helit
 
 ## 2.23.0: armoured van and medicine courier jobs
 Added the jobs `armouredvan` (Armoured Van Driver) and `medcourier` (Medicine Courier) to `Config.Jobs`, and the Discord channels `armouredvan` and `medcourier` (`set rsg_webhook_armouredvan`, `set rsg_webhook_medcourier`), used by rsg-armouredvan and rsg-medcourier. If you keep your own config, add them there.
+
+## 2.23.1: weapon smuggling
+Added the Discord channel `smuggling` (`set rsg_webhook_smuggling`), used by rsg-smuggling.
+
+## 2.23.2: races
+Added the Discord channel `races` (`set rsg_webhook_races`), used by rsg-races.
