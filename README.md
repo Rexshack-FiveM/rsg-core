@@ -180,3 +180,6 @@ New Discord channel `weedshop` (`set rsg_webhook_weedshop`), used by rsg-weedsho
 
 ## 2.22.2
 New Discord channel `helitours` (`set rsg_webhook_helitours`), used by rsg-helitours.
+
+## 2.23.0: armoured van and medicine courier jobs
+Added the jobs `armouredvan` (Armoured Van Driver) and `medcourier` (Medicine Courier) to `Config.Jobs`, and the Discord channels `armouredvan` and `medcourier` (`set rsg_webhook_armouredvan`, `set rsg_webhook_medcourier`), used by rsg-armouredvan and rsg-medcourier. If you keep your own config, add them there.

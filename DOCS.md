@@ -80,7 +80,7 @@ set rsg_webhook_banking "https://discord.com/api/webhooks/..."    # one channel 
 set rsg_webhook_role "123456789012345678"                         # optional: role pinged on alerts
 ```
 
-Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `newspaper`, `forklift`, `tow`, `salvage`, `garbage`, `medic`, `firefighter`, `mechanic`, `police`, `jobcentre`, `housing`, `realestate`, `doorlock`, `chat`, `dj`, `drone`, `hunting`, `fishing`, `stashhouse`, `storerobbery`, `streetdealer`, `drugs`, `securityvan`, `cartheft`, `getaway`, `chopshop`, `weaponplant`, `importexport`, `gangs`, `casinoheist`, `kortzheist`, `jewelheist`, `paletoheist`, `customs`, `carwash`, `weedshop`, `helitours`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `garages`, `cctv`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
+Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `newspaper`, `forklift`, `armouredvan`, `medcourier`, `tow`, `salvage`, `garbage`, `medic`, `firefighter`, `mechanic`, `police`, `jobcentre`, `housing`, `realestate`, `doorlock`, `chat`, `dj`, `drone`, `hunting`, `fishing`, `stashhouse`, `storerobbery`, `streetdealer`, `drugs`, `securityvan`, `cartheft`, `getaway`, `chopshop`, `weaponplant`, `importexport`, `gangs`, `casinoheist`, `kortzheist`, `jewelheist`, `paletoheist`, `customs`, `carwash`, `weedshop`, `helitours`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `garages`, `cctv`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
 
 What an entry looks like: an embed with a title, colour by level (info blue, success green, warn yellow, alert red, admin purple), the player block (name and id, character and citizen id, job, Discord mention, license, position), the event fields and a timestamp. Discord mentions inside embeds never ping, and `@everyone` or `@here` in anything a player types is neutralised.
 
@@ -336,3 +336,6 @@ New Discord channel `weedshop` (`set rsg_webhook_weedshop`), used by rsg-weedsho
 
 ## 2.22.2
 New Discord channel `helitours` (`set rsg_webhook_helitours`), used by rsg-helitours.
+
+## 2.23.0: armoured van and medicine courier jobs
+Added the jobs `armouredvan` (Armoured Van Driver) and `medcourier` (Medicine Courier) to `Config.Jobs`, and the Discord channels `armouredvan` and `medcourier` (`set rsg_webhook_armouredvan`, `set rsg_webhook_medcourier`), used by rsg-armouredvan and rsg-medcourier. If you keep your own config, add them there.

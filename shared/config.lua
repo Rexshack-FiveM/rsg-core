@@ -13,6 +13,8 @@ Config.Jobs = {
     pizza = { label = 'Pizza Rider', grades = { [0] = 'Junior Rider', [1] = 'Rider', [2] = 'Senior Rider' } }, -- rsg-pizza
     newspaper = { label = 'Newspaper Rider', grades = { [0] = 'Junior Rider', [1] = 'Rider', [2] = 'Senior Rider' } }, -- rsg-newspaper
     forklift = { label = 'Forklift Driver', grades = { [0] = 'Trainee', [1] = 'Driver', [2] = 'Senior Driver' } }, -- rsg-forklift
+    armouredvan = { label = 'Armoured Van Driver', grades = { [0] = 'Junior Guard', [1] = 'Guard', [2] = 'Senior Guard' } }, -- rsg-armouredvan
+    medcourier = { label = 'Medicine Courier', grades = { [0] = 'Junior Courier', [1] = 'Courier', [2] = 'Senior Courier' } }, -- rsg-medcourier
     tow = { label = 'Tow Truck Driver', grades = { [0] = 'Junior Driver', [1] = 'Driver', [2] = 'Senior Driver' } }, -- rsg-tow
     salvage = { label = 'Salvage Diver', grades = { [0] = 'Junior Diver', [1] = 'Diver', [2] = 'Senior Diver' } }, -- rsg-salvage
     garbage = { label = 'Garbage Collector', grades = { [0] = 'Junior Collector', [1] = 'Collector', [2] = 'Senior Collector' } }, -- rsg-garbage
@@ -107,7 +109,7 @@ Config.Webhooks = {
     MoneyAlert = 250000,          -- core: money changes this large get the alert level
     LogResources = 'rsg-',        -- core: log start and stop of resources whose name starts with this (false turns it off)
     -- Names of the channels, one per resource. The same names are used in the convars above.
-    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'pizza', 'newspaper', 'forklift', 'tow', 'salvage', 'garbage', 'medic', 'firefighter', 'mechanic', 'police', 'jobcentre', 'housing', 'realestate', 'doorlock', 'chat', 'dj', 'drone', 'hunting', 'fishing', 'stashhouse', 'storerobbery', 'streetdealer', 'drugs', 'securityvan', 'cartheft', 'getaway', 'chopshop', 'weaponplant', 'importexport', 'gangs', 'casinoheist', 'kortzheist', 'jewelheist', 'paletoheist', 'customs', 'carwash', 'weedshop', 'helitours', 'business', 'banking', 'admin', 'weather', 'economy', 'anticheat', 'dealership', 'garages', 'cctv', 'fuel', 'casino', 'reputation', 'screenshot', 'hud' },
+    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'pizza', 'newspaper', 'forklift', 'armouredvan', 'medcourier', 'tow', 'salvage', 'garbage', 'medic', 'firefighter', 'mechanic', 'police', 'jobcentre', 'housing', 'realestate', 'doorlock', 'chat', 'dj', 'drone', 'hunting', 'fishing', 'stashhouse', 'storerobbery', 'streetdealer', 'drugs', 'securityvan', 'cartheft', 'getaway', 'chopshop', 'weaponplant', 'importexport', 'gangs', 'casinoheist', 'kortzheist', 'jewelheist', 'paletoheist', 'customs', 'carwash', 'weedshop', 'helitours', 'business', 'banking', 'admin', 'weather', 'economy', 'anticheat', 'dealership', 'garages', 'cctv', 'fuel', 'casino', 'reputation', 'screenshot', 'hud' },
     -- Turn off a whole channel ('voice') or one event ('banking:deposit').
     Disabled = {},
     -- Convars that older versions used for a single channel; they still work.
