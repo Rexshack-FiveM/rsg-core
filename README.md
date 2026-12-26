@@ -192,3 +192,6 @@ Added the Discord channel `races` (`set rsg_webhook_races`), used by rsg-races.
 
 ## 2.23.3: number plate recognition
 Added the Discord channel `anpr` (`set rsg_webhook_anpr`), used by rsg-anpr.
+
+## 2.24.0: money for characters who left
+New server export `PayCharacter(citizenid, account, amount, reason)`: pays a character who may have left while a resource waited for the database. Somebody who plays gets the money at once; otherwise it goes into the saved record as soon as that is free (the last save, or a login that is going on). `OfflineMoney` refuses the first 5 seconds after somebody left, so it could not do this. Returns true when it is paid or on its way. When it cannot be paid in the end, that is in the console and in the Discord channel `core` (event `unpaid`).

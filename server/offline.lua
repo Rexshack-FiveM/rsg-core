@@ -33,10 +33,9 @@ local function change(cid, fn)
     return done, err
 end
 
--- amount: a whole number, negative takes money away.
-exports('OfflineMoney', function(cid, account, amount, reason)
-    if (account ~= 'cash' and account ~= 'bank' and account ~= 'dirty') or math.type(amount) ~= 'integer' or amount == 0 then return false, 'invalid' end
-    local by = GetInvokingResource()
+local ACCOUNTS = { cash = true, bank = true, dirty = true }
+local function money(cid, account, amount, reason, by)
+    if not ACCOUNTS[account] or math.type(amount) ~= 'integer' or amount == 0 then return false, 'invalid' end
     local ok, err = change(cid, function(d)
         local after = (math.tointeger(d.money[account]) or 0) + amount
         if after < 0 or after > Config.MaxBalance then return false, 'funds' end
@@ -45,6 +44,35 @@ exports('OfflineMoney', function(cid, account, amount, reason)
     end)
     if ok then TriggerEvent('rsg-core:server:offlineMoneyChanged', cid, account, amount, type(reason) == 'string' and reason:sub(1, 40) or nil, by) end
     return ok, err
+end
+-- amount: a whole number, negative takes money away.
+exports('OfflineMoney', function(cid, account, amount, reason) return money(cid, account, amount, reason, GetInvokingResource()) end)
+
+-- Pays a character who may have left while the calling resource waited for the database. Whoever plays it gets the money at once; otherwise it
+-- goes into the saved record, which has to wait a few seconds for the last save or a login. The caller does not wait for that.
+-- Returns true when it is paid or on its way, false when the arguments are wrong or the account is full.
+exports('PayCharacter', function(cid, account, amount, reason)
+    if type(cid) ~= 'string' or not ACCOUNTS[account] or math.type(amount) ~= 'integer' or amount < 1 then return false end
+    local by = GetInvokingResource()
+    local function now() -- true or false when somebody plays the character, else nil
+        for src, d in pairs(Players) do if d.citizenid == cid then return RSGAddMoney(src, account, amount, reason, by) end end
+    end
+    local paid = now()
+    if paid ~= nil then return paid end
+    CreateThread(function()
+        local to, err = RSGIsDirty(reason) and 'dirty' or account, nil
+        for _ = 1, 20 do
+            local ok = now()
+            if ok == nil then ok, err = money(cid, to, amount, reason, by) else err = 'funds' end
+            if ok then return end
+            if err ~= 'busy' and err ~= 'online' then break end
+            Wait(2000)
+        end
+        print(('^1[rsg-core] $%d (%s) for %s could not be paid: %s^0'):format(amount, tostring(reason), cid, tostring(err)))
+        exports['rsg-core']:Log('core', 'unpaid', { title = 'Money could not be paid', level = 'alert', fields = { { name = 'Citizen ID', value = cid },
+            { name = 'Amount', value = '$' .. amount }, { name = 'Reason', value = tostring(reason) } } })
+    end)
+    return true
 end)
 
 -- mode: 'set' (working job, also held), 'add' (held) or 'remove'.

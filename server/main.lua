@@ -251,6 +251,7 @@ function RSGCleanLeftover(src)
         if not money(src, 'cash', n, 'transfer:dirty_off', 'rsg-core') then money(src, 'dirty', n, 'transfer:dirty_off', 'rsg-core') end
     end)
 end
+RSGAddMoney, RSGIsDirty = add, isDirty -- used by server/offline.lua
 exports('DirtyMoney', function() return Config.DirtyMoney.Enabled == true end)
 exports('AddMoney', function(src, account, amount, reason) return positive(amount) and add(src, account, amount, reason, GetInvokingResource()) end)
 exports('RemoveMoney', function(src, account, amount, reason) return positive(amount) and money(src, account, -amount, reason, GetInvokingResource()) end)
