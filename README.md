@@ -189,3 +189,6 @@ Added the Discord channel `smuggling` (`set rsg_webhook_smuggling`), used by rsg
 
 ## 2.23.2: races
 Added the Discord channel `races` (`set rsg_webhook_races`), used by rsg-races.
+
+## 2.23.3: number plate recognition
+Added the Discord channel `anpr` (`set rsg_webhook_anpr`), used by rsg-anpr.
