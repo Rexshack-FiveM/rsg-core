@@ -216,3 +216,6 @@ Every player death is saved in the table `rsg_deaths` and posted to Discord: who
 
 ## 2.27.1: darts
 Added the Discord channel `darts` (`set rsg_webhook_darts`), used by rsg-darts.
+
+## 2.27.2: golf
+Added the Discord channel `golf` (`set rsg_webhook_golf`), used by rsg-golf.
