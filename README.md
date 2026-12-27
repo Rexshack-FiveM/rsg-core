@@ -201,3 +201,6 @@ Added the Discord channel `carmeet` (`set rsg_webhook_carmeet`), used by rsg-car
 
 ## 2.24.2: locked street cars
 Added the Discord channel `hotwire` (`set rsg_webhook_hotwire`), used by rsg-hotwire.
+
+## 2.24.3: siren control
+Added the Discord channel `sirens` (`set rsg_webhook_sirens`), used by rsg-sirens.
