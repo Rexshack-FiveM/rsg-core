@@ -22,7 +22,7 @@ Checks RSG resources for updates on start and with `/rsgversion`. See DOCS.md.
 Players can hold up to `Config.MultiJob.MaxJobs` jobs (default 3) and switch between them with `/jobs`. Staff use `/setjob`, `/addjob` and `/removejob` or the rsg-admin Set job action. Pay and job features follow the job being worked. See DOCS.md.
 
 ## Discord log
-One shared webhook system for every RSG resource: `set rsg_webhook "https://discord.com/api/webhooks/..."` in server.cfg (or one `rsg_webhook_<channel>` per resource), `/webhooktest` to check. Core logs joins and leaves, logins, large money changes, deaths, job changes and resource starts. See DOCS.md.
+One shared webhook system for every RSG resource: `set rsg_webhook "https://discord.com/api/webhooks/..."` in server.cfg (or one `rsg_webhook_<channel>` per resource), `/webhooktest` to check. Core logs joins and leaves, logins, large money changes, respawns, job changes (deaths have their own channel, `deaths`) and resource starts. See DOCS.md.
 
 ## 2.7.2: starvation damage no longer regenerates
 GTA's native health regeneration refilled players to about 50% health while starving or dehydrated. It is now switched off (`SetPlayerHealthRechargeMultiplier` 0) while hunger or thirst is 0 and restored once both are above 0.
@@ -210,3 +210,6 @@ A car, truck or trailer on its roof or side can be pushed back onto its wheels. 
 
 ## 2.26.0: death cam
 While a player is down they can look around: the mouse or the right stick turns the camera around their own body, and the mouse wheel moves it closer or farther away. Settings: `Config.DeathCam` (`Enabled = false` brings the game's fixed camera back).
+
+## 2.27.0: death log
+Every player death is saved in the table `rsg_deaths` and posted to Discord: who died, the cause, the weapon, who did it and from how far, and where. Staff read it in the Deaths tab of rsg-admin 1.18.0. Give it its own Discord channel with `set rsg_webhook_deaths "https://discord.com/api/webhooks/..."` in server.cfg; without that it uses `rsg_webhook_core`, then `rsg_webhook`. Check it with `/webhooktest deaths`. Settings: `Config.DeathLog`. If you keep your own config, add `Config.DeathLog` and the channel `deaths`. Update rsg-admin to 1.18.0 at the same time.

@@ -36,6 +36,17 @@ local function setHealth(value)
     SetEntityHealth(ped, value)
 end
 
+-- Tells the server about the death, with what this game knows about it: the weapon hash and the server ID of the killer.
+local function reportDeath()
+    local ped = PlayerPedId()
+    local by, killer = GetPedSourceOfDeath(ped), nil
+    if by ~= 0 and IsEntityAVehicle(by) then by = GetPedInVehicleSeat(by, -1) end
+    if by ~= 0 and by ~= ped and IsEntityAPed(by) and IsPedAPlayer(by) then
+        killer = GetPlayerServerId(NetworkGetPlayerIndexFromPed(by))
+    end
+    TriggerServerEvent('rsg-core:server:died', GetPedCauseOfDeath(ped), killer)
+end
+
 local function goDown()
     dead = true
     respawnAt = GetGameTimer() + Config.RespawnSeconds * 1000
@@ -53,7 +64,7 @@ local function confirmDeath()
         dead = false
     elseif reports < 3 then
         reports = reports + 1
-        TriggerServerEvent('rsg-core:server:died')
+        reportDeath()
     end
 end
 
@@ -173,7 +184,7 @@ CreateThread(function()
         Wait(dead and 0 or 500)
         if spawned and not dead and IsEntityDead(PlayerPedId()) then
             goDown()
-            TriggerServerEvent('rsg-core:server:died')
+            reportDeath()
         elseif spawned and dead then
             confirmDeath()
             RSGDeathCam.Update(PlayerPedId())

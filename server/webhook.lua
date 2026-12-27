@@ -94,7 +94,7 @@ local function build(channel, event, o)
     end
     if type(o.target) == 'number' and o.target > 0 then
         local v = who(o.target)
-        if v then fields[#fields + 1] = { name = 'Target', value = cut(v, 1024), inline = false } end
+        if v then fields[#fields + 1] = { name = clean(o.targetName or 'Target', 256), value = cut(v, 1024), inline = false } end
     end
     if type(o.fields) == 'table' then
         for _, f in ipairs(o.fields) do

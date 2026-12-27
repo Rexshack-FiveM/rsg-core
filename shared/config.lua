@@ -80,6 +80,12 @@ Config.DeathCam = {
     MinPitch = -80.0,     -- looking down from above the body
     MaxPitch = 35.0,      -- looking up from low down
 }
+-- Death log: every death goes into the database (Deaths tab of rsg-admin) and to Discord (channel deaths: set rsg_webhook_deaths).
+Config.DeathLog = {
+    Enabled = true,  -- false: deaths are not logged anywhere
+    Discord = true,  -- false: only in the database
+    KeepDays = 90,   -- older deaths are deleted when the resource starts (0 keeps them forever)
+}
 Config.RespawnNeeds = 50 -- hunger/thirst are raised to at least this on respawn
 Config.MaxHealth = 200 -- a ped dies at 100
 Config.ReviveHealth = 150
@@ -135,9 +141,9 @@ Config.Webhooks = {
     MoneyAlert = 250000,          -- core: money changes this large get the alert level
     LogResources = 'rsg-',        -- core: log start and stop of resources whose name starts with this (false turns it off)
     -- Names of the channels, one per resource. The same names are used in the convars above.
-    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'pizza', 'newspaper', 'forklift', 'armouredvan', 'medcourier', 'tow', 'salvage', 'garbage', 'medic', 'firefighter', 'mechanic', 'police', 'anpr', 'sirens', 'jobcentre', 'housing', 'realestate', 'doorlock', 'chat', 'dj', 'drone', 'hunting', 'fishing', 'stashhouse', 'storerobbery', 'streetdealer', 'drugs', 'securityvan', 'cartheft', 'hotwire', 'getaway', 'smuggling', 'races', 'carmeet', 'chopshop', 'weaponplant', 'importexport', 'gangs', 'casinoheist', 'kortzheist', 'jewelheist', 'paletoheist', 'customs', 'carwash', 'weedshop', 'helitours', 'business', 'banking', 'admin', 'weather', 'economy', 'anticheat', 'dealership', 'garages', 'cctv', 'fuel', 'casino', 'reputation', 'screenshot', 'hud' },
+    Channels = { 'core', 'character', 'inventory', 'voice', 'phone', 'taxi', 'pizza', 'newspaper', 'forklift', 'armouredvan', 'medcourier', 'tow', 'salvage', 'garbage', 'medic', 'deaths', 'firefighter', 'mechanic', 'police', 'anpr', 'sirens', 'jobcentre', 'housing', 'realestate', 'doorlock', 'chat', 'dj', 'drone', 'hunting', 'fishing', 'stashhouse', 'storerobbery', 'streetdealer', 'drugs', 'securityvan', 'cartheft', 'hotwire', 'getaway', 'smuggling', 'races', 'carmeet', 'chopshop', 'weaponplant', 'importexport', 'gangs', 'casinoheist', 'kortzheist', 'jewelheist', 'paletoheist', 'customs', 'carwash', 'weedshop', 'helitours', 'business', 'banking', 'admin', 'weather', 'economy', 'anticheat', 'dealership', 'garages', 'cctv', 'fuel', 'casino', 'reputation', 'screenshot', 'hud' },
     -- Turn off a whole channel ('voice') or one event ('banking:deposit').
     Disabled = {},
-    -- Convars that older versions used for a single channel; they still work.
-    Legacy = { inventory = 'rsg_inventory_webhook', admin = 'rsg_admin_webhook' },
+    -- Convars that older versions used for a single channel; they still work. Deaths were in the core channel before 2.27.0.
+    Legacy = { inventory = 'rsg_inventory_webhook', admin = 'rsg_admin_webhook', deaths = 'rsg_webhook_core' },
 }

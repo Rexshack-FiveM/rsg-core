@@ -309,7 +309,8 @@ RegisterNetEvent('rsg-core:server:spawned', function()
     TriggerEvent('rsg-core:server:playerSpawned', src)
 end)
 
-RegisterNetEvent('rsg-core:server:died', function()
+-- cause and killer: what the player's own game says, only used where the server itself cannot see it (server/deaths.lua).
+RegisterNetEvent('rsg-core:server:died', function(cause, killer)
     local src = source
     local d = Players[src]
     if not d or not spawned[src] or d.metadata.dead then return end
@@ -330,7 +331,7 @@ RegisterNetEvent('rsg-core:server:died', function()
     sync(src)
     save(src)
     TriggerEvent('rsg-core:server:playerDied', src) -- server-only, after the checks above (rsg-medic sends help)
-    RSGLog('core', 'death', { src = src, title = 'Player died', level = 'warn' })
+    RSGDeaths.record(src, cause, killer)
 end)
 
 RegisterNetEvent('rsg-core:server:respawn', function()
@@ -364,6 +365,7 @@ CreateThread(function()
         for src, d in pairs(Players) do
             local empty = (d.metadata.hunger <= 0 and 1 or 0) + (d.metadata.thirst <= 0 and 1 or 0)
             if empty > 0 and spawned[src] and not d.metadata.dead then
+                RSGDeaths.starving(src)
                 TriggerClientEvent('rsg-core:client:starve', src, empty * Config.StarveDamage)
             end
         end
@@ -387,6 +389,15 @@ AddEventHandler('onResourceStop', function(name)
         for src in pairs(Players) do save(src) end
     end
 end)
+
+-- Kills a player for staff, so the death log says who did it. by: server ID of the staff member, 0 for the console.
+local function kill(id, by)
+    if not Players[id] or not spawned[id] or Players[id].metadata.dead then return false end
+    RSGDeaths.staff(id, by)
+    TriggerClientEvent('rsg-core:client:kill', id)
+    return true
+end
+exports('Kill', kill)
 
 local function reply(src, msg, kind)
     if src == 0 then print(msg) else TriggerClientEvent('rsg-core:client:notify', src, msg, kind or (msg == L('done') and 'success' or 'warn')) end
@@ -428,8 +439,7 @@ end, true)
 -- Admin: /kill [id], or yourself with no id. The client reports the death as usual.
 RegisterCommand('kill', function(src, a)
     local id = math.tointeger(tonumber(a[1] or src))
-    local ok = id and spawned[id] and not Players[id].metadata.dead
-    if ok then TriggerClientEvent('rsg-core:client:kill', id) end
+    local ok = id and kill(id, src)
     reply(src, ok and L('done') or L('usage', '/kill [id]'))
 end, true)
 

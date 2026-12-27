@@ -80,11 +80,11 @@ set rsg_webhook_banking "https://discord.com/api/webhooks/..."    # one channel 
 set rsg_webhook_role "123456789012345678"                         # optional: role pinged on alerts
 ```
 
-Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `newspaper`, `forklift`, `armouredvan`, `medcourier`, `tow`, `salvage`, `garbage`, `medic`, `firefighter`, `mechanic`, `police`, `anpr`, `sirens`, `jobcentre`, `housing`, `realestate`, `doorlock`, `chat`, `dj`, `drone`, `hunting`, `fishing`, `stashhouse`, `storerobbery`, `streetdealer`, `drugs`, `securityvan`, `cartheft`, `hotwire`, `getaway`, `smuggling`, `races`, `carmeet`, `chopshop`, `weaponplant`, `importexport`, `gangs`, `casinoheist`, `kortzheist`, `jewelheist`, `paletoheist`, `customs`, `carwash`, `weedshop`, `helitours`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `garages`, `cctv`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
+Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `newspaper`, `forklift`, `armouredvan`, `medcourier`, `tow`, `salvage`, `garbage`, `medic`, `deaths`, `firefighter`, `mechanic`, `police`, `anpr`, `sirens`, `jobcentre`, `housing`, `realestate`, `doorlock`, `chat`, `dj`, `drone`, `hunting`, `fishing`, `stashhouse`, `storerobbery`, `streetdealer`, `drugs`, `securityvan`, `cartheft`, `hotwire`, `getaway`, `smuggling`, `races`, `carmeet`, `chopshop`, `weaponplant`, `importexport`, `gangs`, `casinoheist`, `kortzheist`, `jewelheist`, `paletoheist`, `customs`, `carwash`, `weedshop`, `helitours`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `garages`, `cctv`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
 
 What an entry looks like: an embed with a title, colour by level (info blue, success green, warn yellow, alert red, admin purple), the player block (name and id, character and citizen id, job, Discord mention, license, position), the event fields and a timestamp. Discord mentions inside embeds never ping, and `@everyone` or `@here` in anything a player types is neutralised.
 
-What core logs: players connecting and leaving (with the reason), characters loading and logging out, large money changes (`Config.Webhooks.MoneyMin`, and alert level from `MoneyAlert`), deaths and respawns, job changes, and start and stop of resources starting with `rsg-`.
+What core logs: players connecting and leaving (with the reason), characters loading and logging out, large money changes (`Config.Webhooks.MoneyMin`, and alert level from `MoneyAlert`), respawns, job changes, and start and stop of resources starting with `rsg-`.
 
 Delivery: entries are grouped (up to 10 embeds per message, every `BatchSeconds`), a rate limit from Discord is waited out and retried, server errors are retried up to three times, and a deleted webhook is paused for five minutes. The queue holds `MaxQueue` entries per webhook; past that the oldest are dropped and a note is added to the next message. Only real Discord webhook URLs are accepted.
 
@@ -376,3 +376,14 @@ While a player is down they can look around: the mouse or the right stick turns 
 - It ends on every revive, on the hospital respawn and on logout. E to respawn, the chat and push-to-talk are not touched. The camera holds still while a menu or the chat has the mouse.
 - When another resource shows its own camera, the death cam waits until that one is gone. It is also off while staff spectate.
 - It runs on the player's own game only; there is nothing to log and no server part. Code: `client/deathcam.lua`.
+
+## 2.27.0: death log
+Every death the server accepts is written to the table `rsg_deaths` (created automatically, also in `sql/rsg-core.sql`) and to the Discord channel `deaths`, event `death`. A character who logs in while still down is not logged a second time. Code: `server/deaths.lua`.
+
+- Convar: `set rsg_webhook_deaths "https://discord.com/api/webhooks/..."`. Without it deaths go to `rsg_webhook_core`, where they were before, and then to `rsg_webhook`. The event `core:death` no longer exists; to silence deaths use `Config.DeathLog.Discord = false`.
+- `Config.DeathLog`: `Enabled`, `Discord`, `KeepDays` (90; older rows are deleted on start, 0 keeps them).
+- Causes: `weapon`, `animal`, `vehicle` (hit by one), `crash` (inside a vehicle), `explosion`, `fire`, `fall`, `drown`, `starve`, `staff` (`/kill` or the Kill button), `unknown`.
+- Killer: `player`, `npc`, `self`, `staff` or empty. It is only given for a weapon, animal, vehicle, crash, explosion or fire, because the game can still name an older attacker after a fall or drowning.
+- The server reads cause and killer itself. Only when it sees neither, it uses what the victim's game reported, and then the killer is marked as not confirmed, because a modified game could name anybody.
+- Discord colours: yellow when another player did it, purple for staff, blue for the rest.
+- Server exports: `GetDeaths(search, page, playersOnly)` returns up to 50 rows, newest first, and whether there are more. `Kill(src, by)` kills a player for staff and logs who did it (`by` is a server ID, 0 for the console). `Log` takes the new option `targetName`, the heading of the target block.
