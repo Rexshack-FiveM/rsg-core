@@ -198,3 +198,6 @@ New server export `PayCharacter(citizenid, account, amount, reason)`: pays a cha
 
 ## 2.24.1: car meet
 Added the Discord channel `carmeet` (`set rsg_webhook_carmeet`), used by rsg-carmeet.
+
+## 2.24.2: locked street cars
+Added the Discord channel `hotwire` (`set rsg_webhook_hotwire`), used by rsg-hotwire.
