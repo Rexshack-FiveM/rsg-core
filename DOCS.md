@@ -360,3 +360,11 @@ Added the Discord channel `hotwire` (`set rsg_webhook_hotwire`), used by rsg-hot
 
 ## 2.24.3: siren control
 Added the Discord channel `sirens` (`set rsg_webhook_sirens`), used by rsg-sirens.
+
+## 2.25.0: flipped cars
+A car, truck or trailer on its roof or side can be pushed back onto its wheels. Stand next to it on foot, hold Left Alt, aim at the car, left click and choose "Push back onto its wheels". It takes 6 seconds; X stops it. Without rsg-target there is an E prompt instead. Settings: `Config.Flip`.
+
+- Everybody can do it, for any car. It costs nothing and repairs nothing: damage stays for a mechanic. People may still be inside.
+- Refused: bikes, boats, aircraft and trains, a car that still moves, is attached to something or is under water, and players who are dead, cuffed or in a vehicle.
+- The server checks distance, angle, speed, the pushing time and a cooldown per car (`Cooldown`), then asks the player whose game controls the car to turn it over (client event `rsg-core:client:flip`).
+- Discord log: channel `core`, event `flip` (switch: `Config.Flip.Log`).

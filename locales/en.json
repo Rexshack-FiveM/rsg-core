@@ -49,5 +49,16 @@
   "notify_pos_bottom_right": "Bottom right",
   "notify_pos_bottom_left": "Bottom left",
   "notify_pos_bottom": "Bottom centre",
-  "dirty_paid": "This is dirty money. Shops and banks refuse it until it has been washed."
+  "dirty_paid": "This is dirty money. Shops and banks refuse it until it has been washed.",
+  "flip_target": "Push back onto its wheels",
+  "flip_prompt": "Press ~INPUT_PICKUP~ to push the vehicle back onto its wheels.",
+  "flip_pushing": "Pushing the vehicle over. Press X to stop.",
+  "flip_done": "The vehicle is back on its wheels.",
+  "flip_stopped": "You stopped pushing.",
+  "flip_failed": "The vehicle did not move. Try again from another side.",
+  "flip_not_now": "You cannot do that right now.",
+  "flip_far": "You are too far from the vehicle.",
+  "flip_upright": "The vehicle is not on its roof or side.",
+  "flip_moving": "Wait until the vehicle stops moving.",
+  "flip_wait": "This vehicle was only just pushed over. Wait a moment."
 }

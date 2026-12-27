@@ -90,6 +90,20 @@ Config.Density = {
 Config.DensityPersist = true -- keep /density changes across restarts
 Config.AmbientExtras = { cops = true, boats = true, trains = true, garbageTrucks = true } -- false turns that random spawn off
 
+-- A car on its roof or side: anybody on foot next to it can push it back onto its wheels (rsg-target, or E when that is not running).
+-- It is free, repairs nothing, and works for every car, truck and trailer. Not for bikes, boats, aircraft and trains.
+Config.Flip = {
+    Enabled = true,
+    UseTarget = true,      -- false: always the E prompt
+    Seconds = 6,           -- how long the player has to push; moving away or being knocked down stops it
+    Cooldown = 20,         -- seconds before the same car can be pushed again
+    Distance = 3.0,        -- how close to the car
+    ServerDistance = 10.0, -- the most the server allows, measured to the middle of the car (a bus is long)
+    Angle = 60,            -- degrees the car has to lean before it counts as flipped
+    MaxSpeed = 1.0,        -- m/s; a car that is still sliding cannot be pushed
+    Log = true,            -- Discord log (channel core)
+}
+
 -- Discord webhooks. The URLs are never kept here: put them in server.cfg with `set` (not `setr`), so clients never see them.
 --   set rsg_webhook "https://discord.com/api/webhooks/..."            -- default for every channel
 --   set rsg_webhook_banking "https://discord.com/api/webhooks/..."    -- one channel only (see Channels)

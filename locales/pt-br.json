@@ -49,5 +49,16 @@
   "notify_pos_bottom_right": "Inferior direito",
   "notify_pos_bottom_left": "Inferior esquerdo",
   "notify_pos_bottom": "Inferior central",
-  "dirty_paid": "Isto é dinheiro sujo. Lojas e bancos recusam até ele ser lavado."
+  "dirty_paid": "Isto é dinheiro sujo. Lojas e bancos recusam até ele ser lavado.",
+  "flip_target": "Colocar de volta sobre as rodas",
+  "flip_prompt": "Pressione ~INPUT_PICKUP~ para colocar o veículo de volta sobre as rodas.",
+  "flip_pushing": "Você está desvirando o veículo. Pressione X para parar.",
+  "flip_done": "O veículo está de volta sobre as rodas.",
+  "flip_stopped": "Você parou de empurrar.",
+  "flip_failed": "O veículo não se moveu. Tente por outro lado.",
+  "flip_not_now": "Você não pode fazer isso agora.",
+  "flip_far": "Você está longe demais do veículo.",
+  "flip_upright": "O veículo não está capotado.",
+  "flip_moving": "Espere o veículo parar.",
+  "flip_wait": "Este veículo acabou de ser desvirado. Espere um momento."
 }

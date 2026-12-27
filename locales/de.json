@@ -49,5 +49,16 @@
   "notify_pos_bottom_right": "Unten rechts",
   "notify_pos_bottom_left": "Unten links",
   "notify_pos_bottom": "Unten Mitte",
-  "dirty_paid": "Das ist Schwarzgeld. Läden und Banken nehmen es erst, wenn es gewaschen ist."
+  "dirty_paid": "Das ist Schwarzgeld. Läden und Banken nehmen es erst, wenn es gewaschen ist.",
+  "flip_target": "Wieder auf die Räder drehen",
+  "flip_prompt": "Drücke ~INPUT_PICKUP~, um das Fahrzeug wieder auf die Räder zu drehen.",
+  "flip_pushing": "Du drehst das Fahrzeug um. Drücke X zum Abbrechen.",
+  "flip_done": "Das Fahrzeug steht wieder auf den Rädern.",
+  "flip_stopped": "Du hast aufgehört zu schieben.",
+  "flip_failed": "Das Fahrzeug hat sich nicht bewegt. Versuche es von einer anderen Seite.",
+  "flip_not_now": "Das geht gerade nicht.",
+  "flip_far": "Du bist zu weit vom Fahrzeug entfernt.",
+  "flip_upright": "Das Fahrzeug liegt nicht auf dem Dach oder auf der Seite.",
+  "flip_moving": "Warte, bis das Fahrzeug stillsteht.",
+  "flip_wait": "Dieses Fahrzeug wurde gerade erst umgedreht. Warte einen Moment."
 }

@@ -49,5 +49,16 @@
   "notify_pos_bottom_right": "Dreapta jos",
   "notify_pos_bottom_left": "Stânga jos",
   "notify_pos_bottom": "Jos, centru",
-  "dirty_paid": "Aceștia sunt bani murdari. Magazinele și băncile îi refuză până când sunt spălați."
+  "dirty_paid": "Aceștia sunt bani murdari. Magazinele și băncile îi refuză până când sunt spălați.",
+  "flip_target": "Pune-l înapoi pe roți",
+  "flip_prompt": "Apasă ~INPUT_PICKUP~ pentru a pune vehiculul înapoi pe roți.",
+  "flip_pushing": "Întorci vehiculul. Apasă X pentru a te opri.",
+  "flip_done": "Vehiculul este din nou pe roți.",
+  "flip_stopped": "Te-ai oprit din împins.",
+  "flip_failed": "Vehiculul nu s-a mișcat. Încearcă din altă parte.",
+  "flip_not_now": "Nu poți face asta acum.",
+  "flip_far": "Ești prea departe de vehicul.",
+  "flip_upright": "Vehiculul nu este pe plafon sau pe o parte.",
+  "flip_moving": "Așteaptă până când vehiculul se oprește.",
+  "flip_wait": "Acest vehicul tocmai a fost întors. Așteaptă puțin."
 }

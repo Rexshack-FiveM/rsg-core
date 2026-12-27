@@ -49,5 +49,16 @@
   "notify_pos_bottom_right": "右下",
   "notify_pos_bottom_left": "左下",
   "notify_pos_bottom": "下中央",
-  "dirty_paid": "これは汚れた金です。洗浄するまで店も銀行も受け取りません。"
+  "dirty_paid": "これは汚れた金です。洗浄するまで店も銀行も受け取りません。",
+  "flip_target": "車輪が下になるように起こす",
+  "flip_prompt": "~INPUT_PICKUP~ を押して車両を起こす。",
+  "flip_pushing": "車両を起こしています。Xで中止。",
+  "flip_done": "車両が元の向きに戻りました。",
+  "flip_stopped": "押すのをやめました。",
+  "flip_failed": "車両が動きませんでした。別の側から試してください。",
+  "flip_not_now": "今はできません。",
+  "flip_far": "車両から離れすぎています。",
+  "flip_upright": "車両は横転していません。",
+  "flip_moving": "車両が止まるまで待ってください。",
+  "flip_wait": "この車両は起こされたばかりです。少し待ってください。"
 }

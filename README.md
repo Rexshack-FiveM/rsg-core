@@ -204,3 +204,6 @@ Added the Discord channel `hotwire` (`set rsg_webhook_hotwire`), used by rsg-hot
 
 ## 2.24.3: siren control
 Added the Discord channel `sirens` (`set rsg_webhook_sirens`), used by rsg-sirens.
+
+## 2.25.0: flipped cars
+A car, truck or trailer on its roof or side can be pushed back onto its wheels. Stand next to it on foot, hold Left Alt, aim at the car, left click and choose "Push back onto its wheels". It takes 6 seconds; X stops it. Without rsg-target there is an E prompt instead. Settings: `Config.Flip`.

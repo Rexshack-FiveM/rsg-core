@@ -49,5 +49,16 @@
   "notify_pos_bottom_right": "En bas à droite",
   "notify_pos_bottom_left": "En bas à gauche",
   "notify_pos_bottom": "En bas au centre",
-  "dirty_paid": "C'est de l'argent sale. Les magasins et les banques le refusent tant qu'il n'est pas blanchi."
+  "dirty_paid": "C'est de l'argent sale. Les magasins et les banques le refusent tant qu'il n'est pas blanchi.",
+  "flip_target": "Remettre sur ses roues",
+  "flip_prompt": "Appuyez sur ~INPUT_PICKUP~ pour remettre le véhicule sur ses roues.",
+  "flip_pushing": "Vous retournez le véhicule. Appuyez sur X pour arrêter.",
+  "flip_done": "Le véhicule est de nouveau sur ses roues.",
+  "flip_stopped": "Vous avez arrêté de pousser.",
+  "flip_failed": "Le véhicule n'a pas bougé. Réessayez d'un autre côté.",
+  "flip_not_now": "Vous ne pouvez pas faire cela maintenant.",
+  "flip_far": "Vous êtes trop loin du véhicule.",
+  "flip_upright": "Le véhicule n'est ni sur le toit ni sur le côté.",
+  "flip_moving": "Attendez que le véhicule s'immobilise.",
+  "flip_wait": "Ce véhicule vient d'être retourné. Attendez un instant."
 }

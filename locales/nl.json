@@ -49,5 +49,16 @@
   "notify_pos_bottom_right": "Rechtsonder",
   "notify_pos_bottom_left": "Linksonder",
   "notify_pos_bottom": "Onder midden",
-  "dirty_paid": "Dit is zwart geld. Winkels en banken weigeren het tot het witgewassen is."
+  "dirty_paid": "Dit is zwart geld. Winkels en banken weigeren het tot het witgewassen is.",
+  "flip_target": "Terug op de wielen duwen",
+  "flip_prompt": "Druk op ~INPUT_PICKUP~ om het voertuig terug op de wielen te duwen.",
+  "flip_pushing": "Je duwt het voertuig om. Druk op X om te stoppen.",
+  "flip_done": "Het voertuig staat weer op de wielen.",
+  "flip_stopped": "Je bent gestopt met duwen.",
+  "flip_failed": "Het voertuig kwam niet in beweging. Probeer het vanaf een andere kant.",
+  "flip_not_now": "Dat kan nu niet.",
+  "flip_far": "Je bent te ver van het voertuig.",
+  "flip_upright": "Het voertuig ligt niet op het dak of op de zijkant.",
+  "flip_moving": "Wacht tot het voertuig stilstaat.",
+  "flip_wait": "Dit voertuig is net pas omgeduwd. Wacht even."
 }

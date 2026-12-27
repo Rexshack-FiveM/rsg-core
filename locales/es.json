@@ -49,5 +49,16 @@
   "notify_pos_bottom_right": "Abajo a la derecha",
   "notify_pos_bottom_left": "Abajo a la izquierda",
   "notify_pos_bottom": "Abajo en el centro",
-  "dirty_paid": "Esto es dinero negro. Las tiendas y los bancos lo rechazan hasta que esté blanqueado."
+  "dirty_paid": "Esto es dinero negro. Las tiendas y los bancos lo rechazan hasta que esté blanqueado.",
+  "flip_target": "Volver a ponerlo sobre las ruedas",
+  "flip_prompt": "Pulsa ~INPUT_PICKUP~ para volver a poner el vehículo sobre las ruedas.",
+  "flip_pushing": "Estás dando la vuelta al vehículo. Pulsa X para parar.",
+  "flip_done": "El vehículo vuelve a estar sobre las ruedas.",
+  "flip_stopped": "Has dejado de empujar.",
+  "flip_failed": "El vehículo no se ha movido. Inténtalo desde otro lado.",
+  "flip_not_now": "No puedes hacer eso ahora.",
+  "flip_far": "Estás demasiado lejos del vehículo.",
+  "flip_upright": "El vehículo no está volcado.",
+  "flip_moving": "Espera a que el vehículo se detenga.",
+  "flip_wait": "A este vehículo le acaban de dar la vuelta. Espera un momento."
 }
