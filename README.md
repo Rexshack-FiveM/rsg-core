@@ -207,3 +207,6 @@ Added the Discord channel `sirens` (`set rsg_webhook_sirens`), used by rsg-siren
 
 ## 2.25.0: flipped cars
 A car, truck or trailer on its roof or side can be pushed back onto its wheels. Stand next to it on foot, hold Left Alt, aim at the car, left click and choose "Push back onto its wheels". It takes 6 seconds; X stops it. Without rsg-target there is an E prompt instead. Settings: `Config.Flip`.
+
+## 2.26.0: death cam
+While a player is down they can look around: the mouse or the right stick turns the camera around their own body, and the mouse wheel moves it closer or farther away. Settings: `Config.DeathCam` (`Enabled = false` brings the game's fixed camera back).

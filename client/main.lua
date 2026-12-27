@@ -73,7 +73,10 @@ AddEventHandler('rsg-core:client:spawned', function()
 end)
 
 AddEventHandler('rsg-core:client:dataChanged', function(data)
-    if not data then spawned, dead = false, false end
+    if not data then
+        spawned, dead = false, false
+        RSGDeathCam.Stop() -- before the character screen puts its own camera up
+    end
 end)
 
 RegisterNetEvent('rsg-core:client:revive', function(health, coords)
@@ -84,6 +87,7 @@ RegisterNetEvent('rsg-core:client:revive', function(health, coords)
     ClearPedBloodDamage(PlayerPedId())
     setHealth(health)
     dead = false
+    RSGDeathCam.Stop()
 end)
 
 RegisterNetEvent('rsg-core:client:heal', setHealth)
@@ -172,6 +176,7 @@ CreateThread(function()
             TriggerServerEvent('rsg-core:server:died')
         elseif spawned and dead then
             confirmDeath()
+            RSGDeathCam.Update(PlayerPedId())
             local left = math.ceil((respawnAt - GetGameTimer()) / 1000)
             if left > 0 then
                 helpText(L('respawning', left))

@@ -68,6 +68,18 @@ Config.HungerRate = 1
 Config.ThirstRate = 1.5
 Config.SaveInterval = 300000
 Config.RespawnSeconds = 60 -- wait before a downed player may respawn
+-- While a player is down the camera turns around their own body. It never leaves the body, so nobody can scout with it.
+Config.DeathCam = {
+    Enabled = true,       -- false: the game's own fixed camera
+    Distance = 3.0,       -- metres from the body at the start
+    MinDistance = 1.5,    -- closest with the mouse wheel
+    MaxDistance = 5.0,    -- farthest with the mouse wheel
+    VehicleExtra = 2.5,   -- metres added when the body is inside a vehicle
+    MouseSpeed = 8.0,     -- how fast the mouse turns it
+    StickSpeed = 150.0,   -- degrees per second with the right stick pushed all the way
+    MinPitch = -80.0,     -- looking down from above the body
+    MaxPitch = 35.0,      -- looking up from low down
+}
 Config.RespawnNeeds = 50 -- hunger/thirst are raised to at least this on respawn
 Config.MaxHealth = 200 -- a ped dies at 100
 Config.ReviveHealth = 150

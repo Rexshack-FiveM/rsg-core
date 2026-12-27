@@ -46,7 +46,7 @@ Controls traffic, parked cars, pedestrians, scenario pedestrians and ambient ani
 - Health and death are saved with the character, so relogging does not heal or revive.
 - While hunger or thirst is 0 the player takes damage until they eat or drink.
 - The server checks a death report against the ped's real health; a false report is refused and flagged to rsg-anticheat as `fake_death`.
-- A downed player waits for a medic, or presses E to respawn after `RespawnSeconds`.
+- A downed player waits for a medic, or presses E to respawn after `RespawnSeconds`. Meanwhile the camera can be turned around the body (`Config.DeathCam`).
 - Medic commands (job in `MedicJobs`): `/medrevive`, `/medheal` on the closest player, once every `MedicCooldown` seconds (30). With rsg-medic running the medic also has to be on duty there; `MedicDutyOnly = false` turns that off, which you need when `MedicJobs` holds a job that rsg-medic does not use. Admin: `/revive [id]`, `/kill [id]` (no id means yourself).
 - Server export: `Revive(src)`. A custom character resource must trigger the client event `rsg-core:client:spawned` after placing the player.
 
@@ -368,3 +368,11 @@ A car, truck or trailer on its roof or side can be pushed back onto its wheels. 
 - Refused: bikes, boats, aircraft and trains, a car that still moves, is attached to something or is under water, and players who are dead, cuffed or in a vehicle.
 - The server checks distance, angle, speed, the pushing time and a cooldown per car (`Cooldown`), then asks the player whose game controls the car to turn it over (client event `rsg-core:client:flip`).
 - Discord log: channel `core`, event `flip` (switch: `Config.Flip.Log`).
+
+## 2.26.0: death cam
+While a player is down they can look around: the mouse or the right stick turns the camera around their own body, and the mouse wheel moves it closer or farther away. Settings: `Config.DeathCam` (`Enabled = false` brings the game's fixed camera back).
+
+- The camera stays with the body (at most `MaxDistance` metres, plus `VehicleExtra` inside a vehicle) and stops at walls, the ground and objects. Vehicles do not block it.
+- It ends on every revive, on the hospital respawn and on logout. E to respawn, the chat and push-to-talk are not touched. The camera holds still while a menu or the chat has the mouse.
+- When another resource shows its own camera, the death cam waits until that one is gone. It is also off while staff spectate.
+- It runs on the player's own game only; there is nothing to log and no server part. Code: `client/deathcam.lua`.
