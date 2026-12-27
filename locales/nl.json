@@ -60,5 +60,7 @@
   "flip_far": "Je bent te ver van het voertuig.",
   "flip_upright": "Het voertuig ligt niet op het dak of op de zijkant.",
   "flip_moving": "Wacht tot het voertuig stilstaat.",
-  "flip_wait": "Dit voertuig is net pas omgeduwd. Wacht even."
+  "flip_wait": "Dit voertuig is net pas omgeduwd. Wacht even.",
+  "pvp_on": "PVP staat aan: spelers kunnen elkaar verwonden.",
+  "pvp_off": "PVP staat uit: spelers kunnen elkaar niet verwonden."
 }

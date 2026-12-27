@@ -60,5 +60,7 @@
   "flip_far": "Ești prea departe de vehicul.",
   "flip_upright": "Vehiculul nu este pe plafon sau pe o parte.",
   "flip_moving": "Așteaptă până când vehiculul se oprește.",
-  "flip_wait": "Acest vehicul tocmai a fost întors. Așteaptă puțin."
+  "flip_wait": "Acest vehicul tocmai a fost întors. Așteaptă puțin.",
+  "pvp_on": "PVP este pornit: jucătorii se pot răni între ei.",
+  "pvp_off": "PVP este oprit: jucătorii nu se pot răni între ei."
 }

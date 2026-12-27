@@ -60,5 +60,7 @@
   "flip_far": "Du bist zu weit vom Fahrzeug entfernt.",
   "flip_upright": "Das Fahrzeug liegt nicht auf dem Dach oder auf der Seite.",
   "flip_moving": "Warte, bis das Fahrzeug stillsteht.",
-  "flip_wait": "Dieses Fahrzeug wurde gerade erst umgedreht. Warte einen Moment."
+  "flip_wait": "Dieses Fahrzeug wurde gerade erst umgedreht. Warte einen Moment.",
+  "pvp_on": "PVP ist an: Spieler können sich gegenseitig verletzen.",
+  "pvp_off": "PVP ist aus: Spieler können sich nicht gegenseitig verletzen."
 }

@@ -60,5 +60,7 @@
   "flip_far": "You are too far from the vehicle.",
   "flip_upright": "The vehicle is not on its roof or side.",
   "flip_moving": "Wait until the vehicle stops moving.",
-  "flip_wait": "This vehicle was only just pushed over. Wait a moment."
+  "flip_wait": "This vehicle was only just pushed over. Wait a moment.",
+  "pvp_on": "PVP is on: players can hurt each other.",
+  "pvp_off": "PVP is off: players cannot hurt each other."
 }

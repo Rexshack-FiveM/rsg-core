@@ -10,6 +10,8 @@ Admins can teleport to their map waypoint with `/tpm`.
 
 Admins can control traffic, pedestrian and animal density live with `/density`. See DOCS.md.
 
+Admins can turn fighting between players on and off with `/pvp on` and `/pvp off`. See DOCS.md.
+
 Settings: `shared/config.lua`. Language: `setr rsg_locale "en"`.
 
 See DOCS.md for the API.
@@ -219,3 +221,6 @@ Added the Discord channel `darts` (`set rsg_webhook_darts`), used by rsg-darts.
 
 ## 2.27.2: golf
 Added the Discord channel `golf` (`set rsg_webhook_golf`), used by rsg-golf.
+
+## 2.28.0: PVP switch
+Admins can stop players from hurting each other, for the whole server, with `/pvp on` and `/pvp off` or in rsg-admin 1.19.0. PVP is on by default, and this version is also the first that turns it on itself instead of leaving it to the game. Settings: `Config.Pvp`.

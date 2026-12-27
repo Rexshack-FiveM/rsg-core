@@ -60,5 +60,7 @@
   "flip_far": "Você está longe demais do veículo.",
   "flip_upright": "O veículo não está capotado.",
   "flip_moving": "Espere o veículo parar.",
-  "flip_wait": "Este veículo acabou de ser desvirado. Espere um momento."
+  "flip_wait": "Este veículo acabou de ser desvirado. Espere um momento.",
+  "pvp_on": "O PVP está ligado: os jogadores podem se ferir.",
+  "pvp_off": "O PVP está desligado: os jogadores não podem se ferir."
 }

@@ -60,5 +60,7 @@
   "flip_far": "Vous êtes trop loin du véhicule.",
   "flip_upright": "Le véhicule n'est ni sur le toit ni sur le côté.",
   "flip_moving": "Attendez que le véhicule s'immobilise.",
-  "flip_wait": "Ce véhicule vient d'être retourné. Attendez un instant."
+  "flip_wait": "Ce véhicule vient d'être retourné. Attendez un instant.",
+  "pvp_on": "Le PVP est activé : les joueurs peuvent se blesser entre eux.",
+  "pvp_off": "Le PVP est désactivé : les joueurs ne peuvent pas se blesser entre eux."
 }

@@ -17,9 +17,11 @@ Server exports for notifications: `Notify`, `NotifyMany`, `NotifyAll`, `NotifyJo
 
 Server event: `rsg-core:server:moneyChanged (src, account, balance, change, reason, by, citizenid)` fires after every money change (rsg-inventory uses it to keep the cash item in step). Balances above `Config.MaxBalance` (2,000,000,000) are refused. Other server-only events (clients cannot fire them): `rsg-core:server:playerSpawned (src)` after a character is placed, `rsg-core:server:playerDied (src)` when a player goes down (after the death was checked) or logs in while down, `rsg-core:server:respawned (src)` after a respawn or revive, and `rsg-core:server:characterDeleted (citizenid)` after a character is deleted (rsg-phone, rsg-banking, rsg-inventory and rsg-dealership clear their data for it).
 
-Commands (ace restricted): `/givemoney`, `/setjob`, `/addjob`, `/removejob`, `/tpm`, `/density`. Player commands: `/jobs`, `/notifications`, `/dnd`. Staff also have `/notify`.
+Commands (ace restricted): `/givemoney`, `/setjob`, `/addjob`, `/removejob`, `/tpm`, `/density`, `/pvp`. Player commands: `/jobs`, `/notifications`, `/dnd`. Staff also have `/notify`.
 
 Server exports for density: `GetDensity()`, `SetDensity(key, percent)`.
+
+Server exports for PVP: `GetPvp()` (true or false), `SetPvp(on)`.
 
 ## Multi job
 Characters can hold several jobs. `player.job` is the one being worked (everything else in the framework keeps reading it), `player.jobs` is `{ [name] = grade }` for every job held. The default job (unemployed) is always available and does not count. `Config.MultiJob`: `MaxJobs` (3), `SwitchCooldown` (30 s), `AllowQuit`, `Command` (`jobs`) and `Key` (for example `'F6'`). The `/jobs` panel lists the held jobs; the player can work one or quit it. Switching is refused while dead and during the cooldown.
@@ -42,6 +44,17 @@ Controls traffic, parked cars, pedestrians, scenario pedestrians and ambient ani
 - Lowering a value stops new spawns straight away; ones already in the world despawn as the game cycles them. Animals are thinned out by the script, ambient only: pets and animals spawned by scripts are never removed.
 - From other resources: `exports['rsg-core']:SetDensity('traffic', 30)`.
 
+## PVP
+One switch for the whole server decides whether players can hurt each other. It is on by default (`Config.Pvp`).
+
+- `/pvp` shows the state, `/pvp on` and `/pvp off` change it (ace `command.pvp`; group.admin has it through `command`). rsg-admin 1.19.0 has the same switch in the Server tab.
+- It reaches everybody within a second, also players who join later, and is kept across restarts (`Config.Pvp.Persist`, table `rsg_core_settings`). Every player gets a message (`Config.Pvp.Announce`).
+- The clients turn friendly fire off. The server also drops weapon hits of a player on another player, or on a vehicle with another player in it.
+- NPCs still hurt players and players still hurt NPCs. Falls, fire, hunger and staff kills are not affected.
+- What stops while it is off: the stun gun on players, gang points for killing a rival (rsg-gangs), and shooting at a player who drives an armoured van (sticky bombs still open the van). Cuffing does not need damage and keeps working.
+- Other resources read `GlobalState.rsg_pvp` (client and server) or the export `GetPvp()`.
+- Discord log: channel `core`, event `pvp` (switch: `Config.Pvp.Log`). A change in rsg-admin is in the channel `admin`.
+
 ## Health and death
 - Health and death are saved with the character, so relogging does not heal or revive.
 - While hunger or thirst is 0 the player takes damage until they eat or drink.
@@ -51,7 +64,7 @@ Controls traffic, parked cars, pedestrians, scenario pedestrians and ambient ani
 - Server export: `Revive(src)`. A custom character resource must trigger the client event `rsg-core:client:spawned` after placing the player.
 
 ## Database
-`rsg_characters`, `rsg_core_settings` (saved world density)
+`rsg_characters`, `rsg_core_settings` (saved world density and PVP)
 
 ## Languages
 en, de, el, es, fr, ja, nl, pl, pt-br, ro

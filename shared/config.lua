@@ -108,6 +108,14 @@ Config.Density = {
 Config.DensityPersist = true -- keep /density changes across restarts
 Config.AmbientExtras = { cops = true, boats = true, trains = true, garbageTrucks = true } -- false turns that random spawn off
 
+-- PVP: can players hurt each other? Admins change it live with /pvp or in the Server tab of rsg-admin. NPCs are not affected.
+Config.Pvp = {
+    Enabled = true,  -- until an admin changes it
+    Persist = true,  -- keep the change across restarts
+    Announce = true, -- tell every player when it changes
+    Log = true,      -- Discord log (channel core) for /pvp; rsg-admin logs its own switch
+}
+
 -- A car on its roof or side: anybody on foot next to it can push it back onto its wheels (rsg-target, or E when that is not running).
 -- It is free, repairs nothing, and works for every car, truck and trailer. Not for bikes, boats, aircraft and trains.
 Config.Flip = {
