@@ -213,3 +213,6 @@ While a player is down they can look around: the mouse or the right stick turns 
 
 ## 2.27.0: death log
 Every player death is saved in the table `rsg_deaths` and posted to Discord: who died, the cause, the weapon, who did it and from how far, and where. Staff read it in the Deaths tab of rsg-admin 1.18.0. Give it its own Discord channel with `set rsg_webhook_deaths "https://discord.com/api/webhooks/..."` in server.cfg; without that it uses `rsg_webhook_core`, then `rsg_webhook`. Check it with `/webhooktest deaths`. Settings: `Config.DeathLog`. If you keep your own config, add `Config.DeathLog` and the channel `deaths`. Update rsg-admin to 1.18.0 at the same time.
+
+## 2.27.1: darts
+Added the Discord channel `darts` (`set rsg_webhook_darts`), used by rsg-darts.
