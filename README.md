@@ -69,6 +69,9 @@ Added the Discord channel `cctv` (`set rsg_webhook_cctv`), used by rsg-cctv.
 ## 2.28.1: vending machines
 Added the Discord channel `vending` (`set rsg_webhook_vending`), used by rsg-vending.
 
+## 2.28.2: storage units
+Added the Discord channel `storage` (`set rsg_webhook_storage`), used by rsg-storage.
+
 
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

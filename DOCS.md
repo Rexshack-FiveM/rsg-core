@@ -93,7 +93,7 @@ set rsg_webhook_banking "https://discord.com/api/webhooks/..."    # one channel 
 set rsg_webhook_role "123456789012345678"                         # optional: role pinged on alerts
 ```
 
-Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `newspaper`, `forklift`, `armouredvan`, `medcourier`, `tow`, `salvage`, `garbage`, `medic`, `deaths`, `firefighter`, `mechanic`, `police`, `anpr`, `sirens`, `jobcentre`, `housing`, `realestate`, `doorlock`, `chat`, `dj`, `drone`, `hunting`, `fishing`, `stashhouse`, `storerobbery`, `streetdealer`, `drugs`, `securityvan`, `cartheft`, `hotwire`, `getaway`, `smuggling`, `races`, `darts`, `golf`, `vending`, `carmeet`, `chopshop`, `weaponplant`, `importexport`, `gangs`, `casinoheist`, `kortzheist`, `jewelheist`, `paletoheist`, `customs`, `carwash`, `weedshop`, `helitours`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `garages`, `cctv`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
+Channels: `core`, `character`, `inventory`, `voice`, `phone`, `taxi`, `pizza`, `newspaper`, `forklift`, `armouredvan`, `medcourier`, `tow`, `salvage`, `garbage`, `medic`, `deaths`, `firefighter`, `mechanic`, `police`, `anpr`, `sirens`, `jobcentre`, `housing`, `realestate`, `doorlock`, `chat`, `dj`, `drone`, `hunting`, `fishing`, `stashhouse`, `storerobbery`, `streetdealer`, `drugs`, `securityvan`, `cartheft`, `hotwire`, `getaway`, `smuggling`, `races`, `darts`, `golf`, `vending`, `storage`, `carmeet`, `chopshop`, `weaponplant`, `importexport`, `gangs`, `casinoheist`, `kortzheist`, `jewelheist`, `paletoheist`, `customs`, `carwash`, `weedshop`, `helitours`, `business`, `banking`, `admin`, `weather`, `economy`, `anticheat`, `dealership`, `garages`, `cctv`, `fuel`, `casino`, `reputation`, `screenshot`, `hud`. A channel uses its own URL, then the default one, so you can send everything to one Discord channel or give each resource its own. `rsg_inventory_webhook` and `rsg_admin_webhook` from older versions still work.
 
 What an entry looks like: an embed with a title, colour by level (info blue, success green, warn yellow, alert red, admin purple), the player block (name and id, character and citizen id, job, Discord mention, license, position), the event fields and a timestamp. Discord mentions inside embeds never ping, and `@everyone` or `@here` in anything a player types is neutralised.
 
@@ -230,6 +230,9 @@ Added the Discord channel `cctv` (`set rsg_webhook_cctv`), used by rsg-cctv.
 
 ## 2.28.1: vending machines
 Added the Discord channel `vending` (`set rsg_webhook_vending`), used by rsg-vending.
+
+## 2.28.2: storage units
+Added the Discord channel `storage` (`set rsg_webhook_storage`), used by rsg-storage.
 
 
 ## Support
