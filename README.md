@@ -66,6 +66,10 @@ Added the Discord channel `garages` (`set rsg_webhook_garages`), used by rsg-gar
 ## 2.19.6: security cameras
 Added the Discord channel `cctv` (`set rsg_webhook_cctv`), used by rsg-cctv.
 
+## 2.28.1: vending machines
+Added the Discord channel `vending` (`set rsg_webhook_vending`), used by rsg-vending.
+
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
 
