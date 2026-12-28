@@ -413,3 +413,10 @@ Added the Discord channel `darts` (`set rsg_webhook_darts`), used by rsg-darts.
 
 ## 2.27.2: golf
 Added the Discord channel `golf` (`set rsg_webhook_golf`), used by rsg-golf.
+
+## 2.29.0: no cinematic view
+Players can no longer use the cinematic view: the key in vehicles (R, or B on a controller) does nothing, and the camera no longer starts to pan around by itself when a player stands still or rides along. The normal camera views (V) are not changed. Setting: `Config.BlockCinematicView` (`false` brings it back).
+
+- It applies to every player, staff too. It runs on the player's own game, so there is nothing to log. Code: `client/cinematic.lua`.
+- Control 80 is disabled every frame. A resource that wants that key reads it with `IsDisabledControlJustPressed(0, 80)`, as rsg-forklift does for its fork camera.
+- Cameras of other resources (death cam, security cameras, drones) are not affected.

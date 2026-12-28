@@ -80,6 +80,9 @@ Config.DeathCam = {
     MinPitch = -80.0,     -- looking down from above the body
     MaxPitch = 35.0,      -- looking up from low down
 }
+-- Cinematic view: true stops the cinematic camera key in vehicles and the camera that starts by itself when a player does nothing.
+Config.BlockCinematicView = true
+
 -- Death log: every death goes into the database (Deaths tab of rsg-admin) and to Discord (channel deaths: set rsg_webhook_deaths).
 Config.DeathLog = {
     Enabled = true,  -- false: deaths are not logged anywhere
