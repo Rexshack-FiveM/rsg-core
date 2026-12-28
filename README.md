@@ -234,3 +234,6 @@ Added the Discord channel `golf` (`set rsg_webhook_golf`), used by rsg-golf.
 
 ## 2.28.0: PVP switch
 Admins can stop players from hurting each other, for the whole server, with `/pvp on` and `/pvp off` or in rsg-admin 1.19.0. PVP is on by default, and this version is also the first that turns it on itself instead of leaving it to the game. Settings: `Config.Pvp`.
+
+## 2.29.1: smoking
+Added the Discord channel `smoking` (`set rsg_webhook_smoking`), used by rsg-smoking.
