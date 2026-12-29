@@ -425,3 +425,6 @@ Players can no longer use the cinematic view: the key in vehicles (R, or B on a 
 
 ## 2.29.2: shooting range
 Added the Discord channel `range` (`set rsg_webhook_range`), used by rsg-range.
+
+## 2.29.3: drone shows
+Added the Discord channel `droneshow` (`set rsg_webhook_droneshow`), used by rsg-droneshow.
