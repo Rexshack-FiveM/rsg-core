@@ -237,3 +237,6 @@ Admins can stop players from hurting each other, for the whole server, with `/pv
 
 ## 2.29.1: smoking
 Added the Discord channel `smoking` (`set rsg_webhook_smoking`), used by rsg-smoking.
+
+## 2.29.2: shooting range
+Added the Discord channel `range` (`set rsg_webhook_range`), used by rsg-range.
