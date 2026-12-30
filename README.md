@@ -240,3 +240,6 @@ Added the Discord channel `smoking` (`set rsg_webhook_smoking`), used by rsg-smo
 
 ## 2.29.2: shooting range
 Added the Discord channel `range` (`set rsg_webhook_range`), used by rsg-range.
+
+## 2.29.4: arcades
+Added the Discord channel `arcade` (`set rsg_webhook_arcade`), used by rsg-arcade.
