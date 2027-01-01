@@ -244,5 +244,8 @@ Added the Discord channel `range` (`set rsg_webhook_range`), used by rsg-range.
 ## 2.29.4: arcades
 Added the Discord channel `arcade` (`set rsg_webhook_arcade`), used by rsg-arcade.
 
+## 2.29.5: outdoor weed
+Added the Discord channel `outdoorweed` (`set rsg_webhook_outdoorweed`), used by rsg-outdoorweed.
+
 ## License
 Copyright (C) 2026 RexShack. Released under the [GNU General Public License v3.0](LICENSE) (GPLv3).
