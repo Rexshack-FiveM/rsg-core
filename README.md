@@ -76,6 +76,9 @@ Added the Discord channel `storage` (`set rsg_webhook_storage`), used by rsg-sto
 ## 2.29.0: no cinematic view
 Players can no longer use the cinematic view: the key in vehicles (R, or B on a controller) does nothing, and the camera no longer starts to pan around by itself when a player stands still or rides along. The normal camera views (V) are not changed. Setting: `Config.BlockCinematicView` (`false` brings it back).
 
+## 2.29.6: cooking
+Added the Discord channel `cooking` (`set rsg_webhook_cooking`), used by rsg-cooking.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
 
