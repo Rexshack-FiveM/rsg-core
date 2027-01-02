@@ -250,5 +250,11 @@ Added the Discord channel `arcade` (`set rsg_webhook_arcade`), used by rsg-arcad
 ## 2.29.5: outdoor weed
 Added the Discord channel `outdoorweed` (`set rsg_webhook_outdoorweed`), used by rsg-outdoorweed.
 
+## 2.29.7: ATM robberies
+Added the Discord channel `atmrobbery` (`set rsg_webhook_atmrobbery`), used by rsg-atmrobbery.
+
+## 2.29.8: bounty hunting job
+Added the job `bountyhunter` (Bounty Hunter) to `Config.Jobs` and the Discord channel `bounty` (`set rsg_webhook_bounty`), used by rsg-bounty. If you keep your own config, add them there.
+
 ## License
 Copyright (C) 2026 RexShack. Released under the [GNU General Public License v3.0](LICENSE) (GPLv3).
